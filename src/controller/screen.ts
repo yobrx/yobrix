@@ -2,34 +2,39 @@
 import { useEffect, useState } from 'react';
 import { choice, choose } from '../browser/choices.ts';
 import type { CellPlace } from '../model/plan/held.ts';
+import type { Around } from './desk.ts';
 
-export const PANELS = ['summary', 'cell', 'box', 'sets', 'parts', 'rules', 'labels'] as const;
+export const PANELS = ['summary', 'cell', 'box', 'sets', 'parts', 'rules', 'labels', 'assistant'] as const;
 export type Panel = typeof PANELS[number];
 export const THEMES = ['asComputer', 'light', 'dark'] as const;
+export type Theme = typeof THEMES[number];
 
 const chosen = <T extends string>(name: string, among: readonly T[], otherwise: T): T =>
   among.find((one) => one === choice(name)) ?? otherwise;
 
-/** A choice that the browser remembers. */
-function useKept<T extends string>(name: string, among: readonly T[], otherwise: T) {
-  const [value, setValue] = useState(() => chosen(name, among, otherwise));
+/** A choice that the browser remembers, unless the page belongs to someone else: nothing is left there. */
+function useKept<T extends string>(isOurs: boolean, name: string, among: readonly T[], otherwise: T) {
+  const [value, setValue] = useState(() => (isOurs ? chosen(name, among, otherwise) : otherwise));
   return [value, (next: T) => {
     setValue(next);
-    choose(name, next);
+    if (isOurs) choose(name, next);
   }] as const;
 }
 
-export function useScreen() {
+export function useScreen({ zones: { panels, files }, root, theme: given }: Around) {
   const [place, setPlace] = useState<CellPlace | null>(null);
-  const [panel, setPanel] = useKept('panel', PANELS, 'summary');
+  const [last, setPanel] = useKept(files, 'panel', PANELS, 'summary');
+  const panel = panels.includes(last) ? last : panels[0];
   const [isFolded, setFolded] = useState(false);
   const [query, setQuery] = useState('');
-  const [theme, setTheme] = useKept('theme', THEMES, 'asComputer');
-  const [empty, setEmpty] = useKept('empty', ['shown', 'hidden'], 'shown');
+  const [chosenTheme, setTheme] = useKept(files, 'theme', THEMES, 'asComputer');
+  const theme = given ?? chosenTheme;
+  const [empty, setEmpty] = useKept(files, 'empty', ['shown', 'hidden'], 'shown');
   useEffect(() => {
-    document.documentElement.dataset.yobrixTheme = theme;
-  }, [theme]);
+    root.dataset.yobrixTheme = theme;
+  }, [root, theme]);
   const open = (next: Panel) => {
+    if (!panels.includes(next)) return;
     setPanel(next);
     setFolded(false);
   };

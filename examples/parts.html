@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>YoBriX in another page</title>
+    <style>
+      body { max-width: 1100px; margin: 0 auto; padding: 24px; font: 18px/1.5 Georgia, serif; background: #fffaf0; color: #3a2a10; --yobrix-main: #8a4b08; --yobrix-on-main: #fff; }
+      button { background: hotpink; }
+      section { height: 460px; border: 1px solid #d9c9a5; border-radius: 10px; overflow: hidden; }
+      .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+      .two > section { height: 380px; }
+    </style>
+  </head>
+  <body>
+    <h1>My club of builders</h1>
+    <p>These pieces share one project: what one changes, the others show.</p>
+    <h2>Where does it go?</h2>
+    <div class="two"><section id="finder"></section><section id="sets"></section></div>
+    <h2>The boxes</h2>
+    <section id="boxes"></section>
+    <h2>The labels, as a tag</h2>
+    <yobrix-labels project="shelf.yobrix.json" catalogue="catalogue/"></yobrix-labels>
+    <script type="module">
+      import { Boxes, Finder, Sets } from './yobrix.js';
+
+      const project = await (await fetch('shelf.yobrix.json')).text();
+      const options = { catalogue: 'catalogue/', project };
+      const parts = [];
+      const share = (value) => parts.forEach((part) => { part.value = value; });
+      const show = (Part, id, more) => parts.push(new Part(document.getElementById(id), { ...options, onChange: share, ...more }));
+      show(Finder, 'finder', { onLook: (place) => boxes.look(place) });
+      show(Sets, 'sets');
+      show(Boxes, 'boxes');
+      const boxes = parts.at(-1);
+      Object.assign(window, { parts });
+    </script>
+  </body>
+</html>

@@ -19,7 +19,8 @@ export function keysTold(keys: string, mac = isMac()): string {
 const fieldOf = (target: EventTarget | null): HTMLElement | null =>
   (target instanceof HTMLElement && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) ? target : null);
 
-export function useShortcuts(lines: Line[]): void {
+/** `root`: where they are heard. */
+export function useShortcuts(lines: Line[], root: HTMLElement): void {
   const live = useRef(lines);
   live.current = lines;
   useEffect(() => {
@@ -38,7 +39,7 @@ export function useShortcuts(lines: Line[]): void {
         if (line && !line.off) line.run();
       });
     };
-    document.addEventListener('keydown', press);
-    return () => document.removeEventListener('keydown', press);
-  }, []);
+    root.addEventListener('keydown', press);
+    return () => root.removeEventListener('keydown', press);
+  }, [root]);
 }

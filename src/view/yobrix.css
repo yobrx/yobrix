@@ -1,28 +1,29 @@
-/* What the page is drawn with. Each colour has a value in the light and one in the dark; a text has a contrast of 4.5 at least on its ground. */
-:root {
+/* What the page is drawn with; the page around a part changes a colour with `--yobrix-main` and the others. Each colour has a value in the light and one in the dark; a text has a contrast of 4.5 at least on its ground. */
+:root, .yobrix-part {
   color-scheme: light dark;
-  --ink: light-dark(#13242c, #dfe8eb);
-  --ink-2: light-dark(#44585f, #b4c3c9);
-  --ink-3: light-dark(#5c6e75, #93a5ac);
-  --main: light-dark(#1f4654, #7dbdd2);
-  --on-main: light-dark(#ffffff, #0f1a1e);
-  --paper: light-dark(#e9eef0, #0f171b);
-  --sheet: light-dark(#ffffff, #172227);
-  --soft: light-dark(#f7f9fa, #1d2a30);
-  --line: light-dark(#d3dcdf, #3b4e56);
-  --line-2: light-dark(#e4eaec, #2a3940);
-  --fault: light-dark(#c2281c, #ff8a7e);
-  --found: light-dark(#c57f00, #e3a83b);
-  --done: light-dark(#17805a, #4fc391);
-  --focus: light-dark(#2f6fde, #82b1ff);
-  --round: 6px;
+  --ink: var(--yobrix-ink, light-dark(#13242c, #dfe8eb));
+  --ink-2: var(--yobrix-ink-2, light-dark(#44585f, #b4c3c9));
+  --ink-3: var(--yobrix-ink-3, light-dark(#5c6e75, #93a5ac));
+  --main: var(--yobrix-main, light-dark(#1f4654, #7dbdd2));
+  --on-main: var(--yobrix-on-main, light-dark(#ffffff, #0f1a1e));
+  --paper: var(--yobrix-paper, light-dark(#e9eef0, #0f171b));
+  --sheet: var(--yobrix-sheet, light-dark(#ffffff, #172227));
+  --soft: var(--yobrix-soft, light-dark(#f7f9fa, #1d2a30));
+  --line: var(--yobrix-line, light-dark(#d3dcdf, #3b4e56));
+  --line-2: var(--yobrix-line-2, light-dark(#e4eaec, #2a3940));
+  --fault: var(--yobrix-fault, light-dark(#c2281c, #ff8a7e));
+  --found: var(--yobrix-found, light-dark(#c57f00, #e3a83b));
+  --done: var(--yobrix-done, light-dark(#17805a, #4fc391));
+  --focus: var(--yobrix-focus, light-dark(#2f6fde, #82b1ff));
+  --round: var(--yobrix-round, 6px);
 }
-:root[data-yobrix-theme='light'] { color-scheme: light; }
-:root[data-yobrix-theme='dark'] { color-scheme: dark; }
+[data-yobrix-theme='light'] { color-scheme: light; }
+[data-yobrix-theme='dark'] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 14px/1.4 system-ui, 'Helvetica Neue', Arial, sans-serif; font-variant-numeric: tabular-nums; }
+body { margin: 0; }
+body, .yobrix-part { container: yobrix / inline-size; background: var(--paper); color: var(--ink); font: 400 14px/1.4 system-ui, 'Helvetica Neue', Arial, sans-serif; font-variant-numeric: tabular-nums; }
 h1, h2, p, dl, dd, ul, ol { margin: 0; padding: 0; }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -56,7 +57,7 @@ input[type=range] { accent-color: var(--main); }
 .check { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; cursor: pointer; }
 
 /* The page: the bars, the boxes that slide, and the panels under them. */
-.yobrix { display: grid; grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr); height: 100dvh; }
+.yobrix { display: flex; flex-direction: column; height: 100dvh; }
 .bar { display: flex; align-items: center; gap: 6px; padding: 4px 10px; background: var(--sheet); border-bottom: 1px solid var(--line); }
 .bar.tools { background: var(--soft); }
 .menus > img { width: 28px; height: 28px; border-radius: 6px; }
@@ -82,7 +83,7 @@ input[type=range] { accent-color: var(--main); }
 .counts { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-right: 6px; }
 
 /* The boxes. */
-main { overflow: auto; padding: 12px 14px 30px; }
+main { flex: 1; min-height: 0; overflow: auto; padding: 12px 14px 30px; }
 .kind + .kind { margin-top: 20px; }
 .kind > h2 { font-size: 15px; margin-bottom: 8px; }
 .units { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 10px; }
@@ -92,7 +93,7 @@ main { overflow: auto; padding: 12px 14px 30px; }
 .unit-name { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: 0; background: none; font-weight: 700; text-align: left; line-height: 1.25; }
 .unit-name:hover > span:last-child { text-decoration: underline; text-underline-offset: 2px; }
 .badge { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 34px; min-height: 30px; padding: 2px 7px; border: 2px solid var(--mark-edge, var(--ink-3)); border-radius: 7px; background: var(--mark, var(--sheet)); color: var(--mark-ink, var(--ink)); font-size: 17px; line-height: 1; flex: none; }
-:root[data-yobrix-theme='dark'] .badge { box-shadow: 0 0 0 1px var(--line); }
+[data-yobrix-theme='dark'] .badge { box-shadow: 0 0 0 1px var(--line); }
 .badge svg { width: 18px; height: 18px; }
 .badge:empty { display: none; }
 .cells { display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: 4px; padding: 0 6px 6px; flex: 1; }
@@ -112,6 +113,7 @@ main { overflow: auto; padding: 12px 14px 30px; }
 .cell .tick .icon { width: 13px; height: 13px; }
 
 /* The panels. */
+[hidden] { display: none; }
 .panels { background: var(--sheet); border-top: 1px solid var(--line); min-height: 0; }
 .tabs { display: flex; align-items: center; padding: 0 10px 0 4px; border-bottom: 1px solid var(--line); }
 .tabs > [role=tablist] { display: flex; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
@@ -151,14 +153,17 @@ fieldset .wide { flex-basis: 100%; }
 .summary dl { display: flex; flex-wrap: wrap; gap: 6px 8px; }
 .summary dl > div { display: flex; gap: 7px; padding: 3px 10px; border: 1px solid var(--line-2); border-radius: 99px; }
 .summary dd { font-weight: 700; }
+
+.command { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.command > code { padding: 7px 10px; background: var(--soft); border: 1px solid var(--line-2); border-radius: var(--round); font: 12.5px/1.4 ui-monospace, Menlo, monospace; overflow-wrap: anywhere; user-select: all; }
 .messages { position: fixed; right: 16px; bottom: 16px; z-index: 40; }
 .messages p { background: var(--ink); color: var(--sheet); padding: 9px 14px; border-radius: var(--round); max-width: 420px; }
 .messages p.fault { background: var(--fault); }
 .need { max-width: 520px; margin: 12vh auto; padding: 24px; text-align: center; display: grid; gap: 16px; justify-items: center; }
 .need > img { width: 96px; }
 
-@media (max-width: 1100px) { .counts { display: none; } }
-@media (max-width: 760px) {
+@container yobrix (max-width: 1100px) { .counts { display: none; } }
+@container yobrix (max-width: 760px) {
   .bar { flex-wrap: wrap; }
   .bar .title { margin-left: 0; }
   .menus > img { display: none; }
@@ -178,6 +183,11 @@ fieldset .wide { flex-basis: 100%; }
   .cell-parts select { max-width: 108px; }
   .btn, select, input:not([type=checkbox], [type=range]) { min-height: 38px; }
 }
+
+/* A part of it in another page: as high as what is in it, or as the element around when this one has a height. */
+.yobrix-part, .yobrix-part :is(.yobrix, .print-room) { height: 100%; }
+.panels.alone { flex: 1; display: flex; flex-direction: column; border-top: 0; }
+.panels.alone > .panel { flex: 1; min-height: 0; height: auto; }
 
 /* What is printed: black on white, at its real size, whatever the page looks like. */
 .faces { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px 14px; }
@@ -223,7 +233,7 @@ fieldset .wide { flex-basis: 100%; }
 
 @media print {
   html, body, #root, .print-room { height: auto; }
-  body { background: none; }
+  body { background: none; container-type: normal; }
   .print-room { display: block; }
   .print-room > .bar { display: none; }
   .paper { overflow: visible; padding: 0; }

@@ -17,6 +17,7 @@ export const ICONS = {
   box: 'M2.5 5 8 2.2 13.5 5v6.5L8 14.2 2.5 11.5ZM2.5 5 8 7.8 13.5 5M8 7.8v6.4',
   set: 'M2 6.5h12V13H2ZM4 6.5V4h2.5v2.5M9.5 6.5V4H12v2.5',
   anew: 'M13 8a5 5 0 1 1-1.6-3.7M13 2v3h-3',
+  copy: 'M5.5 5.5h8v8h-8ZM10.5 5.5v-3h-8v8h3',
   print: 'M4.5 6V2.5h7V6M4.5 11.5h-2V6h11v5.5h-2M4.5 9.5h7v4h-7Z',
   remove: 'M2.5 4h11M6 4V2.2h4V4M4 4l.7 9.8h6.6L12 4M6.6 6.6v4.6M9.4 6.6v4.6',
 } as const;

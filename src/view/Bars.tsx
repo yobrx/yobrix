@@ -17,11 +17,11 @@ const MenuLineOf = ({ of: { label, run, keys, off, on }, onPress }: { of: Line; 
 );
 
 export function MenuBar({ menus }: { menus: Menu[] }) {
-  const { say, project, change, files: { isSaved } } = useDesk();
+  const { say, project, change, icon, zones, files: { isSaved } } = useDesk();
   const { open, box, show, onKey, close } = useMenuLine();
   return (
     <header className="bar menus">
-      <img src="./icon.svg" alt="YoBriX" />
+      {icon && <img src={icon} alt="YoBriX" />}
       <div role="menubar" aria-label={say('menu.menus')} ref={box} onKeyDown={onKey}>
         {menus.map(({ id, label, groups }, i) => (
           <div key={id} role="none" className="menu">
@@ -40,7 +40,7 @@ export function MenuBar({ menus }: { menus: Menu[] }) {
       </div>
       <Text className="title" aria-label={say('page.name')} value={project.name}
         onChange={(name) => { if (name.trim()) change((now) => ({ ...now, name: name.trim() })); }} />
-      <span className={`saved${isSaved ? ' ok' : ''}`} title={say(isSaved ? 'page.saved' : 'page.unsaved')}>{isSaved ? <Icon name="check" /> : '●'}</span>
+      {zones.files && <span className={`saved${isSaved ? ' ok' : ''}`} title={say(isSaved ? 'page.saved' : 'page.unsaved')}>{isSaved ? <Icon name="check" /> : '●'}</span>}
     </header>
   );
 }
@@ -59,18 +59,21 @@ function Search({ field }: { field: RefObject<HTMLInputElement | null> }) {
   );
 }
 
+/** The search alone, for a page that only asks where a part goes. */
+export const SearchBar = ({ field }: { field: RefObject<HTMLInputElement | null> }) => <div className="bar tools"><Search field={field} /></div>;
+
 export function ToolBar({ field }: { field: RefObject<HTMLInputElement | null> }) {
-  const { say, project, collection, plan, canUndo, canRedo, undo, redo, addBox, makeAnew, files, screen: { open } } = useDesk();
+  const { say, project, collection, plan, canUndo, canRedo, undo, redo, addBox, makeAnew, files, zones, screen: { open } } = useDesk();
   return (
     <div className="bar tools">
-      <button type="button" className="btn" onClick={() => open('sets')}><Icon name="set" /><span>{say('do.addSet')}</span></button>
+      <button type="button" className="btn" hidden={!zones.panels.includes('sets')} onClick={() => open('sets')}><Icon name="set" /><span>{say('do.addSet')}</span></button>
       <button type="button" className="btn" onClick={addBox}><Icon name="box" /><span>{say('do.addBox')}</span></button>
       <Search field={field} />
       <span className="muted counts">{collectionTold(collection, plan, say)}</span>
       {project.held && <button type="button" className="btn" title={say('page.held')} onClick={makeAnew}><Icon name="anew" /><span>{say('do.anew')}</span></button>}
       <IconButton name="undo" label={say('do.undo')} off={!canUndo} onPress={undo} />
       <IconButton name="redo" label={say('do.redo')} off={!canRedo} onPress={redo} />
-      <IconButton name="save" label={say('do.save')} onPress={files.save} main />
+      {zones.files && <IconButton name="save" label={say('do.save')} onPress={files.save} main />}
     </div>
   );
 }

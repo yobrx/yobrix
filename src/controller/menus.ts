@@ -2,7 +2,7 @@
 import type { Key } from '../i18n/words.ts';
 import type { Desk } from './desk.ts';
 import { PRINTS } from './printing.ts';
-import { PANELS, THEMES } from './screen.ts';
+import { THEMES } from './screen.ts';
 
 export interface Line {
   id: string;
@@ -23,9 +23,11 @@ export interface Menu {
 
 const LANGUAGES = { en: 'English', fr: 'Français' } as const;
 
-const fileMenu = ({ say, files, printing }: Desk): Line[][] => [
-  [{ id: 'new', label: say('do.new'), run: files.startAnew }, { id: 'open', label: say('do.open'), run: files.open, keys: 'mod+o' }],
-  [{ id: 'save', label: say('do.save'), run: files.save, keys: 'mod+s' }, { id: 'saveAs', label: say('do.saveAs'), run: files.saveAs, keys: 'mod+shift+s' }],
+const fileMenu = ({ say, files, printing, zones }: Desk): Line[][] => [
+  ...(zones.files ? [
+    [{ id: 'new', label: say('do.new'), run: files.startAnew }, { id: 'open', label: say('do.open'), run: files.open, keys: 'mod+o' }],
+    [{ id: 'save', label: say('do.save'), run: files.save, keys: 'mod+s' }, { id: 'saveAs', label: say('do.saveAs'), run: files.saveAs, keys: 'mod+shift+s' }],
+  ] : []),
   PRINTS.map((one) => ({ id: `print-${one}`, label: say(`print.${one}`), run: () => printing.show(one), keys: one === 'labels' ? 'mod+p' : undefined })),
 ];
 
@@ -37,11 +39,11 @@ const editMenu = ({ say, undo, redo, canUndo, canRedo }: Desk, search: () => voi
   [{ id: 'search', label: say('do.search'), run: search, keys: '/' }],
 ];
 
-const viewMenu = ({ say, screen, language, setLanguage }: Desk): Line[][] => [
-  PANELS.map((panel) => ({ id: `panel-${panel}`, label: say(`panel.${panel}`), run: () => screen.open(panel), on: screen.panel === panel && !screen.isFolded })),
+const viewMenu = ({ say, screen, language, setLanguage, theme, zones }: Desk): Line[][] => [
+  zones.panels.map((panel) => ({ id: `panel-${panel}`, label: say(`panel.${panel}`), run: () => screen.open(panel), on: screen.panel === panel && !screen.isFolded })),
   [{ id: 'empty', label: say('do.empty'), run: () => screen.showEmpty(!screen.showsEmpty), on: screen.showsEmpty }],
-  THEMES.map((theme) => ({ id: theme, label: say(`do.${theme}`), run: () => screen.setTheme(theme), on: screen.theme === theme })),
-  (['en', 'fr'] as const).map((one) => ({ id: one, label: LANGUAGES[one], run: () => setLanguage(one), on: language === one })),
+  theme ? [] : THEMES.map((one) => ({ id: one, label: say(`do.${one}`), run: () => screen.setTheme(one), on: screen.theme === one })),
+  setLanguage ? (['en', 'fr'] as const).map((one) => ({ id: one, label: LANGUAGES[one], run: () => setLanguage(one), on: language === one })) : [],
 ];
 
 const boxesMenu = ({ say, project, screen, box, addBox, removeBox, makeAnew }: Desk): Line[][] => [
@@ -55,18 +57,19 @@ const boxesMenu = ({ say, project, screen, box, addBox, removeBox, makeAnew }: D
 
 /** What the keys do while one looks at what is going to be printed: the rest of the page is out of sight, and does not change. */
 export const printLines = ({ say, printing }: Desk): Line[] => [
-  { id: 'go', label: say('print.go'), run: () => { if (printing.ready) window.print(); }, keys: 'mod+p' },
+  { id: 'go', label: say('print.go'), run: printing.print, keys: 'mod+p' },
   { id: 'back', label: say('print.back'), run: () => printing.show(null), keys: 'escape' },
 ];
 
 /** `search`: goes to the field where one asks for a part. */
 export function menusOf(desk: Desk, search: () => void): Menu[] {
-  const menu = (id: string, label: Key, groups: Line[][]): Menu => ({ id, label: desk.say(label), groups });
+  const menu = (id: string, label: Key, groups: Line[][]): Menu =>
+    ({ id, label: desk.say(label), groups: groups.filter((lines) => lines.length) });
   return [
     menu('file', 'menu.file', fileMenu(desk)),
     menu('edit', 'menu.edit', editMenu(desk, search)),
     menu('view', 'menu.view', viewMenu(desk)),
     menu('boxes', 'menu.boxes', boxesMenu(desk)),
-    menu('help', 'menu.help', [[{ id: 'catalogue', label: desk.say('do.catalogue'), run: desk.askCatalogue }]]),
+    ...(desk.askCatalogue ? [menu('help', 'menu.help', [[{ id: 'catalogue', label: desk.say('do.catalogue'), run: desk.askCatalogue }]])] : []),
   ];
 }

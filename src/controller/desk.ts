@@ -1,24 +1,43 @@
 // All that the page works with, for whatever is drawn in it.
 import { createContext, useContext, useMemo } from 'react';
+import type { SharedFile } from '../browser/shared-file.ts';
 import type { Language, Say } from '../i18n/words.ts';
 import type { Catalogue } from '../model/catalogue/catalogue.ts';
+import { findParts } from '../model/parts/find.ts';
 import { withContainer, withoutContainer } from '../model/project/changes.ts';
 import { madeAnew } from '../model/project/moves.ts';
 import type { Project } from '../model/project/project.ts';
 import { useFiles } from './files.ts';
-import { findCells, findParts } from './found.ts';
+import { findCells } from './found.ts';
 import { useHands } from './hands.ts';
 import { useMessages, whyOf } from './messages.ts';
-import { usePrinting } from './printing.ts';
-import { useScreen } from './screen.ts';
+import { type Print, usePrinting } from './printing.ts';
+import { type Theme, useScreen } from './screen.ts';
 import { useWork } from './work.ts';
+import type { Zones } from './zones.ts';
 
 export interface Around {
   say: Say;
   language: Language;
-  setLanguage: (language: Language) => void;
+  zones: Zones;
+  /** What is lit or dark, and where the keys are heard: the whole document, or the part alone. */
+  root: HTMLElement;
+  /** Those that follow are left out when the page around decides. */
+  setLanguage?: (language: Language) => void;
   /** Asks for the files of another catalogue. */
-  askCatalogue: () => void;
+  askCatalogue?: () => void;
+  /** The address of the logo. */
+  icon?: string;
+  /** Set by the page around. */
+  theme?: Theme;
+  /** Keeps the project at each change. */
+  keep: (text: string, project: Project) => Promise<void>;
+  /** The file that the page and other programs work on together, when it was opened with one. */
+  shared: SharedFile | null;
+  /** What is shown first, ready to print. */
+  opens?: Print;
+  /** Prints what is in the element. */
+  print: (paper: HTMLElement) => void;
 }
 
 const NEW_BOX = { count: 1, cells: 1, litres: 5, inside: null };
@@ -29,10 +48,10 @@ export function useMadeDesk(first: Project, catalogue: Catalogue, around: Around
   const { message, tell } = useMessages();
   const onFault = (error: unknown) => tell(say('tell.fault', { why: whyOf(error) }), true);
   const work = useWork(first, catalogue, onFault);
-  const printing = usePrinting(work, onFault);
-  const screen = useScreen();
+  const printing = usePrinting(work, around, onFault);
+  const screen = useScreen(around);
   const hands = useHands(work, say, tell);
-  const files = useFiles(work, say, tell);
+  const files = useFiles(work, around, tell);
   const { project, collection, plan, change } = work;
   const { query, place } = screen;
   const found = useMemo(() => {

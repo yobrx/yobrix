@@ -9,8 +9,16 @@ yobrix where <projet> <pièce> [--catalogue dossier]
     dit où va une pièce
 yobrix new <projet>
     écrit un projet vide
-yobrix page [--port 4730] [--catalogue dossier]
-    sert la page sur cet ordinateur, avec son catalogue
+yobrix list <projet> [--by number|set|place] [--catalogue dossier]
+    écrit une liste pour un tableur, en CSV
+yobrix page [projet] [--port 4730] [--catalogue dossier]
+    sert la page sur cet ordinateur, avec son catalogue ; avec un projet, elle travaille dans son fichier
+yobrix do <projet> <outil> [ce qu'il prend, en JSON] [--catalogue dossier]
+    change un projet, ou le lit, avec un des outils d'un assistant
+yobrix tools
+    dit quels sont ces outils
+yobrix mcp <projet> [--write] [--catalogue dossier]
+    sert ces outils à un assistant, qui le lance ; sans --write, il ne change rien
 
 La langue suit celle de l'ordinateur ; YOBRIX_LANG=fr ou en la fixe.`,
   'catalogue.missing': 'Aucun catalogue dans {folder}. Pour le fabriquer : yobrix catalogue',
@@ -43,6 +51,11 @@ La langue suit celle de l'ordinateur ; YOBRIX_LANG=fr ou en la fixe.`,
   'where.unknown': 'Le catalogue ne connaît pas la pièce {part}',
   'where.nowhere': '{part} {name} : absente de ce plan',
   'where.here': '{part} {name} : {places}',
+  'list.now': 'Quantité maintenant',
+  'list.all': 'Quantité avec les sets qui restent montés',
+  'list.unknown': 'Il n’y a pas de liste par {by} : {known}',
+  'do.notJson': 'Ce que prend l’outil s’écrit en JSON, comme {}',
+  'assistant.readOnly': 'Ce projet ne peut qu’être lu : donnez onlyTry pour voir ce que ferait un changement, ou demandez de lancer le serveur avec --write',
   'rule.place': '{what} → {where}',
   'rule.more': '{parts} et {count} autres',
   'rule.word': 'dont le nom contient « {word} »',
@@ -120,6 +133,7 @@ La langue suit celle de l'ordinateur ; YOBRIX_LANG=fr ou en la fixe.`,
   'do.down': 'Plus bas',
   'do.fold': 'Replier le panneau',
   'do.unfold': 'Déplier le panneau',
+  'do.copy': 'Copier',
   'ask.new': 'Commencer un nouveau projet ? Celui-ci ne reste que dans le fichier que vous avez enregistré.',
   'ask.open': 'Ouvrir un autre projet ? Les changements de celui-ci ne sont pas dans un fichier.',
   'ask.removeBox': 'Retirer {name}, avec ses règles ?',
@@ -131,6 +145,7 @@ La langue suit celle de l'ordinateur ; YOBRIX_LANG=fr ou en la fixe.`,
   'panel.parts': 'Pièces',
   'panel.rules': 'Règles',
   'panel.labels': 'Étiquettes',
+  'panel.assistant': 'Assistant',
   'page.notBuilt': 'La page n\'est pas encore construite : npm run build',
   'page.notServed': 'La page ne peut pas être servie sur le port {port} : {why}. Pour un autre : yobrix page --port 4740',
   'page.served': 'YoBriX est à {address}. Ctrl+C l\'arrête.',
@@ -149,6 +164,16 @@ La langue suit celle de l'ordinateur ; YOBRIX_LANG=fr ou en la fixe.`,
   'need.why': 'YoBriX a besoin de la liste des sets et des pièces. Fabriquez-la une fois sur un ordinateur avec « yobrix catalogue », puis choisissez ici tous les fichiers de son dossier. Ils restent dans ce navigateur.',
   'need.choose': 'Choisir les fichiers',
   'need.wrong': 'Le fichier {file} n\'est pas parmi ceux choisis, ou ne se lit pas.',
+  'assistant.what': 'Un assistant comme Claude peut travailler sur ce projet avec vous : vous lui demandez avec vos mots, et les boîtes changent ici.',
+  'assistant.connect': 'Une seule fois, dans un terminal, avec Claude Code ; la commande après « -- » vaut pour tout assistant qui parle MCP :',
+  'assistant.write': 'Il peut changer le projet, et pas seulement le lire',
+  'assistant.noFile': 'Pour cela, la page et l’assistant partagent un fichier. Enregistrez le projet, puis ouvrez la page avec lui :',
+  'assistant.ask': 'Ce que l’on peut demander',
+  'assistant.example1': 'Où va la plaque 2 x 4 ?',
+  'assistant.example2': 'Je viens d’avoir le set 31165. Que faut-il ranger de nouveau, et dans quelles boîtes ?',
+  'assistant.example3': 'Que changeraient deux boîtes de plus ?',
+  'assistant.example4': 'Donne à chaque boîte un nom qu’un enfant de six ans comprend.',
+  'assistant.private': 'YoBriX n’envoie rien lui-même. Ce que lit un assistant, vos sets et vos boîtes, va à ceux qui le font tourner.',
   'tell.moved': 'Déplacé',
   'tell.movedSome': '{left} pièces n\'avaient pas la place, et sont restées',
   'tell.size': 'C\'est trop grand pour cette case',
@@ -157,6 +182,9 @@ La langue suit celle de l'ordinateur ; YOBRIX_LANG=fr ou en la fixe.`,
   'tell.saved': 'Enregistré : {file}',
   'tell.fault': 'Cela n\'a pas marché : {why}',
   'tell.unknownSets': 'Absents du catalogue : {sets}',
+  'tell.changedOutside': 'Le fichier a été changé par un autre programme. « Annuler » revient en arrière.',
+  'tell.copied': 'Copié',
+  'tell.notCopied': 'La copie a échoué : sélectionnez-la à la main',
   'cell.none': 'Choisissez une case : ce qui y va est dit ici.',
   'cell.name': 'Nom de ce qu\'elle contient',
   'cell.emptyCell': 'Rien ne va ici.',

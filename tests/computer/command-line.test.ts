@@ -73,6 +73,24 @@ test('sorted by family, a plan tells the partitions to take out and the boxes it
   assert.match(text, /Partitions to take out, after: Tray, cell 1/);
 });
 
+test('the lists go to a spreadsheet', async () => {
+  const listed = async (...words: string[]) => (await said('list', project, ...words, '--catalogue', catalogue)).text.split('\n');
+  assert.deepEqual((await listed()).slice(0, 2), ['Number,Name,Quantity now,Quantity with the sets that stay built,Where', '3001,Brick 2 x 4,6,6,Box 1']);
+  assert.match((await listed('--by', 'set')).join('\n'), /^20,"Two houses, and more",3001,Brick 2 x 4,6,Box 1$/m);
+  assert.match((await listed('--by', 'place')).join('\n'), /^Box 1,3001,Brick 2 x 4,6,6$/m);
+  await assert.rejects(listed('--by', 'colour'), /no list by colour: number, set, place/);
+});
+
+test('a tool of an assistant changes the file from the terminal', async () => {
+  const file = path.join(folder, 'done.yobrix.json');
+  await said('new', file);
+  const { text } = await said('do', file, 'add_sets', '{"numbers":["10"]}', '--catalogue', catalogue);
+  assert.equal(JSON.parse(text).after.pieces, 8);
+  assert.deepEqual(JSON.parse(readFileSync(file, 'utf8')).sets.map(({ number }: { number: string }) => number), ['10-1']);
+  await assert.rejects(said('do', file, 'add_sets', '10', '--catalogue', catalogue), /in JSON/);
+  assert.match((await said('tools')).text, /^add_sets\n {4}Adds sets/m);
+});
+
 test('what cannot be done is said in plain words', async () => {
   await assert.rejects(said('plan', project, '--catalogue', folder), /There is no catalogue/);
   await assert.rejects(said('plan', path.join(folder, 'none')), /cannot be read/);

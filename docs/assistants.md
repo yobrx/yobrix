@@ -1,0 +1,58 @@
+# With an assistant, or a program
+
+Claude, or any assistant that speaks the Model Context Protocol (MCP), can read a project and change it, while you watch the boxes in the page. The same tools
+work in a terminal.
+
+## The page and the assistant on one file
+
+```bash
+npm run yobrix -- page my-bricks.yobrix.json
+```
+
+The page then works in this file: each change is written at once, and what another program writes there is shown at once. **Undo** takes back what the assistant
+did too. If both write at the same time, the file wins, and yours is one **Undo** away. The panel **Assistant** gives the command that connects one:
+
+```bash
+claude mcp add yobrix -- node /path/to/yobrix/src/computer/command-line.ts mcp /path/to/my-bricks.yobrix.json --catalogue /path/to/catalogue
+```
+
+What follows `--` is good for any assistant that starts its own servers. Without `--write` at the end, it reads, says what a change would do, and changes nothing.
+
+## The tools
+
+| Tool | What it does |
+| --- | --- |
+| `read_project`, `read_cells` | The sets, the boxes, the rules and what is missing; what each cell holds |
+| `find_parts`, `find_sets`, `read_sets` | Where a part goes; a set of the catalogue; what a set would bring |
+| `add_sets`, `change_set` | Adds sets; changes how many there are, and whether they stay built |
+| `add_box`, `change_box`, `name_places` | Adds a kind of box; changes it; names boxes and cells, with a colour and a symbol |
+| `add_rule`, `switch_rule`, `change_sorting` | What goes where, and how everything is sorted |
+| `move_parts`, `swap_cells`, `mark_put_away`, `plan_anew` | As with the mouse in [the page](page.md) |
+| `undo` | Takes back its last change, unless someone wrote since; only over MCP, with `--write` |
+
+Each one that changes takes `onlyTry`, which says what would happen and changes nothing. None takes out a set, a box or a rule: that is for you, in the page.
+
+## In a terminal
+
+```bash
+npm run yobrix -- do my-bricks.yobrix.json find_parts '{"words":"plate 2x4"}'
+npm run yobrix -- do my-bricks.yobrix.json add_sets '{"numbers":["31165"],"onlyTry":true}'
+npm run yobrix -- list my-bricks.yobrix.json --by place
+```
+
+`yobrix tools` tells all of them, with what they take. `yobrix list` writes a list for a spreadsheet, by `number`, by `set` or by `place`. Here nothing takes a
+change back: keep a copy.
+
+## The skills
+
+This repository is also a plugin of Claude Code, with two skills: `sort-bricks`, to sort, name and print, and `embed-yobrix`, to put a piece in a page. From
+a copy of it:
+
+```bash
+claude --plugin-dir /path/to/yobrix
+```
+
+## What goes out
+
+YoBriX sends nothing. What an assistant reads, your sets, your boxes and their names, goes to whoever runs it. The page is only served to this computer, and
+refuses what another site asks of it.

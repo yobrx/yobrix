@@ -3,10 +3,11 @@ import type { Catalogue } from '../catalogue/catalogue.ts';
 import type { SetInfo } from '../catalogue/types.ts';
 import { setNumber } from '../catalogue/catalogue.ts';
 import { compareNumbers } from '../order.ts';
-import { type OwnedSet, partsOfSets } from '../parts/parts.ts';
+import { type Collection, type OwnedSet, partsOfSets } from '../parts/parts.ts';
 import { cellsInOrder } from '../plan/places.ts';
 import type { Cell, Plan } from '../plan/types.ts';
-import type { Contents, Filled, Placed } from './contents.ts';
+import type { Project } from '../project/project.ts';
+import { type Contents, type Filled, type Placed, contentsOf } from './contents.ts';
 
 export interface ListLine extends Pick<Placed, 'part' | 'name' | 'now' | 'all'> {
   /** Empty when nothing says where it goes. */
@@ -24,6 +25,15 @@ export function listByNumber({ filled, apart }: Contents, plan: Plan): ListLine[
   for (const cell of cellsInOrder(plan)) for (const one of byCell.get(cell)?.parts ?? []) add(one, [cell]);
   for (const one of apart) add(one, []);
   return [...lines.values()].sort((a, b) => compareNumbers(a.part, b.part));
+}
+
+/** All that the labels and the lists are made of: what there is to sort now, and once the sets that stay built are taken apart too. */
+export async function readLines(
+  { project, plan, collection }: { project: Project; plan: Plan; collection: Collection }, catalogue: Catalogue,
+): Promise<{ contents: Contents; lines: ListLine[] }> {
+  const { parts } = await partsOfSets(project.sets.map((set) => ({ ...set, isBuilt: false })), catalogue);
+  const contents = contentsOf(plan, project.rules, collection.parts, parts);
+  return { contents, lines: listByNumber(contents, plan) };
 }
 
 /** What is in each cell, the most numerous first; the empty ones are left out. */

@@ -1,18 +1,23 @@
 // The page on its own: finds the catalogue and the project that the browser keeps, and shows the desk.
-import './yobrix.css';
+import '../view/yobrix.css';
 import { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { findCatalogue, takeCatalogue } from '../browser/catalogue-files.ts';
 import { choice, choose } from '../browser/choices.ts';
-import { atWork } from '../browser/project-files.ts';
+import { atWork, keepAtWork } from '../browser/project-files.ts';
+import { type SharedFile, readShared, sharedFile } from '../browser/shared-file.ts';
+import { WHOLE } from '../controller/zones.ts';
+import { PRINTS } from '../controller/printing.ts';
 import { type Language, type Say, languageOf, sayIn } from '../i18n/words.ts';
 import type { Catalogue } from '../model/catalogue/catalogue.ts';
 import { MAIN_FILE } from '../model/catalogue/types.ts';
 import { type Project, newProject, readProject } from '../model/project/project.ts';
 import { Desk } from '../view/Desk.tsx';
 
-/** What was at work the last time. Without it, or if it cannot be read any more, a new project. */
-async function firstProject(say: Say): Promise<Project> {
+/** The file one was started with; else what was at work the last time. Without it, or if it cannot be read any more, a new project. */
+async function firstProject(say: Say, shared: SharedFile | null): Promise<Project> {
+  const file = shared && await readShared();
+  if (file) return readProject(file.text);
   try {
     const text = await atWork();
     if (text) return readProject(text);
@@ -41,6 +46,10 @@ function NeedCatalogue({ say, onTaken, onLeave }: { say: Say; onTaken: (catalogu
   );
 }
 
+/** `?print=labels`: what is to be printed is shown at once, for whoever comes from elsewhere. */
+const asked = new URLSearchParams(location.search).get('print');
+const opens = PRINTS.find((one) => one === asked);
+
 function App() {
   const [language, setLanguage] = useState<Language>(() => languageOf(choice('language') ?? undefined, ...navigator.languages));
   const say = useMemo(() => sayIn(language), [language]);
@@ -48,18 +57,22 @@ function App() {
   const [catalogue, setCatalogue] = useState<Catalogue | null>();
   const [first, setFirst] = useState<Project | null>(null);
   const [asks, setAsks] = useState(false);
+  const [shared] = useState(sharedFile);
+  const [fault, setFault] = useState('');
   useEffect(() => {
     findCatalogue().then(setCatalogue, () => setCatalogue(null));
-    firstProject(say).then(setFirst, console.warn);
+    firstProject(say, shared).then(setFirst, (error: unknown) => setFault(say('tell.fault', { why: String(error) })));
   }, []);
   useEffect(() => { document.documentElement.lang = language; }, [language]);
   const around = useMemo(() => ({
-    say, language, askCatalogue: () => setAsks(true),
+    say, language, shared, opens, zones: WHOLE, icon: './icon.svg', root: document.documentElement,
+    keep: keepAtWork, print: () => window.print(), askCatalogue: () => setAsks(true),
     setLanguage: (next: Language) => {
       choose('language', next);
       setLanguage(next);
     },
   }), [say, language]);
+  if (fault) return <p className="empty fault" role="alert">{fault}</p>;
   if (catalogue === undefined || !first) return <p className="empty">{say('page.wait')}</p>;
   const take = (taken: Catalogue) => {
     setCatalogue(taken);

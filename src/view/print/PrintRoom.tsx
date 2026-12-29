@@ -26,7 +26,7 @@ function LabelsBar() {
 }
 
 export function PrintRoom() {
-  const { say, printing: { shown, show, ready } } = useDesk();
+  const { say, printing: { shown, show, ready, paper, print } } = useDesk();
   if (!shown) return null;
   const Shown = SHOWN[shown];
   return (
@@ -37,9 +37,9 @@ export function PrintRoom() {
         {shown === 'labels' && ready && <LabelsBar />}
         <span className="grow" />
         <span className="muted small">{say('print.advice')}</span>
-        <button type="button" className="btn main" disabled={!ready} onClick={() => window.print()}><Icon name="print" />{say('print.go')}</button>
+        <button type="button" className="btn main" disabled={!ready} onClick={print}><Icon name="print" />{say('print.go')}</button>
       </div>
-      <div className="paper">{ready ? <Shown /> : <p className="empty" role="status">{say('page.wait')}</p>}</div>
+      <div className="paper" ref={paper}>{ready ? <Shown /> : <p className="empty" role="status">{say('page.wait')}</p>}</div>
     </div>
   );
 }

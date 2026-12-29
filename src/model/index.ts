@@ -17,7 +17,7 @@ export { makePlan, type PlanSettings } from './plan/plan.ts';
 export type { Cell, Item, Piece, Plan, Reason } from './plan/types.ts';
 export { type Contents, contentsOf, type Filled } from './print/contents.ts';
 export { type Label, labelSheets, type LabelSheet } from './print/labels.ts';
-export { listByNumber, listByPlace, listBySet } from './print/lists.ts';
+export { type ListLine, listByNumber, listByPlace, listBySet, readLines, type SetList } from './print/lists.ts';
 export { type LabelSettings, settingsOf } from './print/settings.ts';
 export { type Tile, tilesOf } from './print/tiles.ts';
 export { newProject, type Project, readProject, writeProject } from './project/project.ts';

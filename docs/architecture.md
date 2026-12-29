@@ -8,13 +8,16 @@ Each layer only knows those that the table names. `tests/architecture.test.ts` c
 | `src/lang` | the texts, one file a language | itself |
 | `src/i18n` | says a key in a language | `lang` |
 | `src/told` | says a plan, a rule or a box in words | `model`, `i18n` |
-| `src/computer` | what needs a computer: the files, the downloads, the command line, the server of the page | `model`, `told`, `i18n`, `lang`, Node |
-| `src/browser` | what needs a browser: the project as a file, what is kept between two visits | `model` |
+| `src/assistant` | the tools of an assistant: what each one takes, and does with a project | `model`, `told` |
+| `src/computer` | what needs a computer: the files, the downloads, the command line, the servers of the page and of an assistant | `model`, `told`, `assistant`, `i18n`, `lang`, Node |
+| `src/browser` | what needs a browser: the project as a file, or one shared with other programs; what is kept between two visits | `model` |
 | `src/controller` | what the page does: the history, the search, what one drags, the menus, the keys | `browser`, `model`, `told`, `i18n`, React |
 | `src/view` | what the page shows, and nothing else | `controller`, `model`, `told`, `i18n`, React |
-| `src/app` | puts the page together, and its style sheet | `view`, `controller`, `browser`, `model`, `i18n`, React |
+| `src/parts` | the pieces for other pages, and their tags | `view`, `controller`, `browser`, `model`, `i18n`, React |
+| `src/app` | puts the page together | `view`, `controller`, `browser`, `model`, `i18n`, React |
 
-`src/model/index.ts` is what another application takes: it needs no package, React is only for the page.
+`src/model/index.ts` is what another application takes: it needs no package, React is only for the page. `src/controller/zones.ts` says which zones are
+shown: a piece is the page with some of them only, never a copy of it.
 
 ## In the model
 

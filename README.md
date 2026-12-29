@@ -7,7 +7,7 @@ own, or inside your application, with no server and no account.
 
 *[En français](README.fr.md)* · [What changed](CHANGELOG.md) · [Documentation](docs/README.md)
 
-> **At its beginnings.** One sorts and prints in the page. Taking a piece of it into another page is what comes next.
+> **At its beginnings.** It sorts, prints, goes in other pages and works with an assistant. Boxes named after what is in them are what comes next.
 
 - **All your sets at once**: their parts are added up, with those of their figures, and without the sets that stay built.
 - **It knows whether a part fits**: 38 785 parts have their size, and none is ever put where it does not go in.
@@ -16,6 +16,8 @@ own, or inside your application, with no server and no account.
 - **You have the last word**: move a cell or some parts with the mouse, undo, redo. What is put away stays where it is: see [the page](docs/page.md).
 - **Your rules first**: this category in that box, the figures together, the smallest parts in the smallest cells.
 - **Labels to print**: for the bottom, the top or any side of a box, with a picture of each part, the plan of the cells, and lists by part, by set and by place: see [labels and lists](docs/labels.md).
+- **With an assistant**: ask Claude in your own words where a part goes or what a new set changes, and see the boxes change: see [with an assistant](docs/assistants.md).
+- **In your own site**: the boxes, the search or the labels alone, by one file or a tag: see [in another page](docs/embedding.md).
 - **What is missing is told**: how many boxes to buy, and which parts have no room.
 - **Yours**: a project is a file that you keep. Nothing leaves your computer.
 
@@ -56,12 +58,11 @@ const plan = makePlan(itemsOf(parts, project.grouping), project);
 placesOf(plan).get('3001'); // the cells of the 2 x 4 brick
 ```
 
-It runs in a page as in Node, and takes no other package with it.
+It runs in a page as in Node, and takes no other package with it. To show something, `yobrix/parts` has [the pieces](docs/embedding.md).
 
 ## What comes next
 
-1. Each piece alone in any page, skills and MCP.
-2. Boxes named after what is in them.
+Boxes named after what is in them.
 
 ## Licence
 

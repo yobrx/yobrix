@@ -1,7 +1,7 @@
 {
   "name": "yobrix",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.5.0",
   "license": "MPL-2.0",
   "author": "Yoann Brieux",
   "type": "module",
@@ -16,15 +16,24 @@
     ".": {
       "types": "./dist/model/index.d.ts",
       "default": "./dist/model/index.js"
+    },
+    "./parts": {
+      "types": "./dist/parts/index.d.ts",
+      "default": "./dist/yobrix.js"
+    },
+    "./assistant": {
+      "types": "./dist/assistant/index.d.ts",
+      "default": "./dist/assistant/index.js"
     }
   },
   "files": [
     "dist"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && vite build",
+    "build": "tsc -p tsconfig.build.json && vite build && node scripts/build-parts.ts",
     "start": "npm run build && node src/computer/command-line.ts page",
     "dev": "vite",
+    "demo": "npm run build && node scripts/demo.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "node --test 'tests/**/*.test.ts'",
     "quality": "node scripts/quality.ts",

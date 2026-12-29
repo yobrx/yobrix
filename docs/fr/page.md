@@ -33,6 +33,7 @@ propres pièces. **Refaire le plan** recommence avec tout le reste ; ce qui est 
 | **Pièces** | Chaque pièce et ses endroits ; la recherche du haut les trie |
 | **Règles** | Le tri par famille, le remplissage d'une case, et ce qui va où |
 | **Étiquettes** | Ce qui s'imprime, et sur quelles faces des boîtes : voir [les étiquettes et les listes](labels.md) |
+| **Assistant** | Comment Claude, ou un autre, travaille sur le même projet : voir [avec un assistant](assistants.md) |
 
 ## Les touches
 
@@ -48,5 +49,5 @@ Sur un Mac, c'est `⌘` à la place de `Ctrl`.
 
 ## Où est votre travail
 
-Dans un fichier, quand vous enregistrez. En attendant, le navigateur garde ce que vous faites à chaque changement : fermer la page ne perd rien. Un
+Dans un fichier, quand vous enregistrez ; à chaque changement, quand la page a été lancée avec un fichier, par `yobrix page my-bricks.yobrix.json`. En attendant, le navigateur garde ce que vous faites à chaque changement : fermer la page ne perd rien. Un
 navigateur peut oublier : c'est le fichier qui compte. Safari et Firefox ne savent pas réécrire le même fichier, et en téléchargent un autre à chaque fois.

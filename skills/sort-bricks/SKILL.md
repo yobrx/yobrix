@@ -1,0 +1,49 @@
+---
+name: sort-bricks
+description: Sort a collection of LEGO bricks in boxes with YoBriX. Use when someone asks where a part goes, adds sets or boxes, wants to reorganise, name or label their boxes, asks how many boxes to buy, or wants lists of their parts. Works on a `.yobrix.json` file.
+---
+
+# Sort bricks with YoBriX
+
+Everything is in one file, `something.yobrix.json`: the sets, the boxes, the rules. The plan is computed from it. **Never guess where a part goes, nor
+edit the file by hand**: ask the tools.
+
+## The command
+
+`YOBRIX="node ${CLAUDE_PLUGIN_ROOT}/src/computer/command-line.ts"`; in a copy of YoBriX, `npm run --silent yobrix --`. It needs Node 24.
+
+```bash
+$YOBRIX do shelf.yobrix.json read_project
+$YOBRIX do shelf.yobrix.json find_parts '{"words":"plate 2x4"}'
+$YOBRIX do shelf.yobrix.json add_sets '{"numbers":["31165"],"onlyTry":true}'
+```
+
+`$YOBRIX tools` says every tool and what it takes. If the tools of a server named `yobrix` are there (MCP), use them instead: they are the same.
+
+When "There is no catalogue" comes: `--catalogue folder` says where one is. Making one downloads 180 MB from Rebrickable and LDraw and takes some minutes:
+ask the person first, then `$YOBRIX catalogue`.
+
+## How to go about it
+
+1. `read_project` first. Its `plan` says what has no room, what to buy, and the partitions to take out.
+2. Try before you change: `"onlyTry": true` on any tool that changes. Say in one or two sentences what would move.
+3. Copy the file before the first change of a session, and say where: `do` has no undo. The server and the page do.
+4. Change, then read `after`: `withoutRoom.pieces` is to be 0, or the person is to know.
+
+- **New sets**: `add_sets`, then say which boxes receive something, by the names written on them.
+- **More boxes**: `change_box` with `onlyTry` for each choice, and compare `after`.
+- **Names**: `read_cells` of one box, then `name_places`. Two or three plain words that a child reads: "Small plates", not "Plates, misc. 1-2 studs".
+  Keep the names that the person gave. A colour and a symbol help those who do not read yet.
+- **Parts that are really in their boxes** (`isPutAway`, or the person says so): moving them is work for someone. Ask first, and before `plan_anew` always.
+- Names of parts are in English; answer in the language of the person, and give the number of the part.
+
+## To print
+
+`$YOBRIX page shelf.yobrix.json` serves the page on this computer until it is stopped: start it in the background. Then give one of these addresses,
+and say to print at 100 %, without margins:
+
+- `http://localhost:4730/?print=labels`: a label for each cell, with a picture of each part;
+- `?print=byNumber`, `?print=bySet`, `?print=byPlace`: the lists.
+
+What is on the labels, and on which sides of the boxes, is chosen in the panel **Labels** of the page. For a spreadsheet:
+`$YOBRIX list shelf.yobrix.json --by place > list.csv` (`number`, `set` or `place`).

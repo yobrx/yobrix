@@ -2,6 +2,14 @@
 
 Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent. *[In English](CHANGELOG.md)*
 
+## 0.5.0, 2026-12-29
+
+- **Avec un assistant** : Claude, ou tout autre qui parle MCP, trouve une pièce, ajoute des sets, nomme les boîtes et déplace des pièces. Il ne fait que lire, sauf si vous dites autrement, et **Annuler** défait ce qu'il a fait.
+- **La page dans un fichier** : `yobrix page my-bricks.yobrix.json` y écrit à chaque changement, et montre aussitôt ce qu'un autre programme y écrit.
+- **Dans n'importe quelle page** : `Sorter`, `Boxes`, `Finder`, `Sets`, `Rules` et `Labels`, en un seul fichier, par un script ou en balises comme `<yobrix-boxes>`.
+- **Dans un terminal** : `yobrix do` se sert des outils d'un assistant, `yobrix list` écrit les listes pour un tableur.
+- **Deux skills** pour Claude Code : trier des briques, et mettre YoBriX dans une page.
+
 ## 0.4.0, 2026-12-29
 
 - **Des étiquettes à imprimer**, sur n'importe quelle face d'une boîte : le fond des cases, le dessus, les côtés, sous le couvercle. Chacune montre un nom, les pièces, ou les deux, et contient toutes ses pièces.

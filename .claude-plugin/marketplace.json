@@ -1,0 +1,6 @@
+{
+  "name": "yobrix",
+  "description": "YoBriX for Claude Code",
+  "owner": { "name": "Yoann Brieux" },
+  "plugins": [{ "name": "yobrix", "source": "./", "description": "Sort building bricks in boxes, print the labels, and put YoBriX in a web page." }]
+}

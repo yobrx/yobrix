@@ -8,13 +8,16 @@ Chaque couche ne connaît que celles que nomme le tableau. `tests/architecture.t
 | `src/lang` | les textes, un fichier par langue | lui-même |
 | `src/i18n` | dit une clé dans une langue | `lang` |
 | `src/told` | dit un plan, une règle ou une boîte avec des mots | `model`, `i18n` |
-| `src/computer` | ce qui demande un ordinateur : les fichiers, les téléchargements, la ligne de commande, le serveur de la page | `model`, `told`, `i18n`, `lang`, Node |
-| `src/browser` | ce qui demande un navigateur : le projet en fichier, ce qui se garde entre deux visites | `model` |
+| `src/assistant` | les outils d'un assistant : ce que chacun prend, et fait d'un projet | `model`, `told` |
+| `src/computer` | ce qui demande un ordinateur : les fichiers, les téléchargements, la ligne de commande, les serveurs de la page et d'un assistant | `model`, `told`, `assistant`, `i18n`, `lang`, Node |
+| `src/browser` | ce qui demande un navigateur : le projet en fichier, ou partagé avec d'autres programmes ; ce qui se garde entre deux visites | `model` |
 | `src/controller` | ce que fait la page : l'historique, la recherche, ce que l'on glisse, les menus, les touches | `browser`, `model`, `told`, `i18n`, React |
 | `src/view` | ce que montre la page, et rien d'autre | `controller`, `model`, `told`, `i18n`, React |
-| `src/app` | assemble la page, et sa feuille de style | `view`, `controller`, `browser`, `model`, `i18n`, React |
+| `src/parts` | les morceaux pour d'autres pages, et leurs balises | `view`, `controller`, `browser`, `model`, `i18n`, React |
+| `src/app` | assemble la page | `view`, `controller`, `browser`, `model`, `i18n`, React |
 
-`src/model/index.ts` est ce que prend une autre application : il ne demande aucun paquet, React ne sert qu'à la page.
+`src/model/index.ts` est ce que prend une autre application : il ne demande aucun paquet, React ne sert qu'à la page. `src/controller/zones.ts` dit quelles zones se
+montrent : un morceau est la page avec quelques-unes seulement, jamais une copie.
 
 ## Dans le modèle
 

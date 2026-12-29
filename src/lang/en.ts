@@ -8,8 +8,16 @@ yobrix where <project> <part> [--catalogue folder]
     says where a part goes
 yobrix new <project>
     writes an empty project
-yobrix page [--port 4730] [--catalogue folder]
-    serves the page on this computer, with its catalogue
+yobrix list <project> [--by number|set|place] [--catalogue folder]
+    writes a list for a spreadsheet, in CSV
+yobrix page [project] [--port 4730] [--catalogue folder]
+    serves the page on this computer, with its catalogue; with a project, it works in its file
+yobrix do <project> <tool> [what it takes, in JSON] [--catalogue folder]
+    changes a project, or reads it, with one of the tools of an assistant
+yobrix tools
+    says what these tools are
+yobrix mcp <project> [--write] [--catalogue folder]
+    serves these tools to an assistant, that starts it; without --write, it changes nothing
 
 The language follows the computer; YOBRIX_LANG=fr or en sets it.`,
   'catalogue.missing': 'There is no catalogue in {folder}. Make it with: yobrix catalogue',
@@ -42,6 +50,11 @@ The language follows the computer; YOBRIX_LANG=fr or en sets it.`,
   'where.unknown': 'The catalogue does not know part {part}',
   'where.nowhere': '{part} {name}: not in this plan',
   'where.here': '{part} {name}: {places}',
+  'list.now': 'Quantity now',
+  'list.all': 'Quantity with the sets that stay built',
+  'list.unknown': 'There is no list by {by}: {known}',
+  'do.notJson': 'What the tool takes has to be written in JSON, such as {}',
+  'assistant.readOnly': 'This project may only be read: give onlyTry to see what a change would do, or ask the person to start the server with --write',
   'rule.place': '{what} → {where}',
   'rule.more': '{parts} and {count} others',
   'rule.word': 'whose name has “{word}”',
@@ -119,6 +132,7 @@ The language follows the computer; YOBRIX_LANG=fr or en sets it.`,
   'do.down': 'Lower',
   'do.fold': 'Fold the panel',
   'do.unfold': 'Unfold the panel',
+  'do.copy': 'Copy',
   'ask.new': 'Start a new project? The one here is only kept in the file you saved.',
   'ask.open': 'Open another project? The changes of this one are not in a file.',
   'ask.removeBox': 'Remove {name}, with its rules?',
@@ -130,6 +144,7 @@ The language follows the computer; YOBRIX_LANG=fr or en sets it.`,
   'panel.parts': 'Parts',
   'panel.rules': 'Rules',
   'panel.labels': 'Labels',
+  'panel.assistant': 'Assistant',
   'page.notBuilt': 'The page is not built yet: npm run build',
   'page.notServed': 'The page cannot be served on port {port}: {why}. Another one: yobrix page --port 4740',
   'page.served': 'YoBriX is at {address}. Ctrl+C stops it.',
@@ -148,6 +163,16 @@ The language follows the computer; YOBRIX_LANG=fr or en sets it.`,
   'need.why': 'YoBriX needs the list of sets and parts. Make it once on a computer with “yobrix catalogue”, then choose all the files of its folder here. They stay in this browser.',
   'need.choose': 'Choose the files',
   'need.wrong': 'The file {file} is not among those chosen, or cannot be read.',
+  'assistant.what': 'An assistant such as Claude can work on this project with you: you ask it in your own words, and see the boxes change here.',
+  'assistant.connect': 'Once, in a terminal, with Claude Code; the command after “--” is good for any assistant that speaks MCP:',
+  'assistant.write': 'It may change the project, and not only read it',
+  'assistant.noFile': 'For this, the page and the assistant share a file. Save the project, then open the page with it:',
+  'assistant.ask': 'What one may ask',
+  'assistant.example1': 'Where does the 2 x 4 plate go?',
+  'assistant.example2': 'I just got set 31165. What is new to put away, and in which boxes?',
+  'assistant.example3': 'What would two more boxes change?',
+  'assistant.example4': 'Give each box a name that a child of six understands.',
+  'assistant.private': 'YoBriX sends nothing itself. What an assistant reads, your sets and your boxes, goes to whoever runs it.',
   'tell.moved': 'Moved',
   'tell.movedSome': '{left} pieces had no room, and stayed',
   'tell.size': 'It is too large for this cell',
@@ -156,6 +181,9 @@ The language follows the computer; YOBRIX_LANG=fr or en sets it.`,
   'tell.saved': 'Saved: {file}',
   'tell.fault': 'It did not work: {why}',
   'tell.unknownSets': 'Not in the catalogue: {sets}',
+  'tell.changedOutside': 'The file was changed by another program. “Undo” goes back.',
+  'tell.copied': 'Copied',
+  'tell.notCopied': 'It could not be copied: select it by hand',
   'cell.none': 'Choose a cell: what goes in it is told here.',
   'cell.name': 'Name of what is in it',
   'cell.emptyCell': 'Nothing goes there.',

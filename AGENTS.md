@@ -17,5 +17,6 @@ any web application, whole or in parts. Three aims decide everything:
 - The repository is private until the user orders otherwise. Publishing it, or a package of it, is for them to say.
 - Never the logo of the LEGO Group, nor its pictures; its name only to say what the parts are, with the sentence of the README.
 - `CHANGELOG.md`, `README.md`, the documentation and their French versions are kept true with each change.
+- A piece for other pages is the page with some zones only; a tool of an assistant never takes out a set, a box or a rule. What `docs/embedding.md` says stays true for the pages that use it.
 - The skill `check` before a commit and before saying that something works.
 - A commit is named `Version x.y.z: what it brings`, or says in one line what it does.

@@ -1,14 +1,15 @@
 // The whole page: the bars, the boxes, and the panels under them.
-import { useRef } from 'react';
-import { type Around, DeskShared, useDesk, useMadeDesk } from '../controller/desk.ts';
+import { useEffect, useRef } from 'react';
+import { type Around, type Desk as Shown, DeskShared, useDesk, useMadeDesk } from '../controller/desk.ts';
 import { menusOf, printLines } from '../controller/menus.ts';
-import { PANELS, type Panel } from '../controller/screen.ts';
+import type { Panel } from '../controller/screen.ts';
 import { useShortcuts } from '../controller/shortcuts.ts';
 import type { Catalogue } from '../model/catalogue/catalogue.ts';
 import type { Project } from '../model/project/project.ts';
-import { MenuBar, ToolBar } from './Bars.tsx';
+import { MenuBar, SearchBar, ToolBar } from './Bars.tsx';
 import { Boxes } from './Boxes.tsx';
 import { IconButton } from './basics.tsx';
+import { AssistantPanel } from './panels/AssistantPanel.tsx';
 import { BoxPanel } from './panels/BoxPanel.tsx';
 import { CellPanel } from './panels/CellPanel.tsx';
 import { LabelsPanel } from './panels/LabelsPanel.tsx';
@@ -20,20 +21,25 @@ import { PrintRoom } from './print/PrintRoom.tsx';
 
 const SHOWN: Record<Panel, () => React.ReactNode> = {
   summary: SummaryPanel, cell: CellPanel, box: BoxPanel, sets: SetsPanel, parts: PartsPanel, rules: RulesPanel, labels: LabelsPanel,
+  assistant: AssistantPanel,
 };
 
 function Panels() {
-  const { say, screen: { panel, isFolded, setFolded, open } } = useDesk();
+  const { say, zones, screen: { panel, isFolded, setFolded, open } } = useDesk();
+  if (!zones.panels.length) return null;
   const Shown = SHOWN[panel];
+  const isAlone = !zones.boxes;
+  if (zones.panels.length === 1)
+    return <section className={`panels${isAlone ? ' alone' : ''}`} aria-label={say(`panel.${panel}`)}><div className="panel"><Shown /></div></section>;
   return (
-    <section className={`panels${isFolded ? ' folded' : ''}`} aria-label={say('panel.panels')}>
+    <section className={`panels${isFolded ? ' folded' : ''}${isAlone ? ' alone' : ''}`} aria-label={say('panel.panels')}>
       <div className="tabs">
         <div role="tablist" aria-label={say('panel.panels')}>
-          {PANELS.map((one) => (
+          {zones.panels.map((one) => (
             <button key={one} type="button" role="tab" aria-selected={panel === one && !isFolded} onClick={() => open(one)}>{say(`panel.${one}`)}</button>
           ))}
         </div>
-        <IconButton name={isFolded ? 'unfold' : 'fold'} label={say(isFolded ? 'do.unfold' : 'do.fold')} onPress={() => setFolded(!isFolded)} />
+        {!isAlone && <IconButton name={isFolded ? 'unfold' : 'fold'} label={say(isFolded ? 'do.unfold' : 'do.fold')} onPress={() => setFolded(!isFolded)} />}
       </div>
       {!isFolded && <div className="panel" role="tabpanel" key={panel}><Shown /></div>}
     </section>
@@ -44,21 +50,27 @@ function Page() {
   const desk = useDesk();
   const field = useRef<HTMLInputElement>(null);
   const menus = menusOf(desk, () => field.current?.focus());
-  useShortcuts(desk.printing.shown ? printLines(desk) : menus.flatMap(({ groups }) => groups.flat()));
-  const { message } = desk;
+  useShortcuts(desk.printing.shown ? printLines(desk) : menus.flatMap(({ groups }) => groups.flat()), desk.root);
+  const { message, zones } = desk;
   if (desk.printing.shown) return <PrintRoom />;
   return (
     <div className="yobrix">
-      <MenuBar menus={menus} />
-      <ToolBar field={field} />
-      <main><Boxes /></main>
+      {zones.menus && <MenuBar menus={menus} />}
+      {zones.tools === 'all' && <ToolBar field={field} />}
+      {zones.tools === 'search' && <SearchBar field={field} />}
+      {zones.boxes && <main><Boxes /></main>}
       <Panels />
       <div className="messages" role="status">{message && <p className={message.isFault ? 'fault' : undefined}>{message.text}</p>}</div>
     </div>
   );
 }
 
-export function Desk({ first, catalogue, around }: { first: Project; catalogue: Catalogue; around: Around }) {
+export function Desk({ first, catalogue, around, onDrawn }: {
+  first: Project; catalogue: Catalogue; around: Around;
+  /** Gives the desk after each drawing, to whoever drives it from outside. */
+  onDrawn?: (desk: Shown) => void;
+}) {
   const desk = useMadeDesk(first, catalogue, around);
+  useEffect(() => onDrawn?.(desk));
   return <DeskShared value={desk}><Page /></DeskShared>;
 }

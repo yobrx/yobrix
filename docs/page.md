@@ -33,6 +33,7 @@ As soon as you say that a cell is put away, or move something, the plan stays as
 | **Parts** | Each part and its places; the search at the top sorts them out |
 | **Rules** | Sorting by family, how full a cell may be, and what goes where |
 | **Labels** | What is printed, and on which faces of the boxes: see [labels and lists](labels.md) |
+| **Assistant** | How Claude, or another one, works on the same project: see [with an assistant](assistants.md) |
 
 ## Keys
 
@@ -48,5 +49,5 @@ On a Mac, it is `⌘` in place of `Ctrl`.
 
 ## Where your work is
 
-In a file, when you save. Meanwhile, the browser keeps what you do at each change, so that closing the page loses nothing. A browser may forget it: the
+In a file, when you save; at each change, when the page was started with one, by `yobrix page my-bricks.yobrix.json`. Meanwhile, the browser keeps what you do at each change, so that closing the page loses nothing. A browser may forget it: the
 file is what counts. Safari and Firefox cannot write the same file again, and download another each time.

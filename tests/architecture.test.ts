@@ -13,10 +13,12 @@ const LAYERS: { [folder: string]: { knows: string[]; packages: string[] } } = {
   lang: { knows: ['lang'], packages: [] },
   i18n: { knows: ['i18n', 'lang'], packages: [] },
   told: { knows: ['told', 'i18n', 'model'], packages: [] },
-  computer: { knows: ['computer', 'told', 'i18n', 'lang', 'model'], packages: ['node:'] },
+  assistant: { knows: ['assistant', 'told', 'model'], packages: [] },
+  computer: { knows: ['computer', 'assistant', 'told', 'i18n', 'lang', 'model'], packages: ['node:'] },
   browser: { knows: ['browser', 'model'], packages: [] },
   controller: { knows: ['controller', 'browser', 'told', 'i18n', 'model'], packages: ['react'] },
   view: { knows: ['view', 'controller', 'told', 'i18n', 'model'], packages: ['react'] },
+  parts: { knows: ['parts', 'view', 'controller', 'browser', 'i18n', 'model'], packages: ['react'] },
   app: { knows: ['app', 'view', 'controller', 'browser', 'i18n', 'model'], packages: ['react'] },
 };
 

@@ -3,15 +3,13 @@ import { useMemo, useState } from 'react';
 import { useDesk } from '../../controller/desk.ts';
 import type { Say } from '../../i18n/words.ts';
 import type { Container } from '../../model/containers/containers.ts';
-import type { FamilySettings } from '../../model/families/families.ts';
+import { type FamilySettings, USUAL_FAMILIES } from '../../model/families/families.ts';
 import { unitName } from '../../model/containers/names.ts';
 import type { Rule, RuleMatch } from '../../model/rules/rules.ts';
 import { shiftedRule, switchedRule, withRuleFor, withoutRule } from '../../model/project/changes.ts';
 import { ruleTold } from '../../told/rules.ts';
 import { Check, Field, Icon, IconButton, Num } from '../basics.tsx';
 
-/** What one starts from when one sorts by family for the first time. */
-const FAMILIES = { commonFrom: 25, commonUpTo: 2 };
 
 function Settings() {
   const { say, project: { families, fill, grouping }, change } = useDesk();
@@ -20,7 +18,7 @@ function Settings() {
   return (
     <fieldset>
       <Check label={say('rules.byFamily')} checked={!!families} onChange={(on) =>
-        change(({ families: _, ...others }) => (on ? { ...others, families: FAMILIES } : others))} />
+        change(({ families: _, ...others }) => (on ? { ...others, families: USUAL_FAMILIES } : others))} />
       {families ? (
         <>
           <Field label={say('rules.commonFrom')}>

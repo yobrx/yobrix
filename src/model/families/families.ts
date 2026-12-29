@@ -24,6 +24,9 @@ export interface FamilySettings {
   moved?: Record<string, Family>;
 }
 
+/** Until the person says otherwise. */
+export const USUAL_FAMILIES: FamilySettings = { commonFrom: 25, commonUpTo: 2 };
+
 /** A plate that is four studs wide, give or take what a drawing allows. */
 const LARGE_WIDTH = 30;
 /** Between a plate of one stud and one of two. */

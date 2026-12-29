@@ -7,7 +7,7 @@ ou dans votre application, sans serveur et sans compte.
 
 *[In English](README.md)* · [Ce qui a changé](CHANGELOG.fr.md) · [Documentation](docs/fr/README.md)
 
-> **À ses débuts.** On range et on imprime dans la page. En prendre un morceau dans une autre page est la suite.
+> **À ses débuts.** Il trie, imprime, va dans d'autres pages et travaille avec un assistant. Des boîtes nommées d'après leur contenu sont la suite.
 
 - **Tous vos sets à la fois** : leurs pièces s'additionnent, avec celles de leurs figurines, et sans les sets qui restent montés.
 - **Il sait si une pièce entre** : 38 785 pièces ont leur taille, et aucune n'est jamais mise là où elle ne rentre pas.
@@ -16,6 +16,8 @@ ou dans votre application, sans serveur et sans compte.
 - **Vous avez le dernier mot** : déplacez une case ou quelques pièces à la souris, annulez, refaites. Ce qui est rangé reste à sa place : voir [la page](docs/fr/page.md).
 - **Vos règles d'abord** : cette catégorie dans cette boîte, les figurines ensemble, les plus petites pièces dans les plus petites cases.
 - **Des étiquettes à imprimer** : pour le fond, le dessus ou n'importe quel côté d'une boîte, avec une image de chaque pièce, le plan des cases, et des listes par pièce, par set et par endroit : voir [les étiquettes et les listes](docs/fr/labels.md).
+- **Avec un assistant** : demandez à Claude, avec vos mots, où va une pièce ou ce que change un nouveau set, et voyez les boîtes changer : voir [avec un assistant](docs/fr/assistants.md).
+- **Dans votre site** : les boîtes, la recherche ou les étiquettes seules, par un fichier ou une balise : voir [dans une autre page](docs/fr/embedding.md).
 - **Ce qui manque est dit** : combien de boîtes acheter, et quelles pièces n'ont pas de place.
 - **À vous** : un projet est un fichier que vous gardez. Rien ne quitte votre ordinateur.
 
@@ -56,12 +58,11 @@ const plan = makePlan(itemsOf(parts, project.grouping), project);
 placesOf(plan).get('3001'); // les cases de la brique 2 x 4
 ```
 
-Il tourne dans une page comme dans Node, et n'amène aucun autre paquet.
+Il tourne dans une page comme dans Node, et n'amène aucun autre paquet. Pour montrer quelque chose, `yobrix/parts` a [les morceaux](docs/fr/embedding.md).
 
 ## La suite
 
-1. Chaque morceau seul dans n'importe quelle page, des skills et MCP.
-2. Des boîtes nommées d'après leur contenu.
+Des boîtes nommées d'après leur contenu.
 
 ## Licence
 

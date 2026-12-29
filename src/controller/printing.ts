@@ -1,11 +1,11 @@
 // What is printed: the labels, or one of the lists. All that it needs is read once one asks for it.
-import { useEffect, useMemo, useState } from 'react';
-import { partsOfSets } from '../model/parts/parts.ts';
-import { type Contents, contentsOf } from '../model/print/contents.ts';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { Contents } from '../model/print/contents.ts';
 import { labelSheets } from '../model/print/labels.ts';
-import { type ListLine, type SetList, listByNumber, listBySet } from '../model/print/lists.ts';
+import { type ListLine, type SetList, listBySet, readLines } from '../model/print/lists.ts';
 import { settingsOf } from '../model/print/settings.ts';
 import { drawnLabel, faultsOf } from '../told/drawn.ts';
+import type { Around } from './desk.ts';
 import type { Work } from './work.ts';
 
 export const PRINTS = ['labels', 'byNumber', 'bySet', 'byPlace'] as const;
@@ -19,20 +19,20 @@ export interface Ready {
   pictures: Map<string, string>;
 }
 
-async function readied(shown: Print, { project, plan, collection, catalogue }: Work): Promise<Ready> {
-  const { parts } = await partsOfSets(project.sets.map((set) => ({ ...set, isBuilt: false })), catalogue);
-  const contents = contentsOf(plan, project.rules, collection.parts, parts);
-  const lines = listByNumber(contents, plan);
+async function readied(shown: Print, work: Work): Promise<Ready> {
+  const { project, catalogue } = work;
+  const listed = await readLines(work, catalogue);
   const [pictures, sets] = await Promise.all([
-    catalogue.pictures(parts.map(({ number }) => number)),
-    shown === 'bySet' ? listBySet(project.sets, lines, catalogue) : [],
+    catalogue.pictures(listed.lines.map(({ part }) => part)),
+    shown === 'bySet' ? listBySet(project.sets, listed.lines, catalogue) : [],
   ]);
-  return { contents, lines, sets, pictures };
+  return { ...listed, sets, pictures };
 }
 
-export function usePrinting(work: Work, onFault: (error: unknown) => void) {
+export function usePrinting(work: Work, around: Pick<Around, 'print' | 'opens'>, onFault: (error: unknown) => void) {
   const { project, plan, collection } = work;
-  const [shown, show] = useState<Print | null>(null);
+  const [shown, show] = useState<Print | null>(around.opens ?? null);
+  const paper = useRef<HTMLDivElement>(null);
   /** The kind of box whose labels are wanted; null for all of them. */
   const [only, setOnly] = useState<string | null>(null);
   const [ready, setReady] = useState<Ready | null>(null);
@@ -55,7 +55,8 @@ export function usePrinting(work: Work, onFault: (error: unknown) => void) {
   }, [ready, shown, only, project.containers, plan, settings]);
   const faults = sheets.flatMap(({ laid }) => laid.map(({ drawn }) => faultsOf(drawn, settings)));
   return {
-    shown, show, only, setOnly, ready, settings, sheets,
+    shown, show, paper, only, setOnly, ready, settings, sheets,
+    print: () => { if (ready && paper.current) around.print(paper.current); },
     count: faults.length,
     tooFull: faults.filter(({ isTooFull }) => isTooFull).length,
     withoutNumbers: faults.filter(({ lacksNumbers }) => lacksNumbers).length,

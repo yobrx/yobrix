@@ -1,5 +1,5 @@
 // The changes a person makes to a project, one by one. Each gives a new project and leaves the one before as it was, for "Undo".
-import { type Container, cellKey } from '../containers/containers.ts';
+import { type Container, type UnitPlace, cellKey } from '../containers/containers.ts';
 import type { Mark } from '../containers/marks.ts';
 import type { OwnedSet } from '../parts/parts.ts';
 import type { LabelSettings } from '../print/settings.ts';
@@ -72,6 +72,12 @@ export function marked(project: Project, id: string, unit: number, change: Parti
   const own = project.containers.find((one) => one.id === id);
   const mark = Object.fromEntries(Object.entries({ ...own?.marks?.[unit], ...change }).filter(([, value]) => value !== undefined));
   return changedContainer(project, id, { marks: { ...own?.marks, [unit]: mark } });
+}
+
+/** Packs a box in another, to carry it there; without a place, it is taken out. */
+export function packed(project: Project, { container: id, unit }: UnitPlace, place: UnitPlace | null): Project {
+  const { [unit]: _, ...others } = project.containers.find((one) => one.id === id)?.packedIn ?? {};
+  return changedContainer(project, id, { packedIn: place ? { ...others, [unit]: place } : others });
 }
 
 export const switchedRule = (project: Project, id: string, on: boolean): Project =>

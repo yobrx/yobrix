@@ -46,6 +46,7 @@ All of it may be left out; [labels and lists](labels.md) tells what each one doe
 | `withBadge`, `withName`, `withNumbers`, `withQuantities` | What is on them |
 | `withVariants`, `withBuilt`, `withEmpty` | A picture for each version, the parts of the sets that stay built, the empty cells |
 | `withPhotos` | The real pictures of the parts, those that are on the computer, in place of the drawings |
+| `withBoxes` | The boxes carried in this one, by their codes: see `packedIn` |
 | `withPlan`, `onePerPage` | The plan of the box on its top, and each label alone on a page of its size |
 
 ## A cell that stays

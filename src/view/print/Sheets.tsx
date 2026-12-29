@@ -2,11 +2,11 @@
 import type { CSSProperties } from 'react';
 import { useDesk } from '../../controller/desk.ts';
 import type { PrintedSheet } from '../../controller/printing.ts';
-import { LINE, numberFont, pictureSide, tileHeight } from '../../model/print/fit.ts';
+import { BADGE_GAP, BADGE_LINE, LINE, numberFont, pictureSide, tileHeight } from '../../model/print/fit.ts';
 import { NOTE, placeOf } from '../../model/print/labels.ts';
 import type { Area } from '../../model/print/faces.ts';
 import type { Tile } from '../../model/print/tiles.ts';
-import { type Drawn, type DrawnLabel } from '../../told/drawn.ts';
+import { type Drawn, type DrawnBoxes, type DrawnLabel } from '../../told/drawn.ts';
 import { codeOf } from '../../told/labels.ts';
 import { Badge } from '../Badge.tsx';
 
@@ -53,9 +53,17 @@ function Content({ of: { code, mark, tiles, fit: { pad, title, grid } } }: { of:
   );
 }
 
+const BoxesInside = ({ of: { words, badges, font, height } }: { of: DrawnBoxes }) => (
+  <div className="label-boxes" style={{ height: mm(height), fontSize: mm(font), lineHeight: BADGE_LINE, columnGap: `${BADGE_GAP}em` }}>
+    <span>{words}</span>
+    {badges.map(({ code, mark }, i) => <span key={i}><Badge mark={mark} code={code} /></span>)}
+  </div>
+);
+
 const Drawing = ({ of, area }: { of: DrawnLabel; area: Area }) => (
   <div className="label" style={boxOf(area)}>
-    <Content of={of} />
+    <div className="label-main" style={{ height: mm(area.height - (of.boxes?.height ?? 0)) }}><Content of={of} /></div>
+    {of.boxes && <BoxesInside of={of.boxes} />}
     {of.spots.map((spot) => (
       <div key={spot.key} className="label-spot" style={{ ...boxOf(spot), left: mm(spot.left), top: mm(spot.top) }}><Content of={spot} /></div>
     ))}

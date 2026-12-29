@@ -11,6 +11,8 @@ export const LINE = 1.15;
 /** The most of a label that its title takes, when there are parts under it. */
 const MOST_TITLE = 0.4;
 
+const between = (value: number, least: number, most: number): number => Math.max(least, Math.min(most, value));
+
 /** About how wide a letter is, for one of a height of 1: enough to know when a line is full. Arial, in bold. */
 function widthOf(letter: string): number {
   if (/[iljtfrI.,:;'’!|()/ \-1]/.test(letter)) return 0.36;
@@ -54,6 +56,30 @@ function titleIn(area: Area, name: string, badge: number, most: number): Title {
   }
 }
 
+export interface Strip {
+  /** The height of its letters. */
+  font: number;
+  height: number;
+}
+/** The height of a line of badges, and what is left between two of them, in heights of letters. */
+export const [BADGE_LINE, BADGE_GAP] = [1.8, 0.4];
+
+/** A line of words and badges, on as many lines as it takes, in letters that leave it at most `share` of the height. */
+export function stripIn({ width, height }: Area, words: string, badges: number[], share: number): Strip {
+  const small = Math.min(width, height);
+  const room = width - 2 * between(small * 0.03, 0.6, 3);
+  for (let font = between(small / 12, LEAST_LETTERS, 14); ; font = Math.max(LEAST_LETTERS, font * 0.95)) {
+    let [lines, used] = [1, 0];
+    for (const wide of [textWidth(words), ...badges]) {
+      const next = (wide + BADGE_GAP) * font;
+      if (used && used + next > room) [lines, used] = [lines + 1, 0];
+      used += next;
+    }
+    const strip = { font, height: (lines * BADGE_LINE + BADGE_GAP) * font };
+    if (strip.height <= height * share || font <= LEAST_LETTERS) return strip;
+  }
+}
+
 export interface Grid {
   /** The side of a picture with its number. */
   tile: number;
@@ -85,8 +111,6 @@ function tilesIn(numbers: string[], area: Area, most: number, withNumbers: boole
     ?? gridOf(numbers.length, area, most, 0, false)
     ?? { tile: LEAST_TILE, columns: Math.max(1, Math.floor(area.width / LEAST_TILE)), withNumbers: false, isTooFull: true };
 }
-
-const between = (value: number, least: number, most: number): number => Math.max(least, Math.min(most, value));
 
 export interface Fitted {
   /** White all around. */

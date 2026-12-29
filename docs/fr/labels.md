@@ -29,6 +29,11 @@ trop grand s'imprime en deux moitiés, à poser côte à côte ; en A3, la plupa
 
 ![Le plan d'une mallette, chaque case à sa place](images/lid.webp)
 
+## Une boîte qui en contient d'autres
+
+Dans le panneau **Boîte**, `Rangée dans` dit dans quelle boîte plus grande celle-ci est gardée. Les étiquettes de la plus grande le disent alors, avec le
+code et la couleur de chaque boîte à l'intérieur, même quand elle ne contient aucune pièce en vrac.
+
 ## Les listes
 
 | Liste | À quoi elle sert |

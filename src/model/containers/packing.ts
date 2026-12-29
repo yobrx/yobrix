@@ -48,5 +48,18 @@ function goIn(room: Size, boxes: Size[], { isLengthwise, isWideBeside }: Way): b
   });
 }
 
+/** Kind after kind, as by hand: rows of the same box across the room, each kind turned the way that takes the least of its length. */
+function goInRows({ length, width, height }: Size, boxes: Size[]): boolean {
+  const kinds = Map.groupBy(boxes, (box) => [box.length, box.width, box.height].join());
+  const taken = [...kinds.values()].map((same) => {
+    const [box] = same;
+    const turns = [[box.length, box.width], [box.width, box.length]].map(([along, across]) =>
+      Math.ceil(same.length / (Math.floor(width / across) * Math.floor(height / box.height))) * along);
+    return Math.min(...turns);
+  });
+  return taken.reduce((sum, one) => sum + one, 0) <= length;
+}
+
 export const allGoIn = (room: Size, boxes: Size[]): boolean =>
-  ORDERS.some((order) => WAYS.some((way) => goIn(room, boxes.toSorted(order), way)));
+  goInRows(room, boxes) || goInRows({ ...room, length: room.width, width: room.length }, boxes)
+  || ORDERS.some((order) => WAYS.some((way) => goIn(room, boxes.toSorted(order), way)));

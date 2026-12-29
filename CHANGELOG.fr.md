@@ -2,6 +2,10 @@
 
 Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent. *[In English](CHANGELOG.md)*
 
+## 0.10.0, 2026-12-29
+
+- **Une boîte qui en contient d'autres le dit sur ses étiquettes** : « Contient les boîtes » ou, quand elle a aussi des pièces, « Contient aussi les boîtes », avec le code et la couleur de chacune. Dans le panneau **Boîte**, `Rangée dans` dit où une boîte est gardée ; un assistant le fait avec `pack_boxes`. On peut l'enlever des étiquettes.
+
 ## 0.9.2, 2026-12-29
 
 - La liste endroit par endroit suit les codes écrits sur les boîtes (1, 2, 3… puis A1, A2…), imprimée ou dans un tableur. Elle allait modèle par modèle : une boîte d'une autre taille était loin de son numéro.

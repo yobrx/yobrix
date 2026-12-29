@@ -204,7 +204,9 @@ fieldset .wide { flex-basis: 100%; }
 .label-spot { border: .2mm solid #999; }
 .label-spot, .label-in { overflow: hidden; }
 .label-in { display: flex; flex-direction: column; height: 100%; }
-.label > .label-in { position: absolute; inset: 0; }
+.label-main { position: absolute; inset: 0 0 auto; }
+.label-boxes { position: absolute; inset: auto 0 0; display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: center; overflow: hidden; border-top: .2mm solid #999; padding-top: .3em; font-weight: 700; white-space: nowrap; }
+.label-boxes > span { display: flex; align-items: center; height: 1.8em; }
 .label-title { display: flex; align-items: center; gap: .35em; flex: none; font-weight: 700; white-space: nowrap; }
 .label-note { font-size: 2.6mm; line-height: 5mm; color: #555; white-space: nowrap; overflow: hidden; }
 .tiles { flex: 1; min-height: 0; display: grid; align-content: center; }

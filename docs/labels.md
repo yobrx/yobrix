@@ -29,6 +29,11 @@ large is printed in two halves, to put side by side; on A3, most hold in one.
 
 ![The plan of a case, each cell at its place](images/lid.webp)
 
+## A box that holds other boxes
+
+In the panel **Box**, `Carried in` says in which larger box this one is kept. The labels of the larger one then say so, with the code and the colour of
+each box inside, even when it holds no loose part.
+
 ## The lists
 
 | List | What it is for |

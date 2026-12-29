@@ -1,11 +1,12 @@
 // The tools that change the project. None takes out a set, a box or a rule: that is for the person, in the page.
 import { type Language, sayIn } from '../i18n/words.ts';
 import type { Container, Size } from '../model/containers/containers.ts';
+import { carriedIn, unitKey } from '../model/containers/nesting.ts';
 import { COLOURS, type Mark, SYMBOLS } from '../model/containers/marks.ts';
 import { USUAL_FAMILIES } from '../model/families/families.ts';
 import type { OwnedSet } from '../model/parts/parts.ts';
 import type { Grouping } from '../model/plan/items.ts';
-import { changedContainer, changedSet, marked, renamed, switchedRule, withContainer, withRuleFor, withSets } from '../model/project/changes.ts';
+import { changedContainer, changedSet, marked, packed, renamed, switchedRule, withContainer, withRuleFor, withSets } from '../model/project/changes.ts';
 import { type Moved, madeAnew, movedParts, putAway, swapped } from '../model/project/moves.ts';
 import type { Project } from '../model/project/project.ts';
 import type { RuleMatch } from '../model/rules/rules.ts';
@@ -104,6 +105,24 @@ const namePlaces = changes<{ places: Named[] }>({
   change: ({ project }, { places }) => places.reduce(namedAt, project),
 });
 
+function packedAt(project: Project, at: string, into: string): Project {
+  const { box, unit } = placeIn(project, at);
+  if (!into) return packed(project, { container: box.id, unit }, null);
+  const host = placeIn(project, into);
+  const place = { container: host.box.id, unit: host.unit };
+  if (host.box.cells > 1) throw new Impossible(`"${into}" has cells: boxes go in a plain box`);
+  const isItself = host.box.id === box.id && host.unit === unit;
+  if (isItself || host.box.packedIn?.[host.unit] || carriedIn(project.containers).has(unitKey({ container: box.id, unit })))
+    throw new Impossible(`"${at}" cannot go in "${into}": a box that is in another holds no other`);
+  return packed(project, { container: box.id, unit }, place);
+}
+
+const packBoxes = changes<{ boxes: string[]; into: string }>({
+  about: 'Says that boxes are carried in a larger one. They take their room from its parts, and its labels say which boxes are inside.',
+  takes: fields({ boxes: listOf(text('A box: crate#2'), 'The boxes'), into: text('The box they go in, such as chest#1; empty to take them out') }),
+  change: ({ project }, { boxes, into }) => boxes.reduce((now, at) => packedAt(now, at, into), project),
+});
+
 const nameAfterContent = changes<{ language: Language }>({
   about: 'Names all the boxes and the cells after what the plan puts in them, in short words. A name that the person wrote is never replaced; one given here '
     + 'before is brought up to date.',
@@ -195,7 +214,7 @@ const planAnew = changes({
 });
 
 export const CHANGING = {
-  add_sets: addSets, change_set: changeSet, add_box: addBox, change_box: changeBox, name_places: namePlaces,
+  add_sets: addSets, change_set: changeSet, add_box: addBox, change_box: changeBox, name_places: namePlaces, pack_boxes: packBoxes,
   name_after_content: nameAfterContent, add_rule: addRule,
   switch_rule: switchRule, change_sorting: changeSorting, move_parts: moveParts, swap_cells: swapCells,
   mark_put_away: markPutAway, plan_anew: planAnew,

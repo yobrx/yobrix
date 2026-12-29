@@ -58,10 +58,9 @@ export function usePrinting(work: Work, around: Pick<Around, 'print' | 'opens' |
   const settings = useMemo(() => settingsOf(project.labels), [project.labels]);
   const sheets = useMemo(() => {
     if (!ready || shown !== 'labels') return [];
-    const containers = project.containers.filter(({ id }) => !only || id === only);
-    return labelSheets(plan, ready.contents.filled, containers, settings)
-      .map((sheet) => ({ ...sheet, laid: sheet.laid.map((one) => ({ ...one, drawn: drawnLabel(one.label, settings) })) }));
-  }, [ready, shown, only, project.containers, plan, settings]);
+    return labelSheets(plan, ready.contents.filled, project.containers, settings, only)
+      .map((sheet) => ({ ...sheet, laid: sheet.laid.map((one) => ({ ...one, drawn: drawnLabel(one.label, settings, around.say) })) }));
+  }, [ready, shown, only, project.containers, plan, settings, around.say]);
   const faults = sheets.flatMap(({ laid }) => laid.map(({ drawn }) => faultsOf(drawn, settings)));
   return {
     shown, show, paper, only, setOnly, ready, settings, sheets,

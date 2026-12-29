@@ -28,6 +28,7 @@ What follows `--` is good for any assistant that starts its own servers. Without
 | `find_parts`, `find_sets`, `read_sets` | Where a part goes; a set of the catalogue; what a set would bring |
 | `add_sets`, `change_set` | Adds sets; changes how many there are, and whether they stay built |
 | `add_box`, `change_box`, `name_places` | Adds a kind of box; changes it; names boxes and cells, with a colour and a symbol |
+| `pack_boxes` | Says that boxes are carried in a larger one, or takes them out |
 | `name_after_content` | Gives boxes and cells a short name that says what is in them, but for those that you named |
 | `add_rule`, `switch_rule`, `change_sorting` | What goes where, and how everything is sorted |
 | `move_parts`, `swap_cells`, `mark_put_away`, `plan_anew` | As with the mouse in [the page](page.md) |

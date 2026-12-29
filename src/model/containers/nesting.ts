@@ -27,6 +27,8 @@ interface Host {
   host: Container;
   unit: number;
   contents: Container[];
+  /** The same, box by box. */
+  units: UnitPlace[];
 }
 
 /** What each unit carries. A link to a box that is not there any more counts for nothing, and is not lost: the box may come back. */
@@ -35,12 +37,13 @@ function hostsOf(containers: Container[]): Map<string, Host> {
     .filter(({ own, unit }) => unit <= own.count);
   const packed = new Set(links.map(({ own, unit }) => unitKey({ container: own.id, unit })));
   const hosts = new Map<string, Host>();
-  for (const { own, place } of links) {
+  for (const { own, unit, place } of links) {
     const key = unitKey(place);
     const host = containers.find(({ id }) => id === place.container);
     if (!host || host.cells > 1 || place.unit > host.count || packed.has(key)) continue;
-    const known = hosts.get(key) ?? { host, unit: place.unit, contents: [] };
+    const known = hosts.get(key) ?? { host, unit: place.unit, contents: [], units: [] };
     known.contents.push(own);
+    known.units.push({ container: own.id, unit });
     hosts.set(key, known);
   }
   return hosts;
@@ -49,6 +52,10 @@ function hostsOf(containers: Container[]): Map<string, Host> {
 /** The litres that the boxes take in each unit that carries some, by `unitKey`. */
 export const takenIn = (containers: Container[]): Map<string, number> =>
   new Map([...hostsOf(containers)].map(([key, { contents }]) => [key, contents.reduce((sum, one) => sum + litresOf(one), 0)]));
+
+/** The boxes that each unit carries, by `unitKey`. */
+export const carriedIn = (containers: Container[]): Map<string, UnitPlace[]> =>
+  new Map([...hostsOf(containers)].map(([key, { units }]) => [key, units]));
 
 function isHeld({ host, contents }: Host): boolean {
   if (contents.reduce((sum, one) => sum + litresOf(one), 0) > host.litres + EPSILON) return false;

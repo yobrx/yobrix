@@ -39,8 +39,17 @@ test('what a tool takes is checked, and what is wrong is said', async () => {
   await refused('name_places', { places: [{ at: 'crate', name: 'A' }] }, /not a place/);
   await refused('name_places', { places: [{ at: 'tray#1.2', colour: 'red' }] }, /for a whole box/);
   await refused('name_places', { places: [{ at: 'tray#1.2', symbol: 'cat' }] }, /one of plate, brick/);
+  await refused('pack_boxes', { boxes: ['crate#1'], into: 'tray#1' }, /has cells/);
+  await refused('pack_boxes', { boxes: ['crate#1'], into: 'crate#1' }, /cannot go in/);
   await refused('add_rule', { box: 'crate' }, /Say which parts/);
   await refused('add_sets', { numbers: ['10'], onlyTry: 'yes' }, /onlyTry has to be a boolean/);
+});
+
+test('boxes are packed in another, and taken out', async () => {
+  const inside = await changed('pack_boxes', { boxes: ['tray#1'], into: 'crate#2' });
+  assert.deepEqual(inside.containers[1].packedIn, { 1: { container: 'crate', unit: 2 } });
+  await assert.rejects(use('pack_boxes', { boxes: ['crate#2'], into: 'crate#1' }, inside), /holds no other/);
+  assert.deepEqual((await changed('pack_boxes', { boxes: ['tray#1'], into: '' }, inside)).containers[1].packedIn ?? {}, {});
 });
 
 test('a project is read without being changed', async () => {

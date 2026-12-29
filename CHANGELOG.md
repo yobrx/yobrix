@@ -2,6 +2,10 @@
 
 Each version, the last one first, in the words of those who use it. *[En français](CHANGELOG.fr.md)*
 
+## 0.10.0, 2026-12-29
+
+- **A box that holds other boxes says so on its labels**: "Holds the boxes" or, when it has parts too, "Also holds the boxes", with the code and the colour of each. In the panel **Box**, `Carried in` says where a box is kept; an assistant does it with `pack_boxes`. It can be left out of the labels.
+
 ## 0.9.2, 2026-12-29
 
 - The list place by place follows the codes written on the boxes (1, 2, 3… then A1, A2…), printed or in a spreadsheet. It went kind by kind: a box of another size was far from its number.

@@ -1,9 +1,11 @@
 // A box: what is written on it and its colour, then the size and the number of all those of its kind.
 import { useDesk } from '../../controller/desk.ts';
 import type { Container, Size } from '../../model/containers/containers.ts';
+import { unitName } from '../../model/containers/names.ts';
+import { carriedIn, unitKey } from '../../model/containers/nesting.ts';
 import { spotsIn } from '../../model/containers/layout.ts';
 import { COLOURS, type Mark, SHADES, SYMBOLS } from '../../model/containers/marks.ts';
-import { changedContainer, marked, renamed } from '../../model/project/changes.ts';
+import { changedContainer, marked, packed, renamed } from '../../model/project/changes.ts';
 import { nameWithCode, nameWithoutCode } from '../../model/project/moves.ts';
 import { unitLabel } from '../../told/labels.ts';
 import { Badge } from '../Badge.tsx';
@@ -40,6 +42,29 @@ function MarkFields({ container, unit }: { container: Container; unit: number })
   );
 }
 
+/** The larger box where this one is carried. One that is in another, or that carries some, is not asked. */
+function PackedField({ container, unit }: { container: Container; unit: number }) {
+  const { say, change, project: { containers } } = useDesk();
+  const own = { container: container.id, unit };
+  if (carriedIn(containers).has(unitKey(own))) return null;
+  const hosts = containers.filter(({ cells, litres }) => cells === 1 && litres > container.litres * container.cells).flatMap((host) =>
+    Array.from({ length: host.count }, (_, i) => ({ host, place: { container: host.id, unit: i + 1 } }))
+      .filter(({ place }) => !host.packedIn?.[place.unit]));
+  const now = container.packedIn?.[unit];
+  if (!hosts.length && !now) return null;
+  return (
+    <Field label={say('box.packedIn')}>
+      <select value={now ? unitKey(now) : ''} onChange={(event) => {
+        const chosen = hosts.find(({ place }) => unitKey(place) === event.target.value)?.place ?? null;
+        change((project) => packed(project, own, chosen));
+      }}>
+        <option value="">{say('box.packedNowhere')}</option>
+        {hosts.map(({ host, place }) => <option key={unitKey(place)} value={unitKey(place)}>{unitName(host, place.unit)}</option>)}
+      </select>
+    </Field>
+  );
+}
+
 function UnitFields({ container, unit }: { container: Container; unit: number }) {
   const { say, change } = useDesk();
   const code = container.unitCodes?.[unit];
@@ -61,6 +86,7 @@ function UnitFields({ container, unit }: { container: Container; unit: number })
       <Field label={say('box.code')}><Text className="short" value={code ?? ''} onChange={(text) => write(text, name)} /></Field>
       <Field label={say('box.name')}><Text value={name} onChange={(text) => write(code ?? '', text)} /></Field>
       <MarkFields container={container} unit={unit} />
+      <PackedField container={container} unit={unit} />
       <Check label={say('box.used')} checked={!aside.includes(unit)} onChange={use} />
     </fieldset>
   );

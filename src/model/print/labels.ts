@@ -1,6 +1,8 @@
 // The labels of a project, on their sheets: which faces, how large, and what is on each of them.
 import type { Container } from '../containers/containers.ts';
 import type { Mark } from '../containers/marks.ts';
+import { carriedIn, unitKey } from '../containers/nesting.ts';
+import { compareNumbers } from '../order.ts';
 import { cellsInOrder } from '../plan/places.ts';
 import type { Plan } from '../plan/types.ts';
 import { type BoxPlan, boxPlanOf, halvesOf } from './box-plan.ts';
@@ -12,9 +14,13 @@ import { type FaceContent, type LabelSettings, PAPERS, facesOf } from './setting
 /** Under a label, out of what is cut: where it goes. */
 export const NOTE = 5;
 
-export interface Label {
+/** A box, one of its kind. */
+export interface Unit {
   container: Container;
   unit: number;
+}
+
+export interface Label extends Unit {
   face: Face;
   content: FaceContent;
   /** Without what is written under it. */
@@ -22,6 +28,8 @@ export interface Label {
   /** The cell it is for; null when it is for the whole box. */
   filled: Filled | null;
   parts: Placed[];
+  /** The boxes packed in this one, by their codes. */
+  carried: Unit[];
   /** Instead of all the parts together. */
   plan: BoxPlan | null;
   /** Half of a plan too large for the paper: the first or the second; 0 when it is whole. */
@@ -41,7 +49,7 @@ export function placeOf({ area, isNoted, isTurned }: Pick<Label, 'area' | 'isNot
 }
 
 /** The labels of a box: those of its own faces, then those of its cells. */
-function labelsOfUnit(container: Container, unit: number, cells: Filled[], settings: LabelSettings): Label[] {
+function labelsOfUnit({ container, unit, cells, carried }: Unit & { cells: Filled[]; carried: Unit[] }, settings: LabelSettings): Label[] {
   const faces = facesOf(settings, container.id);
   const chosen = FACES.filter((face) => faces[face]);
   // The floor alone needs no word of where it goes, and keeps its size: a sheet for a bag stays a sheet.
@@ -52,7 +60,7 @@ function labelsOfUnit(container: Container, unit: number, cells: Filled[], setti
     if (!area || !content) return [];
     const parts = filled?.parts ?? cells.flatMap((one) => one.parts);
     const own = face === 'top' || face === 'lid' ? plan : null;
-    return [{ container, unit, face, content, area, filled, parts, plan: own, half: 0, isNoted, isTurned: false }];
+    return [{ container, unit, face, content, area, filled, parts, carried, plan: own, half: 0, isNoted, isTurned: false }];
   };
   return [
     ...chosen.filter((face) => !isOfCells(face)).flatMap((face) => make(face, null)),
@@ -80,14 +88,31 @@ function cutIfNeeded(label: Label, room: Area): Label[] {
 const shownIn = (filled: Filled, { withBuilt }: LabelSettings): Filled =>
   (withBuilt ? filled : { ...filled, parts: filled.parts.filter(({ now }) => now > 0) });
 
+/** What each box carries. A box that holds nothing else has its labels too: it is one to look in. */
+function carriedBoxes(containers: Container[]): Map<string, Unit[]> {
+  const known = new Map(containers.map((one) => [one.id, one]));
+  const codeOf = ({ container, unit }: Unit): string => container.unitCodes?.[unit] ?? '';
+  return new Map([...carriedIn(containers)].map(([key, units]) => [key, units
+    .flatMap(({ container, unit }): Unit[] => { const own = known.get(container); return own ? [{ container: own, unit }] : []; })
+    .sort((a, b) => compareNumbers(codeOf(a), codeOf(b)))]));
+}
+
+const nothingIn = ({ id, inside }: Container, unit: number): Filled =>
+  ({ cell: { container: id, unit, cell: 1, span: 1, capacity: 0, inside, used: 0, items: [] }, parts: [] });
+
 /** The labels in the order in which they are printed: kind of box after kind of box, and the same faces together, to waste less paper. */
 function labelsOf(plan: Plan, filled: Filled[], containers: Container[], settings: LabelSettings): Label[] {
   const byCell = new Map(filled.map((one) => [one.cell, one]));
   const cells = cellsInOrder(plan).map((cell) => shownIn(byCell.get(cell) ?? { cell, parts: [] }, settings));
+  const carried = settings.withBoxes ? carriedBoxes(containers) : new Map<string, Unit[]>();
   return containers.flatMap((container) => {
     const own = cells.filter(({ cell, parts }) => cell.container === container.id && (settings.withEmpty || parts.length));
-    return [...Map.groupBy(own, ({ cell }) => cell.unit)]
-      .flatMap(([unit, ofUnit]) => labelsOfUnit(container, unit, ofUnit, settings))
+    const byUnit = Map.groupBy(own, ({ cell }) => cell.unit);
+    return Array.from({ length: container.count }, (_, i) => i + 1).flatMap((unit) => {
+      const boxes = carried.get(unitKey({ container: container.id, unit })) ?? [];
+      const ofUnit = byUnit.get(unit) ?? (boxes.length ? [nothingIn(container, unit)] : []);
+      return ofUnit.length ? labelsOfUnit({ container, unit, cells: ofUnit, carried: boxes }, settings) : [];
+    })
       .sort((a, b) => FACES.indexOf(a.face) - FACES.indexOf(b.face));
   });
 }
@@ -100,8 +125,11 @@ export interface LabelSheet extends Sheet<Label> {
 
 const sheetOf = (label: Label): LabelSheet => ({ laid: [{ label, x: 0, y: 0 }], isTooLarge: false, size: placeOf(label), margin: 0 });
 
-export function labelSheets(plan: Plan, filled: Filled[], containers: Container[], settings: LabelSettings): LabelSheet[] {
-  const labels = labelsOf(plan, filled, containers, settings);
+/** `only`: one kind of box, when the others are not wanted. */
+export function labelSheets(
+  plan: Plan, filled: Filled[], containers: Container[], settings: LabelSettings, only: string | null = null,
+): LabelSheet[] {
+  const labels = labelsOf(plan, filled, containers, settings).filter(({ container }) => !only || container.id === only);
   if (settings.onePerPage) return labels.map(sheetOf);
   const { margin } = settings;
   const paper = PAPERS[settings.paper];

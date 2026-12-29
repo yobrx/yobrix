@@ -28,6 +28,7 @@ Ce qui suit `--` vaut pour tout assistant qui lance ses propres serveurs. Sans `
 | `find_parts`, `find_sets`, `read_sets` | Où va une pièce ; un set du catalogue ; ce qu'apporterait un set |
 | `add_sets`, `change_set` | Ajoute des sets ; change leur nombre, et s'ils restent montés |
 | `add_box`, `change_box`, `name_places` | Ajoute une sorte de boîte ; la change ; nomme boîtes et cases, avec une couleur et un symbole |
+| `pack_boxes` | Dit que des boîtes sont portées dans une plus grande, ou les en sort |
 | `name_after_content` | Donne aux boîtes et aux cases un nom court qui dit leur contenu, sauf à celles que vous avez nommées |
 | `add_rule`, `switch_rule`, `change_sorting` | Ce qui va où, et comment tout est trié |
 | `move_parts`, `swap_cells`, `mark_put_away`, `plan_anew` | Comme à la souris dans [la page](page.md) |

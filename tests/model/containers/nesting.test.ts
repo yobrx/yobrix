@@ -17,6 +17,9 @@ test('boxes go in another together, or not', () => {
   assert.ok(!allGoIn(size(200), Array(9).fill(size(100))));
   assert.ok(allGoIn(size(300, 200, 50), [size(200, 100, 50), size(200, 100, 50), size(200, 100, 50)]), 'one of them is turned');
   assert.ok(!allGoIn(size(100), [size(101, 10, 10)]));
+  const [large, small] = [Array(6).fill(size(200, 150, 100)), size(150, 100, 86)];
+  assert.ok(allGoIn(size(750, 340, 150), [...large, small, small, small]), 'two rows of the large ones, then the small ones across');
+  assert.ok(!allGoIn(size(700, 340, 150), [...large, small, small, small]));
 });
 
 test('the boxes packed in another take room from the parts, and too many of them are told', () => {

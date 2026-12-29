@@ -1,14 +1,16 @@
 // What is going to be printed, as it will be on paper. It takes the place of the page until one goes back.
 import { useDesk } from '../../controller/desk.ts';
 import type { Print } from '../../controller/printing.ts';
-import { Field, Icon } from '../basics.tsx';
+import { Check, Field, Icon } from '../basics.tsx';
+import { BoxLabels } from './BoxLabels.tsx';
 import { DecisionTree } from './DecisionTree.tsx';
 import { ListByNumber, ListByPlace, ListBySet } from './Lists.tsx';
 import { ListInPictures } from './PictureList.tsx';
 import { Sheets } from './Sheets.tsx';
 
 const SHOWN: Record<Print, () => React.ReactNode> = {
-  labels: Sheets, byNumber: ListByNumber, bySet: ListBySet, byPlace: ListByPlace, inPictures: ListInPictures, tree: DecisionTree,
+  labels: Sheets, boxes: BoxLabels, byNumber: ListByNumber, bySet: ListBySet, byPlace: ListByPlace, inPictures: ListInPictures,
+  tree: DecisionTree,
 };
 
 /** How many sheets there are, and what does not hold on them. */
@@ -49,7 +51,7 @@ function PhotosBar() {
 }
 
 export function PrintRoom() {
-  const { say, printing: { shown, show, ready, paper, print } } = useDesk();
+  const { say, printing: { shown, show, ready, paper, print, withCells, setWithCells } } = useDesk();
   if (!shown) return null;
   const Shown = SHOWN[shown];
   return (
@@ -58,7 +60,7 @@ export function PrintRoom() {
         <button type="button" className="btn" autoFocus onClick={() => show(null)}><Icon name="close" />{say('print.back')}</button>
         <h1>{say(`print.${shown}`)}</h1>
         {shown === 'labels' && ready && <LabelsBar />}
-        <PhotosBar />
+        {shown === 'boxes' ? <Check label={say('print.withCells')} checked={withCells} onChange={setWithCells} /> : <PhotosBar />}
         <span className="grow" />
         <span className="muted small">{say('print.advice')}</span>
         <button type="button" className="btn main" disabled={!ready} onClick={print}><Icon name="print" />{say('print.go')}</button>

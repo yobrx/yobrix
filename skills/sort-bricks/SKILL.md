@@ -51,6 +51,7 @@ ask the person first, then `$YOBRIX catalogue`.
 and say to print at 100 %, without margins:
 
 - `http://localhost:4730/?print=labels`: a label for each cell, with a picture of each part;
+- `?print=boxes`: one small label for each box on a single sheet, and only its letter for a case; a tick above the sheet adds the labels of the cells;
 - `?print=byNumber`, `?print=bySet`, `?print=byPlace`: the lists.
 - `?print=inPictures`: every part in pictures, place after place, to sort before any label is stuck.
 - `?print=tree`: the decision tree, from a part in the hand to its box, by questions on its shape and its size.

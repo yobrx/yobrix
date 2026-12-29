@@ -34,10 +34,11 @@ large is printed in two halves, to put side by side; on A3, most hold in one.
 In the panel **Box**, `Carried in` says in which larger box this one is kept. The labels of the larger one then say so, with the code and the colour of
 each box inside, even when it holds no loose part.
 
-## The lists
+## The other sheets
 
-| List | What it is for |
+| Sheet | What it is for |
 | --- | --- |
+| One small label for each box | To tell the boxes apart at once: all of them on a sheet or two, with the letter alone for a case. Those of its cells are there when you tick it |
 | Every part, by number | To find where a part goes |
 | Every part, set by set | To take a set apart, or to build it again |
 | Every part, place by place | To know what a box holds |

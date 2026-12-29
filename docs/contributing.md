@@ -24,7 +24,7 @@ is then said in the changelog.
 ## The pictures
 
 `npm run build`, then `npm run pictures` takes them all again, and films the gestures, in both languages, in the page as it is; with names, only those. Their
-project is `examples/playroom.yobrix.json`: never one's own. It needs Chrome, ffmpeg and the catalogue. Look at each one before it is given.
+project is `examples/playroom.yobrix.json`: never one's own. It needs Chrome, ffmpeg, Poppler and the catalogue. Look at each one before it is given.
 
 ## Checking
 

@@ -5,6 +5,8 @@ Each version, the last one first, in the words of those who use it. *[En frança
 ## 0.12.0, 2026-12-29
 
 - **A decision tree** (**Decision tree: where does this part go?**, in the panel **Labels**): with a part in the hand, one answers short questions, "Is it flat, with studs on top?", then its size, "1×8 to 1×16", until its box. It is made from your plan, and follows it when it changes. What you have the most of to sort is asked first, and the largest part is always shown, with its size.
+- **One small label for each box**, all on one sheet or two: its code, its colour, its symbol and its name. A case has its letter alone; the labels of its cells come too when you tick it.
+- **[What to ask Claude](docs/prompts.md)**: some fifty examples to copy, from the first box to the labels, with a picture of each sheet once printed.
 
 ## 0.11.0, 2026-12-29
 

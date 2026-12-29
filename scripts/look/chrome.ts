@@ -1,6 +1,6 @@
 // A Chrome without a window and with an empty profile, driven through its own protocol: no package is needed. For the pictures of the
 // documentation.
-import { type ChildProcess, spawn } from 'node:child_process';
+import { type ChildProcess, execFileSync, spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -104,6 +104,35 @@ export class Page {
     const format = file.endsWith('.webp') ? { format: 'webp', quality: 84 } : { format: 'png' };
     const { data } = await this.ask<{ data: string }>('Page.captureScreenshot', format);
     writeFileSync(file, Buffer.from(data, 'base64'));
+  }
+
+  /** The same picture in webp, with a line around it: the edge of the paper would not be seen on a white page. */
+  #edged(png: string): Promise<string> {
+    return this.run(async (data) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${data}`;
+      await image.decode();
+      const canvas = Object.assign(document.createElement('canvas'), { width: image.width, height: image.height });
+      const pen = canvas.getContext('2d')!;
+      pen.drawImage(image, 0, 0);
+      pen.strokeStyle = '#bbb';
+      pen.strokeRect(0.5, 0.5, image.width - 1, image.height - 1);
+      return canvas.toDataURL('image/webp', 0.82).split(',')[1];
+    }, png);
+  }
+
+  /** Prints for real, and makes a picture of one sheet of the PDF. It needs pdftoppm, of Poppler. */
+  async sheet(file: string, number: number): Promise<void> {
+    const { data } = await this.ask<{ data: string }>('Page.printToPDF', { preferCSSPageSize: true, printBackground: true, pageRanges: String(number) });
+    const folder = mkdtempSync(path.join(tmpdir(), 'yobrix-sheet-'));
+    try {
+      const [pdf, png] = ['sheet.pdf', 'sheet'].map((name) => path.join(folder, name));
+      writeFileSync(pdf, Buffer.from(data, 'base64'));
+      execFileSync('pdftoppm', ['-png', '-singlefile', '-scale-to-x', '760', '-scale-to-y', '-1', pdf, png]);
+      writeFileSync(file, Buffer.from(await this.#edged(readFileSync(`${png}.png`, 'base64')), 'base64'));
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
   }
 }
 

@@ -7,6 +7,7 @@
 - [Trier par famille](families.md) : ce qui va ensemble, les cases des pièces courantes, les cloisons à enlever.
 - [Les étiquettes et les listes](labels.md) : quelles faces, le plan d'une boîte, et comment les imprimer.
 - [Dans une autre page](embedding.md) : chaque morceau seul, par un script ou en balise.
+- [Que demander à Claude](prompts.md) : beaucoup d'exemples à copier, et l'allure de chaque feuille une fois imprimée.
 - [Avec un assistant, ou un programme](assistants.md) : MCP, la ligne de commande et les skills.
 - [Le fichier de projet](project.md) : chaque champ, pour en écrire un à la main ou par un programme.
 - [Le catalogue](catalogue.md) : d'où il vient, et ce que contiennent ses fichiers.

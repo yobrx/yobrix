@@ -34,10 +34,11 @@ trop grand s'imprime en deux moitiés, à poser côte à côte ; en A3, la plupa
 Dans le panneau **Boîte**, `Rangée dans` dit dans quelle boîte plus grande celle-ci est gardée. Les étiquettes de la plus grande le disent alors, avec le
 code et la couleur de chaque boîte à l'intérieur, même quand elle ne contient aucune pièce en vrac.
 
-## Les listes
+## Les autres feuilles
 
-| Liste | À quoi elle sert |
+| Feuille | À quoi elle sert |
 | --- | --- |
+| Une petite étiquette par boîte | Reconnaître les boîtes tout de suite : toutes sur une feuille ou deux, avec la lettre seule pour une valisette. Celles de ses cases y sont si vous le cochez |
 | Toutes les pièces, par numéro | À trouver où va une pièce |
 | Toutes les pièces, set par set | À démonter un set, ou à le reconstruire |
 | Toutes les pièces, endroit par endroit | À savoir ce que contient une boîte |

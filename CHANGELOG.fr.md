@@ -5,6 +5,8 @@ Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent.
 ## 0.12.0, 2026-12-29
 
 - **Un arbre de décision** (**Arbre de décision : où va cette pièce ?**, dans le panneau **Étiquettes**) : une pièce en main, on répond à des questions courtes, « Elle est plate, avec des tenons dessus ? », puis à sa taille, « 1×8 à 1×16 », jusqu'à sa boîte. Il est fait d'après votre plan, et le suit quand il change. Ce que vous avez de plus nombreux à ranger est demandé d'abord, et la plus grande pièce est toujours montrée, avec sa taille.
+- **Une petite étiquette par boîte**, toutes sur une feuille ou deux : son code, sa couleur, son symbole et son nom. Une valisette n'a que sa lettre ; les étiquettes de ses cases viennent aussi si vous le cochez.
+- **[Que demander à Claude](docs/fr/prompts.md)** : une cinquantaine d'exemples à copier, de la première boîte aux étiquettes, avec une image de chaque feuille imprimée.
 
 ## 0.11.0, 2026-12-29
 

@@ -24,7 +24,7 @@ les changer est le but : c'est alors dit dans la liste des changements.
 ## Les images
 
 `npm run build`, puis `npm run pictures` les reprend toutes, et filme les gestes, dans les deux langues, dans la page telle qu'elle est ; avec des noms, celles-là
-seulement. Leur projet est `examples/playroom.yobrix.json` : jamais le sien. Il faut Chrome, ffmpeg et le catalogue. Regardez chacune avant de la donner.
+seulement. Leur projet est `examples/playroom.yobrix.json` : jamais le sien. Il faut Chrome, ffmpeg, Poppler et le catalogue. Regardez chacune avant de la donner.
 
 ## Vérifier
 

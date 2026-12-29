@@ -100,6 +100,8 @@ Donnez les numéros de vos sets, ceux qui restent montés, et les mesures intér
 - « Le set 31109 est remonté et reste sur l'étagère : retire ses pièces du rangement. »
 - « Prépare les étiquettes à imprimer, et la liste de toutes les pièces avec leur place, pour un tableur. »
 
+[Que demander à Claude](docs/fr/prompts.md) en donne une cinquantaine d'autres, avec une image de chaque feuille imprimée.
+
 La première fois, il demande avant de télécharger de quoi faire [le catalogue](docs/fr/catalogue.md), environ 180 Mo. Pour imprimer, ou voir les boîtes, la
 page se lance depuis une copie de ce dépôt : voir [Commencer](#commencer).
 

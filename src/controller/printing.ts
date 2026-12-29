@@ -9,7 +9,7 @@ import type { Around } from './desk.ts';
 import { photosHere, useGettingPhotos } from './photos.ts';
 import type { Work } from './work.ts';
 
-export const PRINTS = ['labels', 'byNumber', 'bySet', 'byPlace', 'inPictures', 'tree'] as const;
+export const PRINTS = ['labels', 'boxes', 'byNumber', 'bySet', 'byPlace', 'inPictures', 'tree'] as const;
 export type Print = typeof PRINTS[number];
 
 export interface Ready {
@@ -41,6 +41,8 @@ export function usePrinting(work: Work, around: Pick<Around, 'print' | 'opens' |
   const paper = useRef<HTMLDivElement>(null);
   /** The kind of box whose labels are wanted; null for all of them. */
   const [only, setOnly] = useState<string | null>(null);
+  /** The labels of the boxes: those of their cells too. */
+  const [withCells, setWithCells] = useState(false);
   const [ready, setReady] = useState<Ready | null>(null);
   /** Goes up when photos came: what is shown is read again. */
   const [turn, setTurn] = useState(0);
@@ -63,7 +65,7 @@ export function usePrinting(work: Work, around: Pick<Around, 'print' | 'opens' |
   }, [ready, shown, only, project.containers, plan, settings, around.say]);
   const faults = sheets.flatMap(({ laid }) => laid.map(({ drawn }) => faultsOf(drawn, settings)));
   return {
-    shown, show, paper, only, setOnly, ready, settings, sheets,
+    shown, show, paper, only, setOnly, withCells, setWithCells, ready, settings, sheets,
     print: async () => {
       const { current } = paper;
       if (!ready || !current) return;

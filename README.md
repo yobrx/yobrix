@@ -99,6 +99,8 @@ Give the numbers of your sets, those that stay built, and what your boxes measur
 - "The set 31109 is built again and stays on the shelf: take its parts out of the plan."
 - "Prepare the labels to print, and the list of all the parts with their place, for a spreadsheet."
 
+[What to ask Claude](docs/prompts.md) has some fifty more, with a picture of each sheet it prints.
+
 The first time, it asks before it downloads what [the catalogue](docs/catalogue.md) is made of, some 180 MB. To print, or to see the boxes, the page has to be
 started from a copy of this repository: see [Starting](#starting).
 

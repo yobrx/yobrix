@@ -1,5 +1,5 @@
 // Takes the pictures of the documentation and films its gestures, for real, in the page as it is built: `docs/images` for the English pages,
-// `docs/fr/images` for the French ones. `npm run build` first; it needs Chrome, ffmpeg for the films, and `data/catalogue`.
+// `docs/fr/images` for the French ones. `npm run build` first; it needs Chrome, ffmpeg, Poppler for the sheets of PDF, and `data/catalogue`.
 //
 //   node scripts/doc-pictures.ts [names of scenes…] [--lang fr]
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -25,6 +25,8 @@ interface Scene {
   screen: Screen;
   /** What is after the address of the page. */
   asked?: string;
+  /** The sheet of the PDF that is shown, in place of the screen. */
+  sheet?: number;
   project?: (project: Project) => Project;
   act?: (shown: Shown) => Promise<void>;
   film?: (hand: Hand, shown: Shown) => Promise<void>;
@@ -64,7 +66,13 @@ const pictured = async ({ page }: Shown) => {
 const boxesOnly = (project: Project): Project => ({ ...project, labels: { faces: { case: {}, bag: {} } } });
 const lidOnly = (project: Project): Project => ({ ...project, labels: { paper: 'A3', faces: { case: { lid: 'both' }, box: {}, bag: {} } } });
 
+/** A sheet of a PDF, as it comes out of the printer. */
+const printed = (asked: string, sheet = 1, project?: Scene['project']): Scene => ({ screen: DESK, asked: `?print=${asked}`, sheet, project, act: pictured });
+
 const SCENES: Record<string, Scene> = {
+  'pdf-boxes': printed('boxes'), 'pdf-tree': printed('tree'), 'pdf-tree-answers': printed('tree', 2), 'pdf-pictures': printed('inPictures'),
+  'pdf-by-number': printed('byNumber'), 'pdf-by-place': printed('byPlace'), 'pdf-by-set': printed('bySet'),
+  'pdf-labels': printed('labels', 1, boxesOnly),
   page: { screen: DESK, act: async (shown) => {
     await press(shown.page, '.cell', '', 18);
     await tab(shown, 'panel.cell');
@@ -114,7 +122,7 @@ const SCENES: Record<string, Scene> = {
 };
 
 async function take(page: Page, name: string, lang: Language): Promise<void> {
-  const { screen, asked = '', project = (one: Project) => one, act, film } = SCENES[name];
+  const { screen, asked = '', sheet, project = (one: Project) => one, act, film } = SCENES[name];
   const folder = mkdtempSync(path.join(tmpdir(), 'yobrix-scene-'));
   const file = path.join(folder, 'playroom.yobrix.json');
   writeFileSync(file, writeProject(project(playroom(lang))));
@@ -142,7 +150,8 @@ async function take(page: Page, name: string, lang: Language): Promise<void> {
       } finally {
         hand.leave();
       }
-    } else await page.picture(to);
+    } else if (sheet) await page.sheet(to, sheet);
+    else await page.picture(to);
     process.stdout.write(`${to}\n`);
   } finally {
     server.closeAllConnections();

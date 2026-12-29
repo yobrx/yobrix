@@ -63,13 +63,27 @@ La première commande télécharge les listes de [Rebrickable](https://rebrickab
 ## Avec Claude Code
 
 Deux skills viennent avec YoBriX : `sort-bricks` trouve une pièce, ajoute des sets, nomme les boîtes et prépare les étiquettes ; `embed-yobrix` en met un
-morceau dans une page. Il faut [Claude Code](https://code.claude.com/docs) et Node 24. Pour les installer, dans un terminal :
+morceau dans une page. Il faut [Claude Code](https://code.claude.com/docs) et Node 24.
+
+**Dans l'application Claude Desktop**, sans terminal : ouvrez l'onglet **Code** sur votre ordinateur, choisissez le dossier où est votre projet, ou là où il
+sera, et collez ceci :
+
+```text
+Installe-moi le plugin YoBriX de https://github.com/yobrx/yobrix, en lançant :
+claude plugin install yobrix --marketplace yobrx/yobrix
+Si la commande claude est introuvable, prends à la place le programme dont le chemin est dans $CLAUDE_CODE_EXECPATH.
+Vérifie ensuite que Node 24 ou plus est là, et dis-moi d'ouvrir une nouvelle session pour m'en servir.
+```
+
+Claude peut demander votre accord avant de lancer la commande. Les skills sont là à la session suivante.
+
+**Dans un terminal**, puis lancez `claude` dans ce dossier :
 
 ```bash
 claude plugin install yobrix --marketplace yobrx/yobrix
 ```
 
-Lancez ensuite `claude` dans le dossier où est votre projet, ou là où il sera, et demandez avec vos mots :
+Demandez ensuite avec vos mots :
 
 - « Voici mes sets, 10305 et 31165, et mes boîtes : où va chaque chose ? »
 - « Où va la plaque 2 x 4 ? »
@@ -83,7 +97,7 @@ claude plugin marketplace update yobrix && claude plugin update yobrix@yobrix
 claude plugin uninstall yobrix@yobrix
 ```
 
-La première ligne amène une version plus récente, la seconde enlève tout. Un assistant peut aussi travailler sur la page pendant que vous la regardez, par
+La première ligne amène une version plus récente, la seconde enlève tout ; dans l'application, demandez à Claude de les lancer. Un assistant peut aussi travailler sur la page pendant que vous la regardez, par
 MCP : voir [avec un assistant](docs/fr/assistants.md).
 
 ## Dans votre code

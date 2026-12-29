@@ -31,7 +31,7 @@ shown: a piece is the page with some of them only, never a copy of it.
 | `src/model/project` | the file, read field by field; `changes.ts` and `moves.ts` give the project of after, and never touch that of before |
 | `src/model/catalogue` | how the catalogue is made, and how it is read |
 | `src/model/ldraw` | the size of a part and its picture, from its drawing |
-| `src/model/print` | the labels and the lists: `contents.ts` says what is in each cell, `labels.ts` leads, `pack.ts` fills the sheets, `fit.ts` says how large things are, `decision-tree.ts` asks the questions |
+| `src/model/print` | the labels and the lists: `contents.ts` says what is in each cell, `labels.ts` leads, `pack.ts` fills the sheets, `fit.ts` says how large things are, `decision-tree.ts` asks the questions, `tree-pages.ts` shares them between the sheets |
 
 ## From a set to a cell
 

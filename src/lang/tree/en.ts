@@ -6,6 +6,7 @@ export const tree = {
   'tree.tall': '{size}, high',
   'tree.yes': 'Yes',
   'tree.no': 'No',
+  'tree.next': '(continued)',
   'tree.start': 'Always start at question 1.',
   'tree.lost': 'Not sure? The number of the part is often written under it: look for it in the list by number.',
   'tree.told': 'from what there is the most of to what is rare',

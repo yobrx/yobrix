@@ -8,6 +8,7 @@ export const tree: Record<keyof typeof english, string> = {
   'tree.tall': '{size}, haute',
   'tree.yes': 'Oui',
   'tree.no': 'Non',
+  'tree.next': '(suite)',
   'tree.start': 'Commencez toujours à la question 1.',
   'tree.lost': 'Vous hésitez ? Le numéro de la pièce est souvent écrit dessous : cherchez-le dans la liste par numéro.',
   'tree.told': 'des pièces les plus nombreuses aux plus rares',

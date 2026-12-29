@@ -2,6 +2,10 @@
 
 Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent. *[In English](CHANGELOG.md)*
 
+## 0.13.0, 2026-12-29
+
+- **Des onglets sur l'arbre de décision** : au bord droit de chaque feuille, les familles dont elle parle, dans la couleur de leurs boîtes. Chaque famille a la même place sur toutes les feuilles, et la première les montre toutes : on trouve la bonne feuille sans ouvrir la pile. Une famille qui continue le dit dans son titre.
+
 ## 0.12.0, 2026-12-29
 
 - **Un arbre de décision** (**Arbre de décision : où va cette pièce ?**, dans le panneau **Étiquettes**) : une pièce en main, on répond à des questions courtes, « Elle est plate, avec des tenons dessus ? », puis à sa taille, « 1×8 à 1×16 », jusqu'à sa boîte. Il est fait d'après votre plan, et le suit quand il change. Ce que vous avez de plus nombreux à ranger est demandé d'abord, et la plus grande pièce est toujours montrée, avec sa taille.

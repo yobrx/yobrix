@@ -1,0 +1,9 @@
+# Documentation
+
+*[En français](fr/README.md)*
+
+- [How a plan is made](plan.md): the steps, the two rules that never bend, and yours.
+- [The project file](project.md): every field, to write one by hand or by a program.
+- [The catalogue](catalogue.md): where it comes from, and what its files hold.
+- [Architecture](architecture.md): the layers, and where things are.
+- [Contributing](contributing.md): how the code is written and checked.

@@ -1,0 +1,21 @@
+{
+  "yobrix": 1,
+  "name": "A shelf",
+  "sets": [
+    { "number": "10305-1", "quantity": 1 },
+    { "number": "21319-1", "quantity": 1, "withSpares": true },
+    { "number": "31058-1", "quantity": 2 },
+    { "number": "75192-1", "quantity": 1, "isBuilt": true, "withSpares": true }
+  ],
+  "containers": [
+    { "id": "case", "name": "Case", "count": 2, "cells": 22, "litres": 0.17, "inside": { "length": 58, "width": 58, "height": 51 } },
+    { "id": "box", "name": "Box", "count": 8, "cells": 1, "litres": 1.15, "inside": { "length": 181, "width": 136, "height": 46 } },
+    { "id": "bag", "name": "Bag", "count": 1, "cells": 1, "litres": 3, "inside": null, "unitNames": { "1": "Large parts" } }
+  ],
+  "fill": 0.75,
+  "grouping": "category",
+  "rules": [
+    { "id": "figures", "on": true, "kind": "figures", "container": null },
+    { "id": "small", "on": true, "kind": "small" }
+  ]
+}

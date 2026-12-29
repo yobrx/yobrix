@@ -1,0 +1,64 @@
+<img src="docs/images/icon.svg" width="96" height="96" alt="">
+
+# YoBriX
+
+**Où va chaque brique ?** Donnez à YoBriX vos sets et vos boîtes : il dit quelle pièce va dans quelle case, et trouve toujours la même réponse. Seul,
+ou dans votre application, sans serveur et sans compte.
+
+*[In English](README.md)* · [Ce qui a changé](CHANGELOG.fr.md) · [Documentation](docs/fr/README.md)
+
+> **À ses débuts.** Le moteur, le catalogue et une ligne de commande sont là. La page où l'on range à la souris est la suite.
+
+- **Tous vos sets à la fois** : leurs pièces s'additionnent, avec celles de leurs figurines, et sans les sets qui restent montés.
+- **Il sait si une pièce entre** : 38 785 pièces ont leur taille, et aucune n'est jamais mise là où elle ne rentre pas.
+- **Une pièce est à un seul endroit** : avec ses versions imprimées, sauf si aucune case ne peut toutes les contenir.
+- **Vos règles d'abord** : cette catégorie dans cette boîte, les figurines ensemble, les plus petites pièces dans les plus petites cases.
+- **Ce qui manque est dit** : combien de boîtes acheter, et quelles pièces n'ont pas de place.
+- **À vous** : un projet est un fichier que vous gardez. Rien ne quitte votre ordinateur.
+
+Il parle anglais et français.
+
+## Commencer
+
+Il faut [Node](https://nodejs.org) 24 ou plus.
+
+```bash
+npm install
+npm run yobrix -- catalogue
+npm run yobrix -- plan examples/shelf.yobrix.json
+npm run yobrix -- where examples/shelf.yobrix.json 3001
+```
+
+La première commande télécharge les listes de [Rebrickable](https://rebrickable.com/downloads/) et la bibliothèque de pièces de
+[LDraw](https://www.ldraw.org), environ 180 Mo, et en fait un catalogue de 7 Mo. YoBriX n'apporte pas ces fichiers : ce que l'on peut en faire, c'est
+à Rebrickable et à LDraw de le dire. [Le catalogue](docs/fr/catalogue.md) en dit plus.
+
+## Dans votre code
+
+Une fois construit, avec `npm run build` :
+
+```ts
+import { itemsOf, makePlan, openCatalogue, partsOfSets, placesOf, readProject } from 'yobrix';
+
+const catalogue = await openCatalogue(async (file) => new Uint8Array(await (await fetch(`/catalogue/${file}`)).arrayBuffer()));
+const project = readProject(text);
+const { parts } = await partsOfSets(project.sets, catalogue);
+const plan = makePlan(itemsOf(parts, project.grouping), project);
+placesOf(plan).get('3001'); // les cases de la brique 2 x 4
+```
+
+Il tourne dans une page comme dans Node, et n'amène aucun autre paquet.
+
+## La suite
+
+1. Les familles de pièces, et les cloisons que l'on enlève entre deux cases.
+2. La page : boîtes et cases avec leurs couleurs et leurs symboles, déplacées à la souris, annulées et refaites.
+3. Les étiquettes, les plans des boîtes et les listes, prêts à imprimer.
+4. Chaque morceau seul dans n'importe quelle page, des skills et MCP.
+
+## Licence
+
+[MPL 2.0](LICENSE). Les tailles viennent de la bibliothèque de pièces LDraw, dont les dessins sont sous CC BY 2.0 ou 4.0 ; les sets et les pièces, de
+Rebrickable.
+
+LEGO® est une marque du groupe LEGO, qui ne parraine, n'autorise ni n'approuve ce projet.

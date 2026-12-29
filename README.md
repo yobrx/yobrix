@@ -1,0 +1,63 @@
+<img src="docs/images/icon.svg" width="96" height="96" alt="">
+
+# YoBriX
+
+**Where does each brick go?** Give YoBriX your sets and your boxes: it says which part goes in which cell, and always finds the same answer. On its
+own, or inside your application, with no server and no account.
+
+*[En français](README.fr.md)* · [What changed](CHANGELOG.md) · [Documentation](docs/README.md)
+
+> **At its beginnings.** The engine, the catalogue and a command line are there. The page where one sorts with the mouse is what comes next.
+
+- **All your sets at once**: their parts are added up, with those of their figures, and without the sets that stay built.
+- **It knows whether a part fits**: 38 785 parts have their size, and none is ever put where it does not go in.
+- **A part is in one place**: with its printed versions, unless no cell can hold them all.
+- **Your rules first**: this category in that box, the figures together, the smallest parts in the smallest cells.
+- **What is missing is told**: how many boxes to buy, and which parts have no room.
+- **Yours**: a project is a file that you keep. Nothing leaves your computer.
+
+It speaks English and French.
+
+## Starting
+
+[Node](https://nodejs.org) 24 or later is needed.
+
+```bash
+npm install
+npm run yobrix -- catalogue
+npm run yobrix -- plan examples/shelf.yobrix.json
+npm run yobrix -- where examples/shelf.yobrix.json 3001
+```
+
+The first command downloads the lists of [Rebrickable](https://rebrickable.com/downloads/) and the parts library of [LDraw](https://www.ldraw.org), some
+180 MB, and makes a catalogue of 7 MB of them. YoBriX does not bring these files: what one may do with them is for Rebrickable and LDraw to say.
+[The catalogue](docs/catalogue.md) tells more.
+
+## In your code
+
+Once built, with `npm run build`:
+
+```ts
+import { itemsOf, makePlan, openCatalogue, partsOfSets, placesOf, readProject } from 'yobrix';
+
+const catalogue = await openCatalogue(async (file) => new Uint8Array(await (await fetch(`/catalogue/${file}`)).arrayBuffer()));
+const project = readProject(text);
+const { parts } = await partsOfSets(project.sets, catalogue);
+const plan = makePlan(itemsOf(parts, project.grouping), project);
+placesOf(plan).get('3001'); // the cells of the 2 x 4 brick
+```
+
+It runs in a page as in Node, and takes no other package with it.
+
+## What comes next
+
+1. Families of parts, and walls that one takes out between two cells.
+2. The page: boxes and cells with their colours and symbols, moved with the mouse, undone and redone.
+3. Labels, plans of the boxes and lists, ready to print.
+4. Each piece alone in any page, skills and MCP.
+
+## Licence
+
+[MPL 2.0](LICENSE). The sizes come from the LDraw parts library, whose drawings are under CC BY 2.0 or 4.0; the sets and the parts from Rebrickable.
+
+LEGO® is a trademark of the LEGO Group, which does not sponsor, authorise or endorse this project.

@@ -1,0 +1,30 @@
+# How a plan is made
+
+`makePlan` takes what is to sort, the containers and the rules, and gives what each cell receives. The same things always give the same plan: nothing
+is drawn at random, and the language changes nothing.
+
+## Two rules that never bend
+
+- **A part only goes where it fits.** Its three measures, turned at best, are within those of the cell.
+- **A part and its printed versions are in one cell**, all colours together, unless no cell can hold them whole or none has the room left. `split`
+  tells which ones are cut, and `forced` those that no cell could have held.
+
+## The steps
+
+1. The rules, in their order. Each one takes its parts and its cells before the next.
+2. The rest is spread: every cell is filled to the same share, the largest categories in the largest cells, a category in cells that follow each other.
+3. What found no room is tried again in every cell that no rule keeps.
+4. The units and the cells are numbered by the alphabet of their categories, but for those a rule names.
+5. What still has no place is told, with the reason: `size`, `room` or `rule`; and how many units of each container would do.
+
+`fill` is how much of a cell may be used. Bricks leave holes between them, and a hand has to go in: 0.75 is a good start.
+
+## Your rules
+
+| Kind | What it does |
+| --- | --- |
+| `place` | Parts of a category, of a number, with a word in their name or that hold in a size go to a container, or to some of its units and cells |
+| `figures` | The heads, the bodies, the hair and the tools of figures go together in one unit |
+| `small` | The smallest parts, whatever their category, go to the smallest cells |
+
+With `only`, what does not fit in the place of a rule goes nowhere else. With `reserve`, nothing else goes in that place.

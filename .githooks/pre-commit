@@ -1,0 +1,21 @@
+#!/bin/sh
+# Before a commit: the types, and the tests that read the code and the documents. `npm run hooks` puts it to work.
+# It reads the files as they are in the folder, even what is left out of the commit. `git commit --no-verify` goes without it.
+cd "$(dirname "$0")/.." || exit 1
+. .githooks/say.sh
+ready
+
+work=$(mktemp -d) || exit 1
+trap 'rm -rf "$work"' EXIT
+trap 'exit 1' HUP INT TERM
+
+echo "Before the commit: the types, the layers, the quality and the documents."
+npm run --silent typecheck > "$work/types" 2>&1 &
+types=$!
+node --test --test-reporter=dot tests/architecture.test.ts tests/quality.test.ts tests/documentation.test.ts > "$work/tests" 2>&1 &
+tests=$!
+
+wrong=0
+wait "$types" || { wrong=1; echo; echo "The types:"; cat "$work/types"; }
+wait "$tests" || { wrong=1; echo; echo "The tests:"; cat "$work/tests"; }
+finish "$wrong" "Nothing is committed."

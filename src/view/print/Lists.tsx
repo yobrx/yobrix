@@ -35,12 +35,13 @@ const Lines = ({ of }: { of: ListLine[] }) => (
   </ul>
 );
 
-const List = ({ title, children }: { title: string; children: ReactNode }) => {
+/** `told`: what to know to read it. */
+export const List = ({ title, told, children }: { title: string; told?: string; children: ReactNode }) => {
   const { say, project } = useDesk();
   return (
     <article className="list">
       <h1>{title}</h1>
-      <p className="muted">{project.name} · {say('print.quantities')}</p>
+      <p className="muted">{project.name} · {told ?? say('print.quantities')}</p>
       {children}
       <p className="muted small">{say('page.credit')}</p>
     </article>

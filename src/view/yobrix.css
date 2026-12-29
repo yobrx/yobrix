@@ -233,6 +233,17 @@ fieldset .wide { flex-basis: 100%; }
 .things { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1mm 3mm; }
 .things > li { display: flex; align-items: center; gap: 1.5mm; break-inside: avoid; }
 
+.in-pictures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4mm; margin-top: 3mm; }
+.in-pictures > section { padding: 1.2mm 0 1.6mm; border-top: .25mm solid #999; break-inside: avoid; }
+.in-pictures > .whole { grid-column: 1 / -1; }
+.in-pictures > .long { break-inside: auto; }
+.in-pictures h2 { margin: 0; padding: 0; border: 0; font-size: 3.6mm; }
+.in-pictures .holds { display: flex; flex-wrap: wrap; align-items: center; gap: 1mm; margin-top: 1mm; font-size: 3.2mm; break-after: avoid; }
+.pictures { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 1mm; }
+.whole > .pictures { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.pictures > figure { display: flex; flex-direction: column; align-items: center; min-width: 0; margin: 0; text-align: center; break-inside: avoid; }
+.pictures figcaption { max-width: 100%; overflow-wrap: anywhere; }
+
 @media print {
   html, body, #root, .print-room { height: auto; }
   body { background: none; container-type: normal; }

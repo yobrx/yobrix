@@ -89,7 +89,7 @@ const shownIn = (filled: Filled, { withBuilt }: LabelSettings): Filled =>
   (withBuilt ? filled : { ...filled, parts: filled.parts.filter(({ now }) => now > 0) });
 
 /** What each box carries. A box that holds nothing else has its labels too: it is one to look in. */
-function carriedBoxes(containers: Container[]): Map<string, Unit[]> {
+export function carriedBoxes(containers: Container[]): Map<string, Unit[]> {
   const known = new Map(containers.map((one) => [one.id, one]));
   const codeOf = ({ container, unit }: Unit): string => container.unitCodes?.[unit] ?? '';
   return new Map([...carriedIn(containers)].map(([key, units]) => [key, units
@@ -97,7 +97,7 @@ function carriedBoxes(containers: Container[]): Map<string, Unit[]> {
     .sort((a, b) => compareNumbers(codeOf(a), codeOf(b)))]));
 }
 
-const nothingIn = ({ id, inside }: Container, unit: number): Filled =>
+export const nothingIn = ({ id, inside }: Container, unit: number): Filled =>
   ({ cell: { container: id, unit, cell: 1, span: 1, capacity: 0, inside, used: 0, items: [] }, parts: [] });
 
 /** The labels in the order in which they are printed: kind of box after kind of box, and the same faces together, to waste less paper. */

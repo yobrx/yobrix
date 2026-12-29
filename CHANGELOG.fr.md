@@ -2,6 +2,10 @@
 
 Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent. *[In English](CHANGELOG.md)*
 
+## 0.11.0, 2026-12-29
+
+- **Une liste en images** (**Toutes les pièces, en images**, dans le panneau **Étiquettes**) : ce qui va à chaque endroit, dessiné comme sur les étiquettes, un endroit après l'autre sur des feuilles ordinaires. Pour ranger d'abord, et coller les étiquettes une fois que tout a trouvé sa place. Une boîte qui en contient d'autres dit lesquelles.
+
 ## 0.10.0, 2026-12-29
 
 - **Une boîte qui en contient d'autres le dit sur ses étiquettes** : « Contient les boîtes » ou, quand elle a aussi des pièces, « Contient aussi les boîtes », avec le code et la couleur de chacune. Dans le panneau **Boîte**, `Rangée dans` dit où une boîte est gardée ; un assistant le fait avec `pack_boxes`. On peut l'enlever des étiquettes.

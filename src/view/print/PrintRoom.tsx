@@ -3,9 +3,12 @@ import { useDesk } from '../../controller/desk.ts';
 import type { Print } from '../../controller/printing.ts';
 import { Field, Icon } from '../basics.tsx';
 import { ListByNumber, ListByPlace, ListBySet } from './Lists.tsx';
+import { ListInPictures } from './PictureList.tsx';
 import { Sheets } from './Sheets.tsx';
 
-const SHOWN: Record<Print, () => React.ReactNode> = { labels: Sheets, byNumber: ListByNumber, bySet: ListBySet, byPlace: ListByPlace };
+const SHOWN: Record<Print, () => React.ReactNode> = {
+  labels: Sheets, byNumber: ListByNumber, bySet: ListBySet, byPlace: ListByPlace, inPictures: ListInPictures,
+};
 
 /** How many sheets there are, and what does not hold on them. */
 function LabelsBar() {

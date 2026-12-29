@@ -41,6 +41,7 @@ code et la couleur de chaque boîte à l'intérieur, même quand elle ne contien
 | Toutes les pièces, par numéro | À trouver où va une pièce |
 | Toutes les pièces, set par set | À démonter un set, ou à le reconstruire |
 | Toutes les pièces, endroit par endroit | À savoir ce que contient une boîte |
+| Toutes les pièces, en images | À ranger, la feuille en main, avant de coller les étiquettes |
 
 `12` est ce qu'il y a à ranger maintenant. `12 / 30`, c'est maintenant, puis une fois démontés aussi les sets qui restent montés.
 

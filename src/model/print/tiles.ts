@@ -6,6 +6,8 @@ export interface Tile {
   number: string;
   name: string;
   quantity: number;
+  /** How many of them are to sort now. */
+  now: number;
   /** The parts whose picture will do, the best first. */
   pictures: string[];
 }
@@ -29,6 +31,7 @@ function merged(same: Placed[]): Tile {
     number: same.length > 1 ? number : same[0].part,
     name: ordered[0].name,
     quantity: countOf(same),
+    now: same.reduce((sum, { now }) => sum + now, 0),
     pictures: [...ordered, ...others].map(({ part }) => part),
   };
 }

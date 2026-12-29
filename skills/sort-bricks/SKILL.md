@@ -52,6 +52,7 @@ and say to print at 100 %, without margins:
 
 - `http://localhost:4730/?print=labels`: a label for each cell, with a picture of each part;
 - `?print=byNumber`, `?print=bySet`, `?print=byPlace`: the lists.
+- `?print=inPictures`: every part in pictures, place after place, to sort before any label is stuck.
 
 What is on the labels, and on which sides of the boxes, is chosen in the panel **Labels** of the page. For a spreadsheet:
 `$YOBRIX list shelf.yobrix.json --by place > list.csv` (`number`, `set` or `place`).

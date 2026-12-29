@@ -9,7 +9,7 @@ import type { Around } from './desk.ts';
 import { photosHere, useGettingPhotos } from './photos.ts';
 import type { Work } from './work.ts';
 
-export const PRINTS = ['labels', 'byNumber', 'bySet', 'byPlace'] as const;
+export const PRINTS = ['labels', 'byNumber', 'bySet', 'byPlace', 'inPictures'] as const;
 export type Print = typeof PRINTS[number];
 
 export interface Ready {

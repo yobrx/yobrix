@@ -8,7 +8,7 @@ Each version, the last one first, in the words of those who use it. *[En frança
 - **Got from Rebrickable, when you say so**: the page tells how many are not on your computer, and offers to get them, with a link to the terms of Rebrickable. They stay on your computer, in `data/photos`, and are asked for once.
 - To have them, make the catalogue again, with `yobrix catalogue`: it now holds their links. It is for the page that `yobrix page` serves; elsewhere, the drawings stay.
 - Nothing is printed before every picture is there.
-- The README says how to install the two skills in Claude Code, with a message to paste in the Claude Desktop app, and what to ask them.
+- The README says how to install the two skills in Claude Code, with a message to paste in the Claude Desktop app, and what to ask them. Without Node, Claude asks whether to install it.
 
 ## 0.8.0, 2026-12-29
 

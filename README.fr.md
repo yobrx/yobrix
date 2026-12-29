@@ -63,7 +63,7 @@ La première commande télécharge les listes de [Rebrickable](https://rebrickab
 ## Avec Claude Code
 
 Deux skills viennent avec YoBriX : `sort-bricks` trouve une pièce, ajoute des sets, nomme les boîtes et prépare les étiquettes ; `embed-yobrix` en met un
-morceau dans une page. Il faut [Claude Code](https://code.claude.com/docs) et Node 24.
+morceau dans une page. Il faut [Claude Code](https://code.claude.com/docs) et Node 24 ; sans Node, Claude propose de l'installer.
 
 **Dans l'application Claude Desktop**, sans terminal : ouvrez l'onglet **Code** sur votre ordinateur, choisissez le dossier où est votre projet, ou là où il
 sera, et collez ceci :
@@ -72,7 +72,8 @@ sera, et collez ceci :
 Installe-moi le plugin YoBriX de https://github.com/yobrx/yobrix, en lançant :
 claude plugin install yobrix --marketplace yobrx/yobrix
 Si la commande claude est introuvable, prends à la place le programme dont le chemin est dans $CLAUDE_CODE_EXECPATH.
-Vérifie ensuite que Node 24 ou plus est là, et dis-moi d'ouvrir une nouvelle session pour m'en servir.
+Lance ensuite node --version. Si Node manque, ou est plus vieux que le 24, demande-moi si tu dois l'installer, en disant comment ; ne le fais que si je dis oui.
+À la fin, dis-moi d'ouvrir une nouvelle session pour me servir de YoBriX.
 ```
 
 Claude peut demander votre accord avant de lancer la commande. Les skills sont là à la session suivante.

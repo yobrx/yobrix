@@ -10,7 +10,11 @@ edit the file by hand**: ask the tools.
 
 ## The command
 
-`YOBRIX="node ${CLAUDE_PLUGIN_ROOT}/src/computer/command-line.ts"`; in a copy of YoBriX, `npm run --silent yobrix --`. It needs Node 24.
+`YOBRIX="node ${CLAUDE_PLUGIN_ROOT}/src/computer/command-line.ts"`; in a copy of YoBriX, `npm run --silent yobrix --`.
+
+It needs Node 24 or later: run `node --version` before the first command. When Node is missing or older, do not stop there: ask the person whether to
+install it, and say how. Take what the computer already has for it (`nvm`, `fnm`, `brew`, `winget`), else the installer of https://nodejs.org. Install it only
+once they said yes, without taking out the version that is there, then run `node --version` again.
 
 ```bash
 $YOBRIX do shelf.yobrix.json read_project

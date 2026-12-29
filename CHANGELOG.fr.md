@@ -8,7 +8,7 @@ Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent.
 - **Récupérées sur Rebrickable, quand vous le dites** : la page dit combien ne sont pas sur votre ordinateur, et propose d'aller les chercher, avec un lien vers les conditions de Rebrickable. Elles restent chez vous, dans `data/photos`, et ne sont demandées qu'une fois.
 - Pour les avoir, refaites le catalogue avec `yobrix catalogue` : il contient maintenant leurs liens. C'est pour la page que sert `yobrix page` ; ailleurs, les dessins restent.
 - Rien ne s'imprime avant que toutes les images soient là.
-- Le README dit comment installer les deux skills dans Claude Code, avec un message à coller dans l'application Claude Desktop, et quoi leur demander.
+- Le README dit comment installer les deux skills dans Claude Code, avec un message à coller dans l'application Claude Desktop, et quoi leur demander. Sans Node, Claude demande s'il doit l'installer.
 
 ## 0.8.0, 2026-12-29
 

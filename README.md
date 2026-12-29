@@ -63,7 +63,7 @@ The first command downloads the lists of [Rebrickable](https://rebrickable.com/d
 ## With Claude Code
 
 Two skills come with YoBriX: `sort-bricks` finds a part, adds sets, names the boxes and prepares the labels; `embed-yobrix` puts a piece of it in a page.
-[Claude Code](https://code.claude.com/docs) and Node 24 are needed.
+[Claude Code](https://code.claude.com/docs) and Node 24 are needed; without Node, Claude offers to install it.
 
 **In the Claude Desktop app**, without a terminal: open the **Code** tab on your computer, choose the folder where your project is, or is to be, and paste this:
 
@@ -71,7 +71,8 @@ Two skills come with YoBriX: `sort-bricks` finds a part, adds sets, names the bo
 Install the YoBriX plugin from https://github.com/yobrx/yobrix for me, by running:
 claude plugin install yobrix --marketplace yobrx/yobrix
 If the command claude is not found, use the program whose path is in $CLAUDE_CODE_EXECPATH instead.
-Then check that Node 24 or later is there, and tell me to open a new session to use it.
+Then run node --version. If Node is missing, or older than 24, ask me whether to install it, and say how you would; do it only if I say yes.
+At the end, tell me to open a new session to use YoBriX.
 ```
 
 Claude may ask before it runs the command. The skills are there in the next session.

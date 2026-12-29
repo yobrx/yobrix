@@ -39,6 +39,20 @@ export class Catalogue {
     return place === undefined ? null : { number: number[place], name: name[place], year: year[place] };
   }
 
+  /** The sets whose number starts so, or whose name has all these words; the latest first. */
+  findSets(said: string, most: number): SetInfo[] {
+    const words = said.trim().toLocaleLowerCase('en').split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    const { number, name, year } = this.#file.sets;
+    const found: SetInfo[] = [];
+    for (const [i, one] of name.entries()) {
+      const plain = one.toLocaleLowerCase('en');
+      if (number[i].startsWith(words[0]) && words.length === 1 || words.every((word) => plain.includes(word)))
+        found.push({ number: number[i], name: one, year: year[i] });
+    }
+    return found.sort((a, b) => b.year - a.year).slice(0, most);
+  }
+
   part(number: string): PartInfo | null {
     const place = this.#parts.get(number);
     return place === undefined ? null : this.partAt(place);

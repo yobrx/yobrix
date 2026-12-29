@@ -30,3 +30,8 @@ Avec `families`, les étapes 2 à 4 sont autres : voir [trier par famille](famil
 | `small` | Les plus petites pièces, quelle que soit leur catégorie, vont dans les plus petites cases |
 
 Avec `only`, ce qui ne tient pas à la place d'une règle ne va nulle part ailleurs. Avec `reserve`, rien d'autre ne va à cette place.
+
+## Ce qui ne bouge plus
+
+Avec `held`, les cases qu'il nomme prennent d'abord les pièces qu'il dit, tant qu'il en reste, et les étapes ne s'occupent que du reste. Un exemplaire
+gardé garde aussi son numéro. La [page](page.md#le-plan-qui-reste) le remplit dès que quelque chose est rangé ou déplacé.

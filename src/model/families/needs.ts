@@ -19,7 +19,7 @@ export function needsOf(items: Item[], settings: PlanSettings): Need[] {
   const { common, boxes } = rolesOf(settings.containers, settings.families);
   const containers = settings.containers.map((one) => ([common, boxes].includes(one.id)
     ? { ...one, count: one.count + Math.min(MORE_UNITS, Math.floor(MORE_CELLS / one.cells)) } : one));
-  const { cells } = makePlan(items, { ...settings, containers });
+  const { cells } = makePlan(items, { ...settings, containers, held: [] });
   return settings.containers.filter(({ id }) => [common, boxes].includes(id)).map((one) => ({
     container: one.id,
     has: unitsUsed(one),

@@ -58,7 +58,8 @@ export function lotsOf(items: Item[], universe: Cell[]): Lot[] {
   return all;
 }
 
-function put(cell: Cell, lot: Lot, member: Member, count: number): void {
+/** Puts `count` of one part of a lot in a cell, whatever the room. */
+export function putPart(cell: Cell, lot: Lot, member: Member, count: number): void {
   if (count <= 0) return;
   const litres = count * member.piece.litres;
   let item = cell.items.find(({ label }) => label === lot.label);
@@ -76,7 +77,7 @@ function put(cell: Cell, lot: Lot, member: Member, count: number): void {
 
 /** Puts all that is left of a lot in a cell. */
 export function putAll(cell: Cell, lot: Lot): void {
-  for (const member of lot.members) put(cell, lot, member, member.left);
+  for (const member of lot.members) putPart(cell, lot, member, member.left);
 }
 
 /** Puts of a lot what holds in `room` litres, by whole pieces, and gives the litres that were put. */
@@ -86,7 +87,7 @@ export function putUpTo(cell: Cell, lot: Lot, room: number): number {
     const { litres } = member.piece;
     const count = litres > 0 ? Math.min(member.left, Math.floor((room - done + EPSILON) / litres)) : member.left;
     if (count <= 0) continue;
-    put(cell, lot, member, count);
+    putPart(cell, lot, member, count);
     done += count * litres;
   }
   return done;

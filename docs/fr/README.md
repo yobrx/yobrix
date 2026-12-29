@@ -2,6 +2,7 @@
 
 *[In English](../README.md)*
 
+- [La page](page.md) : les gestes, les panneaux, les touches, et où est votre travail.
 - [Comment se fait un plan](plan.md) : les étapes, les deux règles qui ne plient jamais, et les vôtres.
 - [Trier par famille](families.md) : ce qui va ensemble, les cases des pièces courantes, les cloisons à enlever.
 - [Le fichier de projet](project.md) : chaque champ, pour en écrire un à la main ou par un programme.

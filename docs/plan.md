@@ -30,3 +30,8 @@ With `families`, steps 2 to 4 are others: see [sorting by family](families.md).
 | `small` | The smallest parts, whatever their category, go to the smallest cells |
 
 With `only`, what does not fit in the place of a rule goes nowhere else. With `reserve`, nothing else goes in that place.
+
+## What does not move any more
+
+With `held`, the cells it names first take the parts it says, as long as there are some left, and the steps only deal with the rest. A held unit keeps
+its number. The [page](page.md#the-plan-that-stays) fills it as soon as something is put away or moved.

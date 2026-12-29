@@ -2,6 +2,15 @@
 
 Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent. *[In English](CHANGELOG.md)*
 
+## 0.3.0, 2026-12-29
+
+- **Une page où ranger** : vos boîtes et leurs cases, avec leurs couleurs, leurs symboles et leurs noms. Claire ou sombre, sur ordinateur ou téléphone. `npm start` l'ouvre.
+- **Déplacer à la souris** : une case sur une autre, ou seulement quelques pièces. Une pièce ne va jamais là où elle n'entre pas. Tout s'annule et se refait.
+- **Ce qui est rangé y reste** : dites qu'une case est faite, et un nouveau set ne cherche une place que pour ses propres pièces. **Refaire le plan** recommence avec le reste.
+- **Des panneaux** pour les sets, les pièces, les boîtes et les règles, et une recherche qui éclaire les cases où est une pièce.
+- **Un projet s'ouvre et s'enregistre comme un fichier**, et le navigateur garde ce que vous faites en attendant.
+- `yobrix page` sert la page sur cet ordinateur, et à lui seul.
+
 ## 0.2.0, 2026-12-29
 
 - **Le tri par famille**, comme on le fait à la main : les plaques avec les plaques, une case pour chaque pièce courante, des sachets pour les grosses. Les boîtes vont des pièces courtes aux longues.

@@ -1,4 +1,4 @@
-// A plan in words, line by line, for a terminal.
+// A plan in words, line by line.
 import type { Say } from '../i18n/words.ts';
 import type { Container } from '../model/containers/containers.ts';
 import { nameOfCell, unitName } from '../model/containers/names.ts';
@@ -14,9 +14,9 @@ import type { Project } from '../model/project/project.ts';
 const sumOf = (all: { quantity: number }[]): number => all.reduce((sum, { quantity }) => sum + quantity, 0);
 const piecesOf = (items: Item[]): Piece[] => items.flatMap(({ pieces }) => pieces);
 
-const nameOfKind = (id: string, containers: Container[]): string => containers.find((one) => one.id === id)?.name ?? id;
+export const nameOfKind = (id: string, containers: Container[]): string => containers.find((one) => one.id === id)?.name ?? id;
 
-function nameOf(cell: Pick<Cell, 'container' | 'unit' | 'cell' | 'span'>, containers: Container[], say: Say): string {
+export function nameOf(cell: Pick<Cell, 'container' | 'unit' | 'cell' | 'span'>, containers: Container[], say: Say): string {
   const container = containers.find(({ id }) => id === cell.container);
   if (!container) return cell.container;
   const [unit, name] = [unitName(container, cell.unit), nameOfCell(container, cell)];
@@ -45,13 +45,25 @@ function missing({ unplaced, toBuy }: Plan, containers: Container[], say: Say): 
   return lines;
 }
 
-export function planTold(plan: Plan, project: Project, { parts, unknown }: Collection, say: Say): string[] {
-  const { containers } = project;
-  const full = cellsInOrder(plan).filter(({ items }) => items.length);
+/** What the whole amounts to, and what there is to do, without what is in each cell. */
+export function summaryTold(plan: Plan, project: Project, { parts, unknown }: Collection, say: Say): string[] {
   const without = unmeasured(parts);
   return [
-    say('plan.sets', { pieces: sumOf(parts), parts: parts.length, litres: plan.needed }),
     ...(unknown.length ? [say('plan.unknown', { sets: unknown.join(', ') })] : []),
+    ...missing(plan, project.containers, say),
+    ...toDo(plan, project, parts, say),
+    ...(without.length ? [say('plan.unmeasured', { parts: without.length, pieces: sumOf(without) })] : []),
+  ];
+}
+
+export const collectionTold = ({ parts }: Collection, { needed }: Plan, say: Say): string =>
+  say('plan.sets', { pieces: sumOf(parts), parts: parts.length, litres: needed });
+
+export function planTold(plan: Plan, project: Project, collection: Collection, say: Say): string[] {
+  const { containers } = project;
+  const full = cellsInOrder(plan).filter(({ items }) => items.length);
+  return [
+    collectionTold(collection, plan, say),
     ...full.flatMap((cell) => [
       '',
       nameOf(cell, containers, say),
@@ -60,9 +72,7 @@ export function planTold(plan: Plan, project: Project, { parts, unknown }: Colle
     ]),
     '',
     say('plan.empty', { count: plan.cells.length - full.length }),
-    ...missing(plan, containers, say),
-    ...toDo(plan, project, parts, say),
-    ...(without.length ? [say('plan.unmeasured', { parts: without.length, pieces: sumOf(without) })] : []),
+    ...summaryTold(plan, project, collection, say),
   ];
 }
 

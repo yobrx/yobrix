@@ -3,6 +3,7 @@ import { type Key, type Words, en } from '../lang/en.ts';
 import { fr } from '../lang/fr.ts';
 
 export const LANGUAGES = { en, fr } satisfies Record<string, Words>;
+export type { Key };
 export type Language = keyof typeof LANGUAGES;
 export type Say = (key: Key, places?: Record<string, string | number>) => string;
 

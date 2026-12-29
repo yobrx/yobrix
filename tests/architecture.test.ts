@@ -12,7 +12,12 @@ const LAYERS: { [folder: string]: { knows: string[]; packages: string[] } } = {
   model: { knows: ['model'], packages: [] },
   lang: { knows: ['lang'], packages: [] },
   i18n: { knows: ['i18n', 'lang'], packages: [] },
-  computer: { knows: ['computer', 'i18n', 'lang', 'model'], packages: ['node:'] },
+  told: { knows: ['told', 'i18n', 'model'], packages: [] },
+  computer: { knows: ['computer', 'told', 'i18n', 'lang', 'model'], packages: ['node:'] },
+  browser: { knows: ['browser', 'model'], packages: [] },
+  controller: { knows: ['controller', 'browser', 'told', 'i18n', 'model'], packages: ['react'] },
+  view: { knows: ['view', 'controller', 'told', 'i18n', 'model'], packages: ['react'] },
+  app: { knows: ['app', 'view', 'controller', 'browser', 'i18n', 'model'], packages: ['react'] },
 };
 
 const read = (file: string): string => readFileSync(file, 'utf8');

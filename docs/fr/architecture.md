@@ -7,9 +7,14 @@ Chaque couche ne connaît que celles que nomme le tableau. `tests/architecture.t
 | `src/model` | le plan, les règles, le catalogue, le projet. Pur : ni page, ni disque, ni réseau, ni texte | lui-même |
 | `src/lang` | les textes, un fichier par langue | lui-même |
 | `src/i18n` | dit une clé dans une langue | `lang` |
-| `src/computer` | ce qui demande un ordinateur : les fichiers, les téléchargements, la ligne de commande | `model`, `i18n`, `lang`, Node |
+| `src/told` | dit un plan, une règle ou une boîte avec des mots | `model`, `i18n` |
+| `src/computer` | ce qui demande un ordinateur : les fichiers, les téléchargements, la ligne de commande, le serveur de la page | `model`, `told`, `i18n`, `lang`, Node |
+| `src/browser` | ce qui demande un navigateur : le projet en fichier, ce qui se garde entre deux visites | `model` |
+| `src/controller` | ce que fait la page : l'historique, la recherche, ce que l'on glisse, les menus, les touches | `browser`, `model`, `told`, `i18n`, React |
+| `src/view` | ce que montre la page, et rien d'autre | `controller`, `model`, `told`, `i18n`, React |
+| `src/app` | assemble la page, et sa feuille de style | `view`, `controller`, `browser`, `model`, `i18n`, React |
 
-`src/model/index.ts` est ce que prend une autre application. La page, quand elle viendra, aura ses propres couches : `controller`, `view` et `browser`.
+`src/model/index.ts` est ce que prend une autre application : il ne demande aucun paquet, React ne sert qu'à la page.
 
 ## Dans le modèle
 
@@ -18,9 +23,9 @@ Chaque couche ne connaît que celles que nomme le tableau. `tests/architecture.t
 | `src/model/containers` | les boîtes, leurs exemplaires et leurs cases, les cloisons qui s'enlèvent, les boîtes rangées dans d'autres |
 | `src/model/families` | le tri par famille : `place.ts` mène, `common.ts` donne les cases, `loads.ts` découpe une famille en boîtes |
 | `src/model/parts` | les sets d'une personne, additionnés en pièces |
-| `src/model/plan` | le plan : `plan.ts` mène, `spread.ts` remplit les cases, `lots.ts` garde une pièce avec ses versions |
+| `src/model/plan` | le plan : `plan.ts` mène, `spread.ts` remplit les cases, `lots.ts` garde une pièce avec ses versions, `held.ts` ce qui ne bouge plus |
 | `src/model/rules` | ce qui va où, comme une personne le dit |
-| `src/model/project` | le fichier, lu champ par champ |
+| `src/model/project` | le fichier, lu champ par champ ; `changes.ts` et `moves.ts` donnent le projet d'après, et ne touchent jamais à celui d'avant |
 | `src/model/catalogue` | comment le catalogue se fabrique, et comment il se lit |
 | `src/model/ldraw` | la taille d'une pièce, d'après son dessin |
 
@@ -30,3 +35,5 @@ Chaque couche ne connaît que celles que nomme le tableau. `tests/architecture.t
 2. `partsOfSets` additionne les pièces des sets.
 3. `itemsOf` les met par catégorie, ou une par une.
 4. `makePlan` donne sa case à chacune, et `placesOf` retrouve une pièce.
+
+Dans la page, `src/controller/work.ts` le refait à chaque changement, et `src/controller/desk.ts` donne le tout à ce qui se dessine.

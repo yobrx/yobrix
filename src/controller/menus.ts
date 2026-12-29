@@ -1,0 +1,64 @@
+// The menus, as those of any application: what each line is called, what it does, and its keys.
+import type { Key } from '../i18n/words.ts';
+import type { Desk } from './desk.ts';
+import { PANELS, THEMES } from './screen.ts';
+
+export interface Line {
+  id: string;
+  label: string;
+  run: () => void;
+  /** As `Shortcut` reads them: `mod+shift+z`. */
+  keys?: string;
+  off?: boolean;
+  /** On or not, for what stays so. */
+  on?: boolean;
+}
+export interface Menu {
+  id: string;
+  label: string;
+  /** Groups, with a line between them. */
+  groups: Line[][];
+}
+
+const LANGUAGES = { en: 'English', fr: 'Français' } as const;
+
+const fileMenu = ({ say, files }: Desk): Line[][] => [
+  [{ id: 'new', label: say('do.new'), run: files.startAnew }, { id: 'open', label: say('do.open'), run: files.open, keys: 'mod+o' }],
+  [{ id: 'save', label: say('do.save'), run: files.save, keys: 'mod+s' }, { id: 'saveAs', label: say('do.saveAs'), run: files.saveAs, keys: 'mod+shift+s' }],
+];
+
+const editMenu = ({ say, undo, redo, canUndo, canRedo }: Desk, search: () => void): Line[][] => [
+  [
+    { id: 'undo', label: say('do.undo'), run: undo, keys: 'mod+z', off: !canUndo },
+    { id: 'redo', label: say('do.redo'), run: redo, keys: 'mod+shift+z', off: !canRedo },
+  ],
+  [{ id: 'search', label: say('do.search'), run: search, keys: '/' }],
+];
+
+const viewMenu = ({ say, screen, language, setLanguage }: Desk): Line[][] => [
+  PANELS.map((panel) => ({ id: `panel-${panel}`, label: say(`panel.${panel}`), run: () => screen.open(panel), on: screen.panel === panel && !screen.isFolded })),
+  [{ id: 'empty', label: say('do.empty'), run: () => screen.showEmpty(!screen.showsEmpty), on: screen.showsEmpty }],
+  THEMES.map((theme) => ({ id: theme, label: say(`do.${theme}`), run: () => screen.setTheme(theme), on: screen.theme === theme })),
+  (['en', 'fr'] as const).map((one) => ({ id: one, label: LANGUAGES[one], run: () => setLanguage(one), on: language === one })),
+];
+
+const boxesMenu = ({ say, project, screen, box, addBox, removeBox, makeAnew }: Desk): Line[][] => [
+  [
+    { id: 'addSet', label: say('do.addSet'), run: () => screen.open('sets') },
+    { id: 'addBox', label: say('do.addBox'), run: addBox },
+    { id: 'removeBox', label: say('do.removeBox'), run: removeBox, off: !box },
+  ],
+  [{ id: 'anew', label: say('do.anew'), run: makeAnew, off: !project.held?.length }],
+];
+
+/** `search`: goes to the field where one asks for a part. */
+export function menusOf(desk: Desk, search: () => void): Menu[] {
+  const menu = (id: string, label: Key, groups: Line[][]): Menu => ({ id, label: desk.say(label), groups });
+  return [
+    menu('file', 'menu.file', fileMenu(desk)),
+    menu('edit', 'menu.edit', editMenu(desk, search)),
+    menu('view', 'menu.view', viewMenu(desk)),
+    menu('boxes', 'menu.boxes', boxesMenu(desk)),
+    menu('help', 'menu.help', [[{ id: 'catalogue', label: desk.say('do.catalogue'), run: desk.askCatalogue }]]),
+  ];
+}

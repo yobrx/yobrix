@@ -58,3 +58,10 @@ test('a catalogue made another way, or from a file that changed, is refused', as
   assert.throws(() => madeFiles({ ...FILES, colors: 'id,label\n1,Red\n' }), /colors: no column name, rgb/);
   assert.throws(() => madeFiles({ ...FILES, part_categories: 'id,name\n11,Bricks\n' }), /category 14 of 3024/);
 });
+
+test('a set is found by its number or by the words of its name', async () => {
+  const catalogue = await smallCatalogue();
+  const found = (said: string, most = 5) => catalogue.findSets(said, most).map(({ number }) => number);
+  assert.deepEqual([found('10'), found('house'), found('HOUSES two'), found('house', 1), found(' '), found('nothing')],
+    [['10-1'], ['20-1', '10-1'], ['20-1'], ['20-1'], [], []]);
+});

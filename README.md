@@ -7,12 +7,13 @@ own, or inside your application, with no server and no account.
 
 *[En français](README.fr.md)* · [What changed](CHANGELOG.md) · [Documentation](docs/README.md)
 
-> **At its beginnings.** The engine, the catalogue and a command line are there. The page where one sorts with the mouse is what comes next.
+> **At its beginnings.** One sorts in the page and in a terminal. Labels to print are what comes next.
 
 - **All your sets at once**: their parts are added up, with those of their figures, and without the sets that stay built.
 - **It knows whether a part fits**: 38 785 parts have their size, and none is ever put where it does not go in.
 - **A part is in one place**: with its printed versions, unless no cell can hold them all.
 - **By family, if you like**: plates with plates, a cell for each common part, and the partitions to take out: see [sorting by family](docs/families.md).
+- **You have the last word**: move a cell or some parts with the mouse, undo, redo. What is put away stays where it is: see [the page](docs/page.md).
 - **Your rules first**: this category in that box, the figures together, the smallest parts in the smallest cells.
 - **What is missing is told**: how many boxes to buy, and which parts have no room.
 - **Yours**: a project is a file that you keep. Nothing leaves your computer.
@@ -26,6 +27,12 @@ It speaks English and French.
 ```bash
 npm install
 npm run yobrix -- catalogue
+npm start
+```
+
+The page is then at `http://localhost:4730`; [examples/shelf.yobrix.json](examples/shelf.yobrix.json) is a project to open there. The same in a terminal:
+
+```bash
 npm run yobrix -- plan examples/shelf.yobrix.json
 npm run yobrix -- where examples/shelf.yobrix.json 3001
 ```
@@ -52,10 +59,9 @@ It runs in a page as in Node, and takes no other package with it.
 
 ## What comes next
 
-1. The page: boxes and cells with their colours and symbols, moved with the mouse, undone and redone.
-2. What is already put away stays where it is, and boxes named after what is in them.
-3. Labels, plans of the boxes and lists, ready to print.
-4. Each piece alone in any page, skills and MCP.
+1. Labels, plans of the boxes and lists, ready to print.
+2. Boxes named after what is in them.
+3. Each piece alone in any page, skills and MCP.
 
 ## Licence
 

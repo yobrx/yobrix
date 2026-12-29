@@ -1,0 +1,50 @@
+# The page
+
+`npm start` builds it and serves it at `http://localhost:4730`, to this computer only, with the catalogue of `data/catalogue`. Once built, `dist/app` can
+be put on any site: when there is no catalogue beside it, in `catalogue/`, the page asks for the files and keeps them in the browser.
+
+At the top the menus and the tools, in the middle your boxes with their cells, at the bottom the panels.
+
+## What one does with the mouse
+
+| Gesture | What it does |
+| --- | --- |
+| Click on a cell | Shows what is in it, below |
+| Click on the name of a box | Shows its name, its colour, its symbol and its size |
+| Take a cell to another one | The two exchange all that they hold, with their names |
+| Take a line of the panel **Cell** to a cell | Only these parts go there |
+
+Without a mouse, the lists **Move to…** and **Exchange with…** of the panel do the same. A part never goes where it does not fit: the page says so, and
+nothing moves. When there is not room for all, the rest stays, and the page says how many.
+
+## The plan that stays
+
+As soon as you say that a cell is put away, or move something, the plan stays as it is: a new set only looks for a place for its own parts.
+**Make the plan anew** starts again with all the rest; what is put away stays, and what you moved is remembered as a rule.
+
+## The panels
+
+| Panel | What it is for |
+| --- | --- |
+| **Summary** | How many parts, what is missing, how far you are |
+| **Cell** | What a cell holds, its name, and whether it is put away |
+| **Box** | One box, then the size and the number of all those of its kind |
+| **Sets** | Added by number, several at once, or by name; those that stay built are not sorted |
+| **Parts** | Each part and its places; the search at the top sorts them out |
+| **Rules** | Sorting by family, how full a cell may be, and what goes where |
+
+## Keys
+
+| Keys | What they do |
+| --- | --- |
+| `Ctrl+Z`, `Ctrl+Shift+Z` | Undo, redo |
+| `Ctrl+S`, `Ctrl+Shift+S` | Save, save under another name |
+| `Ctrl+O` | Open a project |
+| `/` | Look for a part |
+
+On a Mac, it is `⌘` in place of `Ctrl`.
+
+## Where your work is
+
+In a file, when you save. Meanwhile, the browser keeps what you do at each change, so that closing the page loses nothing. A browser may forget it: the
+file is what counts. Safari and Firefox cannot write the same file again, and download another each time.

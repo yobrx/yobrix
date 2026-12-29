@@ -15,8 +15,9 @@ import { makePlan } from '../model/plan/plan.ts';
 import { type Project, newProject, readProject, writeProject } from '../model/project/project.ts';
 import { ProjectError } from '../model/project/reader.ts';
 import { makeCatalogue } from './make-catalogue.ts';
+import { PORT, isBuilt, servePage } from './page.ts';
 import { completeSources } from './sources.ts';
-import { placesTold, planTold } from './told.ts';
+import { placesTold, planTold } from '../told/plan.ts';
 
 const CATALOGUE = 'data/catalogue';
 const SOURCES = 'data/sources';
@@ -60,13 +61,22 @@ async function where(project: Project, part: string, catalogue: Catalogue, say: 
 /** Does what is asked, and gives the code to leave with. */
 export async function run(words: string[], say: Say, tell: (line: string) => void): Promise<number> {
   const { values, positionals: [command, file, part] } = parseArgs({
-    args: words, allowPositionals: true, options: { catalogue: { type: 'string' }, from: { type: 'string' }, to: { type: 'string' } },
+    args: words, allowPositionals: true, options: { catalogue: { type: 'string' }, from: { type: 'string' }, to: { type: 'string' }, port: { type: 'string' } },
   });
   const folder = values.catalogue ?? CATALOGUE;
   if (command === 'catalogue') {
     const from = values.from ?? SOURCES;
     await completeSources(from, say, tell);
     makeCatalogue(from, values.to ?? CATALOGUE, say, tell);
+  } else if (command === 'page') {
+    if (!isBuilt()) throw new Refusal(say('page.notBuilt'));
+    const port = Number(values.port ?? PORT);
+    try {
+      await servePage(folder, port);
+    } catch (error) {
+      throw new Refusal(say('page.notServed', { port: String(port), why: error instanceof Error ? error.message : String(error) }));
+    }
+    tell(say('page.served', { address: `http://localhost:${port}` }));
   } else if (command === 'new' && file) {
     if (existsSync(file)) throw new Refusal(say('project.exists', { file }));
     writeFileSync(file, writeProject(newProject(path.basename(file).replace(/\..*$/, ''))));

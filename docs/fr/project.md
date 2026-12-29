@@ -1,7 +1,7 @@
 # Le fichier de projet
 
 Un texte en JSON, dont le nom finit par `.yobrix.json`. `yobrix new` en écrit un vide, et [examples/shelf.yobrix.json](../../examples/shelf.yobrix.json) en
-est un petit. Le plan n'y est pas : il est refait à chaque fois. Quand un champ est faux, rien n'est lu et sa place est dite, comme `containers[2].count`.
+est un petit. Le plan n'y est pas, sauf les cases de `held` : il est refait à chaque fois. Quand un champ est faux, rien n'est lu et sa place est dite, comme `containers[2].count`.
 
 | Champ | Ce qu'il dit |
 | --- | --- |
@@ -13,6 +13,7 @@ est un petit. Le plan n'y est pas : il est refait à chaque fois. Quand un champ
 | `grouping` | `category` garde les catégories ensemble ; `part` met chaque pièce au mieux |
 | `families` | Trie par famille ; absent, non : voir [trier par famille](families.md) |
 | `rules` | La première passe d'abord : voir [vos règles](plan.md#vos-règles) |
+| `held` | Les cases qui ne bougent plus : voir plus bas |
 
 ## Un contenant
 
@@ -30,3 +31,12 @@ est un petit. Le plan n'y est pas : il est refait à chaque fois. Quand un champ
 | `top` | `length` et `width` : longueur et largeur d'un exemplaire vu de dessus, à l'extérieur |
 | `marks` | Par exemplaire, `colour` (couleur), `symbol` (symbole), `shade` (nuance, de 1 à 8) et `isPale` (fond clair) : ce qui distingue une boîte au premier coup d'œil |
 | `layout` | Où sont les cases, rangée par rangée, un point pour un trou : `6 / 6 / 2 . . 2` |
+
+## Une case qui reste
+
+| Champ | Ce qu'il dit |
+| --- | --- |
+| `container`, `unit`, `cell` | De quelle case il s'agit ; la première, pour des cases réunies |
+| `span` | Combien de cases n'en font qu'une à cet endroit |
+| `parts` | Combien de chaque pièce, par numéro : `{ "3001": 12 }` |
+| `isDone` | Elle est rangée pour de bon : refaire le plan ne la bouge pas |

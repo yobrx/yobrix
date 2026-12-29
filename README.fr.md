@@ -7,12 +7,13 @@ ou dans votre application, sans serveur et sans compte.
 
 *[In English](README.md)* · [Ce qui a changé](CHANGELOG.fr.md) · [Documentation](docs/fr/README.md)
 
-> **À ses débuts.** Le moteur, le catalogue et une ligne de commande sont là. La page où l'on range à la souris est la suite.
+> **À ses débuts.** On range dans la page et dans un terminal. Les étiquettes à imprimer sont la suite.
 
 - **Tous vos sets à la fois** : leurs pièces s'additionnent, avec celles de leurs figurines, et sans les sets qui restent montés.
 - **Il sait si une pièce entre** : 38 785 pièces ont leur taille, et aucune n'est jamais mise là où elle ne rentre pas.
 - **Une pièce est à un seul endroit** : avec ses versions imprimées, sauf si aucune case ne peut toutes les contenir.
 - **Par famille, si vous voulez** : les plaques avec les plaques, une case pour chaque pièce courante, et les cloisons à enlever : voir [trier par famille](docs/fr/families.md).
+- **Vous avez le dernier mot** : déplacez une case ou quelques pièces à la souris, annulez, refaites. Ce qui est rangé reste à sa place : voir [la page](docs/fr/page.md).
 - **Vos règles d'abord** : cette catégorie dans cette boîte, les figurines ensemble, les plus petites pièces dans les plus petites cases.
 - **Ce qui manque est dit** : combien de boîtes acheter, et quelles pièces n'ont pas de place.
 - **À vous** : un projet est un fichier que vous gardez. Rien ne quitte votre ordinateur.
@@ -26,6 +27,12 @@ Il faut [Node](https://nodejs.org) 24 ou plus.
 ```bash
 npm install
 npm run yobrix -- catalogue
+npm start
+```
+
+La page est alors à `http://localhost:4730` ; [examples/shelf.yobrix.json](examples/shelf.yobrix.json) est un projet à y ouvrir. La même chose dans un terminal :
+
+```bash
 npm run yobrix -- plan examples/shelf.yobrix.json
 npm run yobrix -- where examples/shelf.yobrix.json 3001
 ```
@@ -52,10 +59,9 @@ Il tourne dans une page comme dans Node, et n'amène aucun autre paquet.
 
 ## La suite
 
-1. La page : boîtes et cases avec leurs couleurs et leurs symboles, déplacées à la souris, annulées et refaites.
-2. Ce qui est déjà rangé reste à sa place, et des boîtes nommées d'après leur contenu.
-3. Les étiquettes, les plans des boîtes et les listes, prêts à imprimer.
-4. Chaque morceau seul dans n'importe quelle page, des skills et MCP.
+1. Les étiquettes, les plans des boîtes et les listes, prêts à imprimer.
+2. Des boîtes nommées d'après leur contenu.
+3. Chaque morceau seul dans n'importe quelle page, des skills et MCP.
 
 ## Licence
 

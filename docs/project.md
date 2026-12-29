@@ -1,7 +1,7 @@
 # The project file
 
 A text in JSON, whose name ends in `.yobrix.json`. `yobrix new` writes an empty one, and [examples/shelf.yobrix.json](../examples/shelf.yobrix.json) is a
-small one. The plan is not in it: it is made again each time. When a field is wrong, nothing is read and its place is told, as `containers[2].count`.
+small one. The plan is not in it, but for the cells of `held`: it is made again each time. When a field is wrong, nothing is read and its place is told, as `containers[2].count`.
 
 | Field | What it says |
 | --- | --- |
@@ -13,6 +13,7 @@ small one. The plan is not in it: it is made again each time. When a field is wr
 | `grouping` | `category` keeps categories together; `part` puts each part where it is best |
 | `families` | Sorts by family; left out, it does not: see [sorting by family](families.md) |
 | `rules` | The first one comes first: see [your rules](plan.md#your-rules) |
+| `held` | The cells that do not move any more: see below |
 
 ## A container
 
@@ -30,3 +31,12 @@ small one. The plan is not in it: it is made again each time. When a field is wr
 | `top` | `length` and `width` of a unit seen from above, from outside |
 | `marks` | By unit, `colour`, `symbol`, `shade` from 1 to 8 and `isPale`: what tells a box from another at a glance |
 | `layout` | Where the cells are, row by row, a dot for a hole: `6 / 6 / 2 . . 2` |
+
+## A cell that stays
+
+| Field | What it says |
+| --- | --- |
+| `container`, `unit`, `cell` | Which cell it is; the first one, for cells made one |
+| `span` | How many cells are one there |
+| `parts` | How many of each part, by number: `{ "3001": 12 }` |
+| `isDone` | It is put away for good: making the plan anew does not move it |

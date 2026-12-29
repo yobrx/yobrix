@@ -1,0 +1,50 @@
+# La page
+
+`npm start` la construit et la sert à `http://localhost:4730`, pour cet ordinateur seulement, avec le catalogue de `data/catalogue`. Une fois construit,
+`dist/app` se pose sur n'importe quel site : sans catalogue à côté, dans `catalogue/`, la page demande les fichiers et les garde dans le navigateur.
+
+En haut les menus et les outils, au milieu vos boîtes avec leurs cases, en bas les panneaux.
+
+## Ce qui se fait à la souris
+
+| Geste | Ce qu'il fait |
+| --- | --- |
+| Cliquer sur une case | Montre ce qu'elle contient, en bas |
+| Cliquer sur le nom d'une boîte | Montre son nom, sa couleur, son symbole et sa taille |
+| Glisser une case sur une autre | Les deux échangent tout ce qu'elles contiennent, avec leurs noms |
+| Glisser une ligne du panneau **Case** sur une case | Seules ces pièces y vont |
+
+Sans souris, les listes **Déplacer vers…** et **Échanger avec…** du panneau font la même chose. Une pièce ne va jamais là où elle n'entre pas : la page
+le dit, et rien ne bouge. Quand il n'y a pas de place pour tout, le reste ne bouge pas, et la page dit combien.
+
+## Le plan qui reste
+
+Dès que vous dites qu'une case est rangée, ou que vous déplacez quelque chose, le plan ne bouge plus : un nouveau set ne cherche une place que pour ses
+propres pièces. **Refaire le plan** recommence avec tout le reste ; ce qui est rangé reste, et ce que vous avez déplacé est retenu comme une règle.
+
+## Les panneaux
+
+| Panneau | À quoi il sert |
+| --- | --- |
+| **Bilan** | Combien de pièces, ce qui manque, où vous en êtes |
+| **Case** | Ce que contient une case, son nom, et si elle est rangée |
+| **Boîte** | Une boîte, puis la taille et le nombre de toutes celles de sa sorte |
+| **Sets** | Ajoutés par numéro, plusieurs à la fois, ou par nom ; ceux qui restent montés ne sont pas rangés |
+| **Pièces** | Chaque pièce et ses endroits ; la recherche du haut les trie |
+| **Règles** | Le tri par famille, le remplissage d'une case, et ce qui va où |
+
+## Les touches
+
+| Touches | Ce qu'elles font |
+| --- | --- |
+| `Ctrl+Z`, `Ctrl+Shift+Z` | Annuler, refaire |
+| `Ctrl+S`, `Ctrl+Shift+S` | Enregistrer, enregistrer sous un autre nom |
+| `Ctrl+O` | Ouvrir un projet |
+| `/` | Chercher une pièce |
+
+Sur un Mac, c'est `⌘` à la place de `Ctrl`.
+
+## Où est votre travail
+
+Dans un fichier, quand vous enregistrez. En attendant, le navigateur garde ce que vous faites à chaque changement : fermer la page ne perd rien. Un
+navigateur peut oublier : c'est le fichier qui compte. Safari et Firefox ne savent pas réécrire le même fichier, et en téléchargent un autre à chaque fois.

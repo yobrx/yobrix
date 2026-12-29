@@ -5,6 +5,7 @@ import type { Grouping } from '../plan/items.ts';
 import type { PlanSettings } from '../plan/plan.ts';
 import type { Rule, RuleMatch, RuleTarget } from '../rules/rules.ts';
 import { containerOf, sizeOf } from './containers.ts';
+import { heldCellOf } from './held-cells.ts';
 import { ProjectError, type Reader, readerOf } from './reader.ts';
 
 const VERSION = 1;
@@ -89,6 +90,7 @@ export function readProject(text: string): Project {
   };
   const families = reader.maybe('families');
   if (families) project.families = familiesOf(families);
+  if (reader.has('held')) project.held = reader.list('held').map(heldCellOf);
   refuseTwice(project.containers.map(({ id }) => id), 'containers');
   refuseTwice(project.rules.map(({ id }) => id), 'rules');
   return project;

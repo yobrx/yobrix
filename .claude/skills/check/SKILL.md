@@ -10,6 +10,8 @@ description: Check a change of YoBriX before it is committed or shown. Use at th
    them. A part that moves is a bug, unless it is the aim of the change, which is then told to the user.
 3. If the catalogue changed: `npm run yobrix -- catalogue` again. The numbers of sets, of parts and of measured parts must not go down.
 4. If an export changed: `npm run build`, then take it from `dist/model/index.js`.
-5. Read the whole diff again: a text left in the code, something written twice, a comment that repeats the code, a test that would pass without the change.
+5. If the page changed: `npm start`, then try it in a browser with [the example](../../../examples/shelf.yobrix.json), in the light and in the dark, on a narrow screen and
+   with the keys. A test does not see what a mouse does.
+6. Read the whole diff again: a text left in the code, something written twice, a comment that repeats the code, a test that would pass without the change.
 
 Say what was checked and what was not. A test that fails is told, never skipped.

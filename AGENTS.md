@@ -14,7 +14,7 @@ any web application, whole or in parts. Three aims decide everything:
 - The same project always gives the same plan. A change of the engine that moves a part is told to the user before it is made.
 - The files of Rebrickable and LDraw, and the catalogue made of them, never go in the repository: `data/` is ignored. Neither do the sets of a person.
 - Nothing is downloaded without the user's yes, no package is added without asking, and nothing leaves the computer.
-- The repository is private until the user orders otherwise. Publishing it, or a package of it, is for them to say.
+- The repository is public: what is pushed is seen by everyone. Pushing, publishing a version or a package is for the user to say.
 - Never the logo of the LEGO Group, nor its pictures; its name only to say what the parts are, with the sentence of the README.
 - `CHANGELOG.md`, `README.md`, the documentation and their French versions are kept true with each change.
 - A piece for other pages is the page with some zones only; a tool of an assistant never takes out a set, a box or a rule. What `docs/embedding.md` says stays true for the pages that use it.

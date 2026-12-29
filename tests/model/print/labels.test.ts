@@ -8,7 +8,7 @@ import { packed } from '../../../src/model/print/pack.ts';
 import { type LabelSettings, presetOf, settingsOf } from '../../../src/model/print/settings.ts';
 import { all, bag, crate, now, plan } from './print.kit.ts';
 
-const { filled } = contentsOf(plan, [], now, all);
+const { filled } = contentsOf(plan, { rules: [] }, now, all);
 const sheets = (chosen: Partial<LabelSettings> = {}, containers = [crate, bag]) =>
   labelSheets(plan, filled, containers, settingsOf(chosen));
 const told = (list: LabelSheet[]) => list.map(({ laid }) => laid.map(({ label, x, y }) =>
@@ -52,7 +52,7 @@ test('a label that only holds on its side is turned, and a plan that is too larg
   assert.deepEqual([turned.laid[0].label.isTurned, turned.size.width], [true, 210]);
   const large = { ...crate, joined: [], top: { length: 380, width: 270 } };
   const single = { ...plan, cells: plan.cells.map((cell) => ({ ...cell, span: 1 })) };
-  const cut = labelSheets(single, contentsOf(single, [], now, all).filled, [large], settingsOf({ faces: { case: { top: 'both' } } }));
+  const cut = labelSheets(single, contentsOf(single, { rules: [] }, now, all).filled, [large], settingsOf({ faces: { case: { top: 'both' } } }));
   const halves = cut.flatMap(({ laid }) => laid.map(({ label }) => label));
   assert.deepEqual(halves.map(({ half, area }) => [half, area.width]), [[1, 190], [2, 190]]);
 });

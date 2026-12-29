@@ -32,7 +32,7 @@ export async function readLines(
   { project, plan, collection }: { project: Project; plan: Plan; collection: Collection }, catalogue: Catalogue,
 ): Promise<{ contents: Contents; lines: ListLine[] }> {
   const { parts } = await partsOfSets(project.sets.map((set) => ({ ...set, isBuilt: false })), catalogue);
-  const contents = contentsOf(plan, project.rules, collection.parts, parts);
+  const contents = contentsOf(plan, project, collection.parts, parts);
   return { contents, lines: listByNumber(contents, plan) };
 }
 

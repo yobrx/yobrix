@@ -3,7 +3,7 @@
 *[In English](../README.md)*
 
 - [La page](page.md) : les gestes, les panneaux, les touches, et où est votre travail.
-- [Comment se fait un plan](plan.md) : les étapes, les deux règles qui ne plient jamais, et les vôtres.
+- [Comment se fait un plan](plan.md) : les étapes, les trois règles qui ne plient jamais, et les vôtres.
 - [Trier par famille](families.md) : ce qui va ensemble, les cases des pièces courantes, les cloisons à enlever.
 - [Les étiquettes et les listes](labels.md) : quelles faces, le plan d'une boîte, et comment les imprimer.
 - [Dans une autre page](embedding.md) : chaque morceau seul, par un script ou en balise.

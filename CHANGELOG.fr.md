@@ -2,6 +2,12 @@
 
 Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent. *[In English](CHANGELOG.md)*
 
+## 0.8.0, 2026-12-29
+
+- **Une place pour les pièces sans taille connue** : animaux, cheveux, rails de train. Elles vont avec celles qui leur ressemblent, dans la page, la recherche et les outils d'un assistant, comme elles le faisaient déjà sur les étiquettes. « Taille inconnue » est écrit à côté, pour vérifier à la main. Aucune autre pièce ne bouge.
+- Une pièce dont rien de sa catégorie n'est dans les boîtes va avec sa famille, sur les étiquettes aussi.
+- Les planches d'autocollants ne comptent plus parmi les pièces sans place.
+
 ## 0.7.0, 2026-12-29
 
 - **Des boîtes nommées d'après leur contenu** : « Pentes », « Briques 1×2 », « Tuile 1×4 ». Des noms courts, dans votre langue, par le menu **Boîtes** ou le panneau **Bilan**. Les noms que vous avez écrits ne sont jamais remplacés ; ceux donnés ainsi suivent le contenu quand vous le redemandez.

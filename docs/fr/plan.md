@@ -3,9 +3,11 @@
 `makePlan` prend ce qu'il y a à ranger, les contenants et les règles, et donne ce que reçoit chaque case. Les mêmes choses donnent toujours le même
 plan : rien n'est tiré au hasard, et la langue n'y change rien.
 
-## Deux règles qui ne plient jamais
+## Trois règles qui ne plient jamais
 
 - **Une pièce ne va que là où elle entre.** Ses trois mesures, tournées au mieux, tiennent dans celles de la case.
+- **Une pièce sans taille connue va avec celles qui lui ressemblent** : ses versions, sinon là où une règle l'envoie, sinon le plus gros de sa catégorie,
+  sinon sa famille. Elle ne compte pour aucune place et ne déplace rien ; c'est à la main de vérifier qu'elle entre. Les planches d'autocollants ne se rangent pas.
 - **Une pièce et ses versions imprimées sont dans une seule case**, toutes couleurs ensemble, sauf si aucune case ne peut les contenir en entier ou
   n'a plus la place. `split` dit lesquelles sont coupées, et `forced` celles qu'aucune case n'aurait pu contenir.
 

@@ -4,6 +4,7 @@ import type { Key, Say } from '../i18n/words.ts';
 import { type Container, cellKey, isUsed } from '../model/containers/containers.ts';
 import { type Family, type FamilySettings, familyOf, groupOf, studsOf } from '../model/families/families.ts';
 import { familiesIn } from '../model/families/report.ts';
+import { bySize } from '../model/plan/kin.ts';
 import type { Cell, Piece, Plan } from '../model/plan/types.ts';
 import { nameWithCode, nameWithoutCode, piecesIn } from '../model/project/moves.ts';
 import type { Project } from '../model/project/project.ts';
@@ -108,13 +109,18 @@ function toldApart(boxes: Named[], say: Say): string[] {
 /** "Plates, special plates"; Technic is a name, and keeps its capital. */
 const listed = (names: string[]): string =>
   names.map((name, i) => (i === 0 || name.startsWith('Technic') ? name : name[0].toLowerCase() + name.slice(1))).join(', ');
+/** What a cell holds, without the parts whose size is not known, unless there is nothing else: they are its guests, and name nothing. */
+function measured(cell: Cell): Cell {
+  const { sized } = bySize(cell.items);
+  return sized.length ? { ...cell, items: sized } : cell;
+}
 const placeOf = (container: string, key: string): string => `${container}#${key}`;
 
 /** The name of each box and of each cell that holds something, by its place. */
 function namesOf({ containers, families }: Project, plan: Plan, say: Say): Map<string, string> {
   const moved = families?.moved;
   const names = new Map<string, string>();
-  const full = plan.cells.filter(({ items }) => items.length);
+  const full = plan.cells.filter(({ items }) => items.length).map(measured);
   const single = new Set(containers.filter(({ cells }) => cells === 1).map(({ id }) => id));
   const boxes = full.filter(({ container }) => single.has(container)).map((cell) => ({ cell, ...boxNamed(cell, moved, say) }));
   for (const same of Map.groupBy(boxes, ({ name }) => name).values())

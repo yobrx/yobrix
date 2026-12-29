@@ -10,7 +10,7 @@ import { all, crate, now, plan } from '../model/print/print.kit.ts';
 
 const drawnWith = (chosen: Partial<LabelSettings>) => {
   const settings = settingsOf(chosen);
-  return drawnLabel(labelSheets(plan, contentsOf(plan, [], now, all).filled, [crate], settings)[0].laid[0].label, settings);
+  return drawnLabel(labelSheets(plan, contentsOf(plan, { rules: [] }, now, all).filled, [crate], settings)[0].laid[0].label, settings);
 };
 
 test('a label has its badge, its name and its parts, and each can be left out', () => {

@@ -12,7 +12,7 @@ const rules = [
   place('r', { parts: ['4032'] }, { container: 'case', cells: [3] }),
   { id: 'f', on: true, kind: 'figures', container: 'bag' } as const,
 ];
-const contents = contentsOf(plan, rules, now, all);
+const contents = contentsOf(plan, { rules }, now, all);
 const said = contents.filled.map(({ cell, parts }) =>
   `${cell.container} ${cell.unit}.${cell.cell}: ${parts.map((one) => `${one.part} ${one.now}/${one.all}`).join(', ')}`);
 

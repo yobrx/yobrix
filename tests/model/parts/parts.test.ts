@@ -27,8 +27,11 @@ test('the colours are kept, the order is that of the categories, and an unknown 
 test('what can be sorted is by category or by part, and what has no measure is told apart', async () => {
   const { parts } = await partsOfSets([own('20')], catalogue);
   const byCategory = itemsOf(parts, 'category');
-  assert.deepEqual(byCategory.map(({ label, pieces }) => [label, pieces.map(({ base }) => base)]), [['Bricks', ['3001']], ['Plates', ['3024', '3024']]]);
+  assert.deepEqual(byCategory.map(({ label, pieces }) => [label, pieces.map(({ base }) => base)]), 
+    [['Bricks', ['3001']], ['Minifig Heads', ['3626c']], ['Plates', ['3024', '3024']], ['Unknown', ['lost']]]);
   assert.ok(Math.abs(byCategory[0].litres - 6 * 0.0049152) < 1e-9);
-  assert.deepEqual(itemsOf(parts, 'part').map(({ label }) => label), ['3001 Brick 2 x 4', '3024pr1 Plate 1 x 1, with "1" Print', '3024 Plate 1 x 1']);
+  assert.deepEqual(itemsOf(parts, 'part').filter(({ litres }) => litres).map(({ label }) => label), ['3001 Brick 2 x 4', '3024pr1 Plate 1 x 1, with "1" Print', '3024 Plate 1 x 1']);
   assert.deepEqual(unmeasured(parts).map(({ number }) => number), ['3626c', 'lost']);
+  const sheet = { ...parts[1], number: 'sheet', category: 'Stickers' };
+  assert.deepEqual([itemsOf([sheet], 'category'), itemsOf([sheet], 'part'), unmeasured([sheet])], [[], [], []]);
 });

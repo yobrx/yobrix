@@ -56,7 +56,7 @@ test('a project is written, planned, and tells where a part goes', async () => {
   assert.match(text, /^20 pieces to sort, 5 different parts/);
   assert.match(text, /Not in the catalogue: 404/);
   assert.match(text, /Box 1\n {2}6 pieces, \d+ % full\n {2}Bricks/);
-  assert.match(text, /2 parts have no known size, and are in no cell: 5 pieces/);
+  assert.match(text, /2 parts have no known size: 5 pieces.*\nNothing like them is in the boxes: 3626c Head, lost lost/);
   assert.match((await said('where', project, '3001', '--catalogue', catalogue)).text, /^3001 Brick 2 x 4: Box 1$/);
   assert.match((await said('where', project, '3626c', '--catalogue', catalogue)).text, /not in this plan/);
   await assert.rejects(said('where', project, 'none', '--catalogue', catalogue), /does not know part none/);

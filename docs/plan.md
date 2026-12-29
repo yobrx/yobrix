@@ -3,9 +3,11 @@
 `makePlan` takes what is to sort, the containers and the rules, and gives what each cell receives. The same things always give the same plan: nothing
 is drawn at random, and the language changes nothing.
 
-## Two rules that never bend
+## Three rules that never bend
 
 - **A part only goes where it fits.** Its three measures, turned at best, are within those of the cell.
+- **A part whose size is not known goes with those like it**: its versions, else where a rule sends it, else most of its category, else its family. It
+  counts for no room and moves nothing; whether it goes in is for a hand to check. Sheets of stickers are not sorted.
 - **A part and its printed versions are in one cell**, all colours together, unless no cell can hold them whole or none has the room left. `split`
   tells which ones are cut, and `forced` those that no cell could have held.
 

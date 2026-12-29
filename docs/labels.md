@@ -18,7 +18,7 @@ On each face goes the name, the parts, or both. The outside of a box is set in t
 one sets. Under a label that does not go at the bottom, a line says where it goes, out of what is cut.
 
 - **No part is left out.** Those without a known size, and those of the sets that stay built, are on the label of the cell where they will go: that of
-  their versions, else the one a rule gives them, else the one that has the most of their category.
+  their versions, else the one a rule gives them, else the one that has the most of their category, else of their family.
 - **A part and its versions have one picture**, under the number without a print; one for each can be asked for.
 - **All of them hold**: the pictures are as large as the label allows. When even the smallest have no room, the numbers go first, and the page says so.
 

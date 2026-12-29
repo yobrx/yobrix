@@ -4,6 +4,7 @@ import { useDesk } from '../../controller/desk.ts';
 import type { Say } from '../../i18n/words.ts';
 import type { Container } from '../../model/containers/containers.ts';
 import { type CellPlace, placeKey } from '../../model/plan/held.ts';
+import { isUnsized } from '../../model/plan/kin.ts';
 import { cellsInOrder } from '../../model/plan/places.ts';
 import type { Cell, Item, Piece, Plan } from '../../model/plan/types.ts';
 import { renamed } from '../../model/project/changes.ts';
@@ -51,7 +52,7 @@ function ItemRows({ item, cell, options }: { item: Item; cell: Cell; options: Re
       </tr>
       {item.pieces.toSorted((a, b) => b.quantity - a.quantity).map((piece) => (
         <tr key={piece.part} {...drags([piece])}>
-          <td className="num">{piece.part}</td><td>{piece.name}</td><td className="num">{piece.quantity}</td>
+          <td className="num">{piece.part}</td><td>{piece.name}{isUnsized(piece) && <span className="muted"> ({say('cell.unsized')})</span>}</td><td className="num">{piece.quantity}</td>
           <td className="swatches">
             {coloursOf(piece.part).map(({ id, name, hex }) => <i key={id} title={name} style={{ background: `#${hex}` }} />)}
           </td>

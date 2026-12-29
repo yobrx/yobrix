@@ -2,6 +2,12 @@
 
 Each version, the last one first, in the words of those who use it. *[En français](CHANGELOG.fr.md)*
 
+## 0.8.0, 2026-12-29
+
+- **A place for the parts whose size is not known**: animals, hair, train tracks. They go with those like them, in the page, the search and the tools of an assistant, as they already did on the labels. "Size not known" is written beside them, for a hand to check. No other part moves.
+- A part that has nothing of its category in the boxes goes with its family, on the labels too.
+- Sheets of stickers are no longer counted among the parts without a place.
+
 ## 0.7.0, 2026-12-29
 
 - **Boxes named after what is in them**: "Slopes", "Bricks 1×2", "Tile 1×4". Short names, in your language, from the menu **Boxes** or the panel **Summary**. The names you wrote are never replaced; those given this way follow what is inside when you ask again.

@@ -7,7 +7,7 @@ import { needsOf } from '../model/families/needs.ts';
 import { partitionsToRemove } from '../model/families/report.ts';
 import type { Collection, PartTotal } from '../model/parts/parts.ts';
 import { itemsOf, unmeasured } from '../model/plan/items.ts';
-import { cellsInOrder } from '../model/plan/places.ts';
+import { cellsInOrder, placesOf } from '../model/plan/places.ts';
 import type { Cell, Item, Piece, Plan } from '../model/plan/types.ts';
 import type { Project } from '../model/project/project.ts';
 
@@ -45,14 +45,21 @@ function missing({ unplaced, toBuy }: Plan, containers: Container[], say: Say): 
   return lines;
 }
 
+/** Those that one reads, and a sign that there are more. */
+const MOST_NAMED = 5;
+const listed = (names: string[]): string => names.slice(0, MOST_NAMED).join(', ') + (names.length > MOST_NAMED ? '…' : '');
+
 /** What the whole amounts to, and what there is to do, without what is in each cell. */
 export function summaryTold(plan: Plan, project: Project, { parts, unknown }: Collection, say: Say): string[] {
   const without = unmeasured(parts);
+  const places = placesOf(plan);
+  const nowhere = without.filter(({ number }) => !places.has(number)).map(({ number, name }) => `${number} ${name}`);
   return [
     ...(unknown.length ? [say('plan.unknown', { sets: unknown.join(', ') })] : []),
     ...missing(plan, project.containers, say),
     ...toDo(plan, project, parts, say),
     ...(without.length ? [say('plan.unmeasured', { parts: without.length, pieces: sumOf(without) })] : []),
+    ...(nowhere.length ? [say('plan.nowhere', { parts: listed(nowhere) })] : []),
   ];
 }
 

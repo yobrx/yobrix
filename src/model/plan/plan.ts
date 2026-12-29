@@ -7,6 +7,7 @@ import { placeByFamily } from '../families/place.ts';
 import { type FiguresRule, type PlaceRule, type Rule, isTarget, namedOnes, takeMatching } from '../rules/rules.ts';
 import { boxForFigures, isAboutFigures } from './figures.ts';
 import { type HeldCell, heldSpans, placeKey, putHeld } from './held.ts';
+import { bySize, putUnsized } from './kin.ts';
 import { renumber } from './numbering.ts';
 import { smallestCells, takeSmallest } from './smallest.ts';
 import { spread } from './spread.ts';
@@ -136,8 +137,8 @@ export function makePlan(items: Item[], settings: PlanSettings): Plan {
   const taken = takenIn(settings.containers);
   const { families, held = [] } = settings;
   const cells = cellsOf(containers, fill, { taken, spans: heldSpans(held, containers) });
-  const rest = held.length ? putHeld(items, cells, held) : items;
-  const state: State = { items: rest, free: cells, reserved: new Set(), refused: [], overflows: [], figures: null, small: null };
+  const { sized, unsized } = bySize(held.length ? putHeld(items, cells, held) : items);
+  const state: State = { items: sized, free: cells, reserved: new Set(), refused: [], overflows: [], figures: null, small: null };
   for (const rule of settings.rules) if (!families || rule.kind !== 'small') follow(state, rule);
   const others = families ? placeByFamily(state.items, { cells, free: state.free, containers, fill, settings: families })
     : placeOthers(state, cells);
@@ -149,5 +150,6 @@ export function makePlan(items: Item[], settings: PlanSettings): Plan {
     const own = new Set([...taken.keys(), ...held.map(unitKey), ...cells.filter(({ span }) => span > 1).map(unitKey)]);
     renumber(cells.filter((cell) => !named.has(cell.container) && !own.has(unitKey(cell))), containers.map(({ id }) => id), figures);
   }
+  putUnsized(cells, unsized, settings);
   return summed({ items, containers, fill, cells, unplaced, overflows, figures, small });
 }

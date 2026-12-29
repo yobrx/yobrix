@@ -46,6 +46,12 @@ test('a box says its family, or the only group of it, and whether the rest count
   assert.deepEqual(boxesNamed([[item('Transportation - Land', part('Vehicle Track, Train Curve', 9), part('Cart'))]]), { 1: 'Tracks' });
 });
 
+test('a part whose size is not known does not name a box where there are others', () => {
+  const guest = item('Tiles', piece('t', 5, 0));
+  const slopes = item('Bricks Sloped', part('Brick Sloped 45° 2 x 1'), piece('s', 5, 0));
+  assert.deepEqual(boxesNamed([[slopes, guest], [guest]]), { 1: 'Slopes', 2: 'Tiles' });
+});
+
 test('boxes of one name are told apart by length, else by size, else by number', () => {
   const bricks = (...names: string[]) => [item('Bricks', ...names.map((name) => part(name)))];
   assert.deepEqual(boxesNamed([bricks('Brick 2 x 8'), bricks('Brick 2 x 2', 'Brick 1 x 1'), bricks('Brick 2 x 6'), bricks('Brick 2 x 3', 'Brick 2 x 4')]),

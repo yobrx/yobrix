@@ -18,7 +18,7 @@ Sur chaque face va le nom, les pièces, ou les deux. L'extérieur d'une boîte s
 plus petit, du jeu que l'on règle. Sous une étiquette qui ne va pas au fond, une ligne dit où elle va, en dehors de ce qui se découpe.
 
 - **Aucune pièce n'est oubliée.** Celles sans taille connue, et celles des sets qui restent montés, sont sur l'étiquette de la case où elles iront :
-  celle de leurs versions, sinon celle qu'une règle leur donne, sinon celle qui a le plus de leur catégorie.
+  celle de leurs versions, sinon celle qu'une règle leur donne, sinon celle qui a le plus de leur catégorie, sinon de leur famille.
 - **Une pièce et ses versions ont une seule image**, sous le numéro sans impression ; on peut en demander une pour chacune.
 - **Toutes tiennent** : les images sont aussi grandes que l'étiquette le permet. Quand même les plus petites n'ont pas la place, les numéros partent en premier, et la page le dit.
 

@@ -6,7 +6,8 @@ import { needsOf } from '../model/families/needs.ts';
 import { type Collection, partsOfSets } from '../model/parts/parts.ts';
 import { type CellPlace, placeKey } from '../model/plan/held.ts';
 import { itemsOf, unmeasured } from '../model/plan/items.ts';
-import { cellsInOrder } from '../model/plan/places.ts';
+import { isUnsized } from '../model/plan/kin.ts';
+import { cellsInOrder, placesOf } from '../model/plan/places.ts';
 import { makePlan } from '../model/plan/plan.ts';
 import type { Cell, Plan } from '../model/plan/types.ts';
 import { cellAt, piecesIn } from '../model/project/moves.ts';
@@ -58,7 +59,8 @@ export function cellSaid({ project: { containers } }: Pick<Scene, 'project'>, ce
   return { at: placeKey(cell), ...(code && { code }), ...(name && { name }), ...(cell.span > 1 && { cellsMadeOne: cell.span }) };
 }
 
-export const partsSaid = (cell: Cell) => piecesIn(cell).map(({ part, name, quantity }) => ({ number: part, name, quantity }));
+export const partsSaid = (cell: Cell) => piecesIn(cell).map((piece) =>
+  ({ number: piece.part, name: piece.name, quantity: piece.quantity, ...(isUnsized(piece) && { sizeIsNotKnown: true }) }));
 
 /** Litres, or a share, as one says them. */
 export const rounded = (value: number): number => Math.round(value * 100) / 100;
@@ -69,6 +71,7 @@ export function summaryOf({ project, collection, plan }: Scene) {
   const count = (all: { quantity: number }[]) => all.reduce((sum, { quantity }) => sum + quantity, 0);
   const full = cells.filter(({ items }) => items.length);
   const without = unmeasured(collection.parts);
+  const places = placesOf(plan);
   return {
     pieces: count(collection.parts), parts: collection.parts.length, litres: rounded(plan.needed), litresOfRoom: rounded(plan.capacity),
     cellsUsed: full.length, cellsEmpty: cells.length - full.length,
@@ -77,7 +80,10 @@ export function summaryOf({ project, collection, plan }: Scene) {
     toMixNothing: needsOf(itemsOf(collection.parts, project.grouping), project)
       .map(({ container, has, takes }) => ({ box: container, has, takes })),
     partitionsToTakeOutAfter: partitionsToRemove(cells, project.containers).map(placeKey),
-    withoutKnownSize: { parts: without.length, pieces: count(without) },
+    withoutKnownSize: {
+      parts: without.length, pieces: count(without),
+      inNoCell: without.filter(({ number }) => !places.has(number)).map(({ number }) => number),
+    },
     unknownSets: collection.unknown,
   };
 }

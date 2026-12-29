@@ -50,3 +50,10 @@ may put all of them on the same paper. To keep a file, choose PDF as the printer
 
 They are drawn on your computer by `yobrix catalogue`, in grey, from the drawings of [LDraw](https://www.ldraw.org). A part without a drawing, often an
 animal or hair, has its name instead.
+
+**Real pictures of the parts**, in the panel, shows those of [Rebrickable](https://rebrickable.com) in their place, on the lists too: in grey, white or black
+when you have the part so, else in a colour that you have. The page says how many are not on your computer, and offers to get them: nothing is asked of
+Rebrickable before you press. What is known of a collection there is the numbers of its parts, and nothing of you. The pictures stay in `data/photos`; read
+[its terms](https://rebrickable.com/terms/) before you give them to others. If it stops on the way, ask again: only those that are missing are asked for.
+
+It is for the page that `yobrix page` or `npm start` serves, with a catalogue made by version 0.9 or later.

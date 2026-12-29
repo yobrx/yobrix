@@ -16,12 +16,13 @@ const useLabels = () => {
 };
 
 function OnThem() {
-  const { say, printing: { settings } } = useDesk();
+  const { say, photos, printing: { settings } } = useDesk();
   const set = useLabels();
+  const switches = (Object.keys(SWITCHES) as Switch[]).filter((one) => photos || one !== 'withPhotos');
   return (
     <fieldset>
       <legend>{say('labels.what')}</legend>
-      {(Object.keys(SWITCHES) as Switch[]).map((one) => (
+      {switches.map((one) => (
         <Check key={one} label={say(`labels.${one}`)} checked={settings[one]} onChange={(on) => set({ [one]: on })} />
       ))}
       <Field label={say('labels.paper')}>

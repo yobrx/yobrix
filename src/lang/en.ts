@@ -13,7 +13,7 @@ yobrix new <project>
     writes an empty project
 yobrix list <project> [--by number|set|place] [--catalogue folder]
     writes a list for a spreadsheet, in CSV
-yobrix page [project] [--port 4730] [--catalogue folder]
+yobrix page [project] [--port 4730] [--catalogue folder] [--photos folder]
     serves the page on this computer, with its catalogue; with a project, it works in its file
 yobrix do <project> <tool> [what it takes, in JSON] [--catalogue folder]
     changes a project, or reads it, with one of the tools of an assistant
@@ -273,6 +273,11 @@ The language follows the computer; YOBRIX_LANG=fr or en sets it.`,
   'print.built': 'still built',
   'print.copies': '{count} copies',
   'print.sums': '{now} to sort · {all} with everything',
+  'photos.missing': '{count} real pictures are not on this computer.',
+  'photos.get': 'Get them from Rebrickable (some {size} MB)',
+  'photos.terms': 'Its terms',
+  'photos.coming': 'Pictures still to come from Rebrickable: {count}',
+  'photos.unknown': 'this catalogue does not know the real pictures: make it again with yobrix catalogue',
   'face.top': 'Top',
   'face.front': 'Front',
   'face.back': 'Back',
@@ -308,6 +313,7 @@ The language follows the computer; YOBRIX_LANG=fr or en sets it.`,
   'labels.withBuilt': 'Parts of the sets that stay built',
   'labels.withPlan': 'Plan of the box, on its top and under its lid',
   'labels.withEmpty': 'Empty cells too',
+  'labels.withPhotos': 'Real pictures of the parts, in place of the drawings',
   'labels.onePerPage': 'One label a page',
   'labels.paper': 'Paper',
   'labels.margin': 'Margin of the sheets (mm)',

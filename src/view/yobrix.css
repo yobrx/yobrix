@@ -235,7 +235,7 @@ fieldset .wide { flex-basis: 100%; }
   html, body, #root, .print-room { height: auto; }
   body { background: none; container-type: normal; }
   .print-room { display: block; }
-  .print-room > .bar { display: none; }
+  .print-room > .bar, .messages { display: none; }
   .paper { overflow: visible; padding: 0; }
   .sheet, .list { margin: 0; box-shadow: none; }
   .sheet + .sheet { break-before: page; }

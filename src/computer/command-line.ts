@@ -26,6 +26,7 @@ import { Workbench } from './workbench.ts';
 
 const CATALOGUE = 'data/catalogue';
 const SOURCES = 'data/sources';
+const PHOTOS = 'data/photos';
 
 async function catalogueIn(folder: string, say: Say): Promise<Catalogue> {
   if (!existsSync(path.join(folder, MAIN_FILE))) throw new Refusal(say('catalogue.missing', { folder }));
@@ -61,11 +62,11 @@ const quoted = (word: string): string => (/^[\w./:@-]+$/.test(word) ? word : `'$
 const commandFor = (file: string, folder: string): string =>
   ['node', fileURLToPath(import.meta.url), 'mcp', path.resolve(file), '--catalogue', path.resolve(folder)].map(quoted).join(' ');
 
-async function page(file: string | undefined, { port, folder }: Options, say: Say, tell: Tell): Promise<void> {
+async function page(file: string | undefined, { port, folder, photos }: Options, say: Say, tell: Tell): Promise<void> {
   if (!isBuilt()) throw new Refusal(say('page.notBuilt'));
   if (file) projectIn(file, say);
   try {
-    await servePage({ catalogue: folder, say, ...(file && { project: file, command: commandFor(file, folder) }) }, port);
+    await servePage({ catalogue: folder, photos, say, ...(file && { project: file, command: commandFor(file, folder) }) }, port);
   } catch (error) {
     throw new Refusal(say('page.notServed', { port: String(port), why: whyOf(error) }));
   }
@@ -84,12 +85,14 @@ const toolsTold = (): string => TOOLS_TOLD.map(({ name, about, takes }) => `${na
 
 const OPTIONS = {
   catalogue: { type: 'string' }, from: { type: 'string' }, to: { type: 'string' }, port: { type: 'string' }, by: { type: 'string' }, write: { type: 'boolean' },
+  photos: { type: 'string' },
 } as const;
 const readWords = (words: string[]) => parseArgs({ args: words, allowPositionals: true, options: OPTIONS });
 
 type Tell = (line: string) => void;
 interface Options {
   folder: string;
+  photos: string;
   port: number;
   from: string;
   to: string;
@@ -141,7 +144,8 @@ export async function run(words: string[], say: Say, tell: Tell): Promise<number
     return name ? 1 : 0;
   }
   await command(others, {
-    folder: values.catalogue ?? CATALOGUE, port: Number(values.port ?? PORT), from: values.from ?? SOURCES, to: values.to ?? CATALOGUE,
+    folder: values.catalogue ?? CATALOGUE, photos: values.photos ?? PHOTOS,
+    port: Number(values.port ?? PORT), from: values.from ?? SOURCES, to: values.to ?? CATALOGUE,
     by: values.by ?? 'number', mayWrite: values.write ?? false,
   }, say, tell);
   return 0;

@@ -50,3 +50,10 @@ aussi ; d'autres navigateurs peuvent tout mettre sur le même papier. Pour garde
 
 Elles sont dessinées sur votre ordinateur par `yobrix catalogue`, en gris, d'après les dessins de [LDraw](https://www.ldraw.org). Une pièce sans dessin,
 souvent un animal ou des cheveux, a son nom à la place.
+
+**Vraies images des pièces**, dans le panneau, montre celles de [Rebrickable](https://rebrickable.com) à la place, sur les listes aussi : en gris, blanc ou
+noir quand vous avez la pièce ainsi, sinon dans une couleur que vous avez. La page dit combien ne sont pas sur votre ordinateur, et propose de les récupérer :
+rien n'est demandé à Rebrickable avant que vous appuyiez. Il y voit les numéros des pièces, et rien de vous. Les images restent dans `data/photos` ; lisez
+[ses conditions](https://rebrickable.com/terms/) avant de les donner à d'autres. Si cela s'arrête en route, redemandez : seules celles qui manquent le sont.
+
+C'est pour la page que servent `yobrix page` ou `npm start`, avec un catalogue fait par la version 0.9 ou une plus récente.

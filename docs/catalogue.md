@@ -23,6 +23,9 @@ as a plain one. 26 095 parts out of 64 880 have no size, mostly gear, stickers a
 Its drawing, in grey, seen from above and from the side. 5 793 pictures do for all the sets: a part and its prints have the same. They take most of the time
 of `yobrix catalogue`, some two or three minutes.
 
+`photos.json.gz` (1.2 MB) holds the links of the real pictures, as Rebrickable gives them in its lists, for each colour of a part. The pictures themselves are not in
+the catalogue: [the page gets those of your parts](labels.md#the-pictures) when you say so.
+
 ## Its files
 
 `catalogue.json.gz` (1.5 MB) holds the parts, the colours and the names of the sets. What the sets hold is cut in 256 files, `sets-0.json.gz` to

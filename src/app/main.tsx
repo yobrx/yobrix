@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { findCatalogue, takeCatalogue } from '../browser/catalogue-files.ts';
 import { choice, choose } from '../browser/choices.ts';
+import { photoStore } from '../browser/photos.ts';
 import { atWork, keepAtWork } from '../browser/project-files.ts';
 import { type SharedFile, readShared, sharedFile } from '../browser/shared-file.ts';
 import { WHOLE } from '../controller/zones.ts';
@@ -65,7 +66,7 @@ function App() {
   }, []);
   useEffect(() => { document.documentElement.lang = language; }, [language]);
   const around = useMemo(() => ({
-    say, language, shared, opens, zones: WHOLE, icon: './icon.svg', root: document.documentElement,
+    say, language, shared, opens, zones: WHOLE, icon: './icon.svg', root: document.documentElement, photos: photoStore(),
     keep: keepAtWork, print: () => window.print(), askCatalogue: () => setAsks(true),
     setLanguage: (next: Language) => {
       choose('language', next);

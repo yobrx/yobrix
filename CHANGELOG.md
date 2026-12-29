@@ -2,6 +2,14 @@
 
 Each version, the last one first, in the words of those who use it. *[En français](CHANGELOG.fr.md)*
 
+## 0.9.0, 2026-12-29
+
+- **The real pictures of the parts** on the labels and the lists, in place of the grey drawings: a box to tick in the panel **Labels**. Each part is in grey, white or black when you have it so, else in a colour that you have.
+- **Got from Rebrickable, when you say so**: the page tells how many are not on your computer, and offers to get them, with a link to the terms of Rebrickable. They stay on your computer, in `data/photos`, and are asked for once.
+- To have them, make the catalogue again, with `yobrix catalogue`: it now holds their links. It is for the page that `yobrix page` serves; elsewhere, the drawings stay.
+- Nothing is printed before every picture is there.
+- The README says how to install the two skills in Claude Code, and what to ask them.
+
 ## 0.8.0, 2026-12-29
 
 - **A place for the parts whose size is not known**: animals, hair, train tracks. They go with those like them, in the page, the search and the tools of an assistant, as they already did on the labels. "Size not known" is written beside them, for a hand to check. No other part moves.

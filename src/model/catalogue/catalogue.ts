@@ -1,4 +1,5 @@
 // The catalogue as the rest of YoBriX asks it: the sets by number, what they hold, and the parts.
+import { PHOTOS_FILE, type Photos, photoOf } from './photos.ts';
 import {
   type CatalogueFile, type Colour, type Content, FORMAT, MAIN_FILE, PICTURES, type PartInfo, type Pictures, type SetInfo,
   type Shard, picturesFile, shardFile, shardOf,
@@ -90,6 +91,15 @@ export class Catalogue {
       if (file[picture % PICTURES]) found.set(number, `data:image/png;base64,${file[picture % PICTURES]}`);
     }));
     return found;
+  }
+
+  /** The end of the link of the photo of each of these parts, by number. Those that Rebrickable has no photo of are left out. */
+  async photos(parts: { number: string; colours: ReadonlyMap<number, number> }[]): Promise<Map<string, string>> {
+    const photos = await this.#file<Photos>(PHOTOS_FILE);
+    return new Map(parts.flatMap((part): [string, string][] => {
+      const link = photoOf(photos, part);
+      return link ? [[part.number, link]] : [];
+    }));
   }
 
   #file<T>(name: string): Promise<T> {

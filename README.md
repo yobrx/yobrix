@@ -22,7 +22,7 @@ A flower is in one's hand: its name is enough to see its cell.
 - **Names that say what is inside**: "Slopes", "Bricks 1×2". Short, and never in place of those you wrote.
 - **Your rules first**: this category in that box, the figures together, the smallest parts in the smallest cells.
 - **What is missing is told**: how many boxes to buy, and which parts have no room.
-- **Yours**: a project is a file that you keep. Nothing leaves your computer.
+- **Yours**: a project is a file that you keep. Nothing leaves your computer; it only goes for files when you say so.
 
 It speaks English and French.
 
@@ -31,7 +31,7 @@ It speaks English and French.
 | | |
 | --- | --- |
 | ![A cell is taken with the mouse and let go on another: they change places, then “Undo” takes it back](docs/images/move-by-hand.gif) **You have the last word**: cells and parts are moved with the mouse, and what is put away stays where it is: see [the page](docs/page.md) | ![An assistant names a box and swaps two cells: the page shows it at once, and “Undo” takes it back](docs/images/with-an-assistant.gif) **With an assistant**: ask Claude in your own words, and see the boxes change: see [with an assistant](docs/assistants.md) |
-| ![Labels ready to be cut, each with the name of a box and a picture of each of its parts](docs/images/labels.webp) **Labels**, with a picture of each part, for any side of a box: see [labels and lists](docs/labels.md) | ![The plan of a case, each cell at its place with its part](docs/images/lid.webp) **The plan of a box**, for its top or under its lid, with a colour and a symbol for those who do not read yet |
+| ![Labels ready to be cut, each with the name of a box and a picture of each of its parts](docs/images/labels.webp) **Labels**, with a drawing or the real picture of each part, for any side of a box: see [labels and lists](docs/labels.md) | ![The plan of a case, each cell at its place with its part](docs/images/lid.webp) **The plan of a box**, for its top or under its lid, with a colour and a symbol for those who do not read yet |
 
 <p>
 <img src="docs/images/phone-boxes.webp" width="220" alt="The boxes on a phone">
@@ -60,6 +60,32 @@ The first command downloads the lists of [Rebrickable](https://rebrickable.com/d
 180 MB, and makes a catalogue of 24 MB of them. YoBriX does not bring these files: what one may do with them is for Rebrickable and LDraw to say.
 [The catalogue](docs/catalogue.md) tells more.
 
+## With Claude Code
+
+Two skills come with YoBriX: `sort-bricks` finds a part, adds sets, names the boxes and prepares the labels; `embed-yobrix` puts a piece of it in a page.
+[Claude Code](https://code.claude.com/docs) and Node 24 are needed. To install them, in a terminal:
+
+```bash
+claude plugin install yobrix --marketplace yobrx/yobrix
+```
+
+Then start `claude` in the folder where your project is, or is to be, and ask in your own words:
+
+- "Here are my sets, 10305 and 31165, and my boxes: where does everything go?"
+- "Where does the 2 x 4 plate go?"
+- "I bought six boxes of 2 litres: what would change?"
+
+The first time, it asks before it downloads what [the catalogue](docs/catalogue.md) is made of, some 180 MB. To print, or to see the boxes, the page has to be
+started from a copy of this repository: see [Starting](#starting).
+
+```bash
+claude plugin marketplace update yobrix && claude plugin update yobrix@yobrix
+claude plugin uninstall yobrix@yobrix
+```
+
+The first line brings a newer version, the second takes it all out. An assistant can also work on the page while you watch it, by MCP: see
+[with an assistant](docs/assistants.md).
+
 ## In your code
 
 Once built, with `npm run build`:
@@ -78,6 +104,6 @@ It runs in a page as in Node, and takes no other package with it. To show someth
 
 ## Licence
 
-[MPL 2.0](LICENSE). The sizes and the pictures come from the LDraw parts library, whose drawings are under CC BY 2.0 or 4.0; the sets and the parts from Rebrickable.
+[MPL 2.0](LICENSE). The sizes and the pictures come from the LDraw parts library, whose drawings are under CC BY 2.0 or 4.0; the sets, the parts and their real pictures from Rebrickable.
 
 LEGO® is a trademark of the LEGO Group, which does not sponsor, authorise or endorse this project.

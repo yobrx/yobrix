@@ -1,5 +1,6 @@
 // All that the page works with, for whatever is drawn in it.
 import { createContext, useContext, useMemo } from 'react';
+import type { PhotoStore } from '../browser/photos.ts';
 import type { SharedFile } from '../browser/shared-file.ts';
 import type { Language, Say } from '../i18n/words.ts';
 import type { Catalogue } from '../model/catalogue/catalogue.ts';
@@ -35,6 +36,8 @@ export interface Around {
   keep: (text: string, project: Project) => Promise<void>;
   /** The file that the page and other programs work on together, when it was opened with one. */
   shared: SharedFile | null;
+  /** The photos of the parts, when what serves the page keeps some. */
+  photos?: PhotoStore | null;
   /** What is shown first, ready to print. */
   opens?: Print;
   /** Prints what is in the element. */

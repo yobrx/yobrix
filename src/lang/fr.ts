@@ -13,7 +13,7 @@ yobrix new <projet>
     écrit un projet vide
 yobrix list <projet> [--by number|set|place] [--catalogue dossier]
     écrit une liste pour un tableur, en CSV
-yobrix page [projet] [--port 4730] [--catalogue dossier]
+yobrix page [projet] [--port 4730] [--catalogue dossier] [--photos dossier]
     sert la page sur cet ordinateur, avec son catalogue ; avec un projet, elle travaille dans son fichier
 yobrix do <projet> <outil> [ce qu'il prend, en JSON] [--catalogue dossier]
     change un projet, ou le lit, avec un des outils d'un assistant
@@ -273,6 +273,11 @@ La langue suit celle de l'ordinateur ; YOBRIX_LANG=fr ou en la fixe.`,
   'print.built': 'encore monté',
   'print.copies': '{count} exemplaires',
   'print.sums': '{now} à ranger · {all} avec tout',
+  'photos.missing': '{count} vraies images ne sont pas sur cet ordinateur.',
+  'photos.get': 'Les récupérer sur Rebrickable (environ {size} Mo)',
+  'photos.terms': 'Ses conditions',
+  'photos.coming': 'Images encore à recevoir de Rebrickable : {count}',
+  'photos.unknown': 'ce catalogue ne connaît pas les vraies images : refaites-le avec yobrix catalogue',
   'face.top': 'Dessus',
   'face.front': 'Devant',
   'face.back': 'Arrière',
@@ -308,6 +313,7 @@ La langue suit celle de l'ordinateur ; YOBRIX_LANG=fr ou en la fixe.`,
   'labels.withBuilt': 'Pièces des sets gardés montés',
   'labels.withPlan': 'Plan de la boîte, dessus et sous le couvercle',
   'labels.withEmpty': 'Les cases vides aussi',
+  'labels.withPhotos': 'Vraies images des pièces, à la place des dessins',
   'labels.onePerPage': 'Une étiquette par page',
   'labels.paper': 'Papier',
   'labels.margin': 'Marge des feuilles (mm)',

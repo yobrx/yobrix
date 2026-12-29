@@ -45,6 +45,7 @@ Tout peut être absent ; [les étiquettes et les listes](labels.md) disent ce qu
 | `play` | Ce qui reste autour d'une étiquette qui glisse à l'intérieur, en millimètres |
 | `withBadge`, `withName`, `withNumbers`, `withQuantities` | Ce qu'on y met : pastille, nom, numéros, quantités |
 | `withVariants`, `withBuilt`, `withEmpty` | Une image par version, les pièces des sets qui restent montés, les cases vides |
+| `withPhotos` | Les vraies images des pièces, celles qui sont sur l'ordinateur, à la place des dessins |
 | `withPlan`, `onePerPage` | Le plan de la boîte sur son dessus, et chaque étiquette seule sur une page à sa taille |
 
 ## Une case qui reste

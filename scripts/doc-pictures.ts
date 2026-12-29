@@ -119,7 +119,7 @@ async function take(page: Page, name: string, lang: Language): Promise<void> {
   const file = path.join(folder, 'playroom.yobrix.json');
   writeFileSync(file, writeProject(project(playroom(lang))));
   const say = sayIn(lang);
-  const server = await servePage({ catalogue: CATALOGUE, project: file, command: 'yobrix mcp playroom.yobrix.json', say }, 0);
+  const server = await servePage({ catalogue: CATALOGUE, photos: 'data/photos', project: file, command: 'yobrix mcp playroom.yobrix.json', say }, 0);
   try {
     const address = server.address();
     if (!address || typeof address === 'string') throw new Error('The page is not served');

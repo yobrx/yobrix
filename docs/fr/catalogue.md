@@ -25,6 +25,9 @@ sont dites à part, et ne sont dans aucune case.
 Son dessin, en gris, vu de dessus et de côté. 5 793 images suffisent à tous les sets : une pièce et ses impressions ont la même. Elles prennent le plus
 gros du temps de `yobrix catalogue`, deux ou trois minutes.
 
+`photos.json.gz` (1,2 Mo) contient les liens des vraies images, comme Rebrickable les donne dans ses listes, pour chaque couleur d'une pièce. Les images
+elles-mêmes ne sont pas dans le catalogue : [la page récupère celles de vos pièces](labels.md#les-images) quand vous le dites.
+
 ## Ses fichiers
 
 `catalogue.json.gz` (1,5 Mo) contient les pièces, les couleurs et les noms des sets. Le contenu des sets est coupé en 256 fichiers, de `sets-0.json.gz`

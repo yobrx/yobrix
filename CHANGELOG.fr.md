@@ -2,6 +2,14 @@
 
 Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent. *[In English](CHANGELOG.md)*
 
+## 0.9.0, 2026-12-29
+
+- **Les vraies images des pièces** sur les étiquettes et les listes, à la place des dessins gris : une case à cocher dans le panneau **Étiquettes**. Chaque pièce est en gris, blanc ou noir quand vous l'avez ainsi, sinon dans une couleur que vous avez.
+- **Récupérées sur Rebrickable, quand vous le dites** : la page dit combien ne sont pas sur votre ordinateur, et propose d'aller les chercher, avec un lien vers les conditions de Rebrickable. Elles restent chez vous, dans `data/photos`, et ne sont demandées qu'une fois.
+- Pour les avoir, refaites le catalogue avec `yobrix catalogue` : il contient maintenant leurs liens. C'est pour la page que sert `yobrix page` ; ailleurs, les dessins restent.
+- Rien ne s'imprime avant que toutes les images soient là.
+- Le README dit comment installer les deux skills dans Claude Code, et quoi leur demander.
+
 ## 0.8.0, 2026-12-29
 
 - **Une place pour les pièces sans taille connue** : animaux, cheveux, rails de train. Elles vont avec celles qui leur ressemblent, dans la page, la recherche et les outils d'un assistant, comme elles le faisaient déjà sur les étiquettes. « Taille inconnue » est écrit à côté, pour vérifier à la main. Aucune autre pièce ne bouge.

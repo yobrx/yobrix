@@ -48,8 +48,8 @@ change back: keep a copy.
 
 ## The skills
 
-This repository is also a plugin of Claude Code, with two skills: `sort-bricks`, to sort, name and print, and `embed-yobrix`, to put a piece in a page. In
-Claude Code, then from a copy of it:
+This repository is also a plugin of Claude Code, with two skills: `sort-bricks`, to sort, name and print, and `embed-yobrix`, to put a piece in a page. The
+[README](../README.md#with-claude-code) says how to use them. In Claude Code, then from a copy of it:
 
 ```text
 /plugin install yobrix --marketplace yobrx/yobrix

@@ -14,7 +14,7 @@ export type Paper = keyof typeof PAPERS;
 /** What is on or off. */
 export const SWITCHES = {
   withBadge: true, withName: true, withNumbers: true, withQuantities: false, withVariants: false, withBuilt: true, withPlan: true,
-  withEmpty: false, onePerPage: false,
+  withEmpty: false, withPhotos: false, onePerPage: false,
 };
 export type Switch = keyof typeof SWITCHES;
 

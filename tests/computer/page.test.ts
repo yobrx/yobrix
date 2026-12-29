@@ -9,7 +9,7 @@ import { newProject, writeProject } from '../../src/model/project/project.ts';
 import { fileOf, servePage } from '../../src/computer/page.ts';
 
 test('the page only gives its own files and those of the catalogue', () => {
-  const file = (address: string) => fileOf(address, 'cat', 'page');
+  const file = (address: string) => fileOf(address, { catalogue: 'cat', photos: 'photos' }, 'page');
   assert.deepEqual([file('/'), file('/assets/index-a1.js?v=2'), file('/catalogue/sets-3.json.gz')],
     [path.join('page', 'index.html'), path.join('page', 'assets/index-a1.js'), path.join('cat', 'sets-3.json.gz')]);
   for (const address of ['/../package.json', '/catalogue/../secret.json.gz', '/assets/../../x.js', '/catalogue/notes.txt', '/%2e%2e/x.js', '//etc/hosts'])
@@ -31,7 +31,7 @@ const statusFor = (port: number, headers: Record<string, string>, method = 'GET'
 });
 
 test('without a project, the page has none to give', async () => {
-  const server = await servePage({ catalogue: 'nowhere', say }, 0);
+  const server = await servePage({ catalogue: 'nowhere', photos: 'nowhere', say }, 0);
   try {
     const at = `http://127.0.0.1:${portOf(server)}`;
     assert.deepEqual([(await fetch(`${at}/catalogue/sets-1.json.gz`)).status, (await fetch(`${at}/project`)).status], [404, 404]);
@@ -45,7 +45,7 @@ test('the page and another program write the same file, and neither loses what t
   const file = path.join(folder, 'mine.yobrix.json');
   const [first, mine, theirs] = ['First', 'Mine', 'Theirs'].map((name) => writeProject(newProject(name)));
   writeFileSync(file, first);
-  const server = await servePage({ catalogue: 'nowhere', project: file, say }, 0);
+  const server = await servePage({ catalogue: 'nowhere', photos: 'nowhere', project: file, say }, 0);
   try {
     const port = portOf(server);
     const at = `http://127.0.0.1:${port}/project`;

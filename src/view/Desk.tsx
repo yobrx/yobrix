@@ -46,13 +46,18 @@ function Panels() {
   );
 }
 
+function Messages() {
+  const { message } = useDesk();
+  return <div className="messages" role="status">{message && <p className={message.isFault ? 'fault' : undefined}>{message.text}</p>}</div>;
+}
+
 function Page() {
   const desk = useDesk();
   const field = useRef<HTMLInputElement>(null);
   const menus = menusOf(desk, () => field.current?.focus());
   useShortcuts(desk.printing.shown ? printLines(desk) : menus.flatMap(({ groups }) => groups.flat()), desk.root);
-  const { message, zones } = desk;
-  if (desk.printing.shown) return <PrintRoom />;
+  const { zones } = desk;
+  if (desk.printing.shown) return <><PrintRoom /><Messages /></>;
   return (
     <div className="yobrix">
       {zones.menus && <MenuBar menus={menus} />}
@@ -60,7 +65,7 @@ function Page() {
       {zones.tools === 'search' && <SearchBar field={field} />}
       {zones.boxes && <main><Boxes /></main>}
       <Panels />
-      <div className="messages" role="status">{message && <p className={message.isFault ? 'fault' : undefined}>{message.text}</p>}</div>
+      <Messages />
     </div>
   );
 }

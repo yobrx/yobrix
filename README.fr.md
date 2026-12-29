@@ -22,7 +22,7 @@ On a une fleur dans la main : son nom suffit pour voir sa case. Les noms des pi�
 - **Des noms qui disent le contenu** : « Pentes », « Briques 1×2 ». Courts, et jamais à la place de ceux que vous avez écrits.
 - **Vos règles d'abord** : telle catégorie dans telle boîte, les figurines ensemble, les plus petites pièces dans les plus petites cases.
 - **Ce qui manque est dit** : combien de boîtes acheter, et quelles pièces n'ont pas de place.
-- **À vous** : un projet est un fichier que vous gardez. Rien ne sort de votre ordinateur.
+- **À vous** : un projet est un fichier que vous gardez. Rien ne sort de votre ordinateur ; il ne va chercher des fichiers que si vous le dites.
 
 Il parle anglais et français.
 
@@ -31,7 +31,7 @@ Il parle anglais et français.
 | | |
 | --- | --- |
 | ![Une case est prise à la souris et lâchée sur une autre : elles échangent leurs places, puis « Annuler » revient en arrière](docs/fr/images/move-by-hand.gif) **Vous avez le dernier mot** : cases et pièces se déplacent à la souris, et ce qui est rangé reste où il est : voir [la page](docs/fr/page.md) | ![Un assistant nomme une boîte et échange deux cases : la page le montre aussitôt, et « Annuler » revient en arrière](docs/fr/images/with-an-assistant.gif) **Avec un assistant** : demandez à Claude, avec vos mots, et voyez les boîtes changer : voir [avec un assistant](docs/fr/assistants.md) |
-| ![Des étiquettes prêtes à découper, chacune avec le nom d'une boîte et une image de chacune de ses pièces](docs/fr/images/labels.webp) **Des étiquettes**, avec une image de chaque pièce, pour n'importe quel côté d'une boîte : voir [étiquettes et listes](docs/fr/labels.md) | ![Le plan d'une mallette, chaque case à sa place avec sa pièce](docs/fr/images/lid.webp) **Le plan d'une boîte**, pour son dessus ou sous son couvercle, avec une couleur et un symbole pour ceux qui ne lisent pas encore |
+| ![Des étiquettes prêtes à découper, chacune avec le nom d'une boîte et une image de chacune de ses pièces](docs/fr/images/labels.webp) **Des étiquettes**, avec un dessin ou la vraie image de chaque pièce, pour n'importe quel côté d'une boîte : voir [étiquettes et listes](docs/fr/labels.md) | ![Le plan d'une mallette, chaque case à sa place avec sa pièce](docs/fr/images/lid.webp) **Le plan d'une boîte**, pour son dessus ou sous son couvercle, avec une couleur et un symbole pour ceux qui ne lisent pas encore |
 
 <p>
 <img src="docs/fr/images/phone-boxes.webp" width="220" alt="Les boîtes sur un téléphone">
@@ -60,6 +60,32 @@ La première commande télécharge les listes de [Rebrickable](https://rebrickab
 [LDraw](https://www.ldraw.org), environ 180 Mo, et en fait un catalogue de 24 Mo. YoBriX n'apporte pas ces fichiers : ce que l'on peut en faire, c'est
 à Rebrickable et à LDraw de le dire. [Le catalogue](docs/fr/catalogue.md) en dit plus.
 
+## Avec Claude Code
+
+Deux skills viennent avec YoBriX : `sort-bricks` trouve une pièce, ajoute des sets, nomme les boîtes et prépare les étiquettes ; `embed-yobrix` en met un
+morceau dans une page. Il faut [Claude Code](https://code.claude.com/docs) et Node 24. Pour les installer, dans un terminal :
+
+```bash
+claude plugin install yobrix --marketplace yobrx/yobrix
+```
+
+Lancez ensuite `claude` dans le dossier où est votre projet, ou là où il sera, et demandez avec vos mots :
+
+- « Voici mes sets, 10305 et 31165, et mes boîtes : où va chaque chose ? »
+- « Où va la plaque 2 x 4 ? »
+- « J'ai acheté six boîtes de 2 litres : qu'est-ce que ça changerait ? »
+
+La première fois, il demande avant de télécharger de quoi faire [le catalogue](docs/fr/catalogue.md), environ 180 Mo. Pour imprimer, ou voir les boîtes, la
+page se lance depuis une copie de ce dépôt : voir [Commencer](#commencer).
+
+```bash
+claude plugin marketplace update yobrix && claude plugin update yobrix@yobrix
+claude plugin uninstall yobrix@yobrix
+```
+
+La première ligne amène une version plus récente, la seconde enlève tout. Un assistant peut aussi travailler sur la page pendant que vous la regardez, par
+MCP : voir [avec un assistant](docs/fr/assistants.md).
+
 ## Dans votre code
 
 Une fois construit, avec `npm run build` :
@@ -78,7 +104,7 @@ Il tourne dans une page comme dans Node, et n'amène aucun autre paquet. Pour mo
 
 ## Licence
 
-[MPL 2.0](LICENSE). Les tailles et les images viennent de la bibliothèque de pièces LDraw, dont les dessins sont sous CC BY 2.0 ou 4.0 ; les sets et les pièces, de
-Rebrickable.
+[MPL 2.0](LICENSE). Les tailles et les images viennent de la bibliothèque de pièces LDraw, dont les dessins sont sous CC BY 2.0 ou 4.0 ; les sets, les pièces et leurs
+vraies images, de Rebrickable.
 
 LEGO® est une marque du groupe LEGO, qui ne parraine, n'autorise ni n'approuve ce projet.

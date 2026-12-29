@@ -24,6 +24,12 @@ le dit, et rien ne bouge. Quand il n'y a pas de place pour tout, le reste ne bou
 Dès que vous dites qu'une case est rangée, ou que vous déplacez quelque chose, le plan ne bouge plus : un nouveau set ne cherche une place que pour ses
 propres pièces. **Refaire le plan** recommence avec tout le reste ; ce qui est rangé reste, et ce que vous avez déplacé est retenu comme une règle.
 
+## Des noms d'après le contenu
+
+**Nommer les boîtes d’après leur contenu**, dans le menu **Boîtes** et dans le panneau **Bilan**, donne un nom court à chaque boîte et à chaque case :
+« Pentes », « Briques 1×2 », « Tuile 1×4 ». Un nom que vous avez écrit n'est jamais remplacé. Un nom donné ainsi est mis à jour quand vous le redemandez, tant que
+vous ne l'avez pas changé. Les codes restent les mêmes, aucune pièce ne bouge, et **Annuler** reprend les noms.
+
 ## Les panneaux
 
 | Panneau | À quoi il sert |

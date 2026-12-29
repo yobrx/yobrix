@@ -26,6 +26,7 @@ est un petit. Le plan n'y est pas, sauf les cases de `held` : il est refait à c
 | `inside` | `length`, `width` et `height` : longueur, largeur et hauteur de l'intérieur d'une case, en millimètres ; null pour un sachet |
 | `aside` | Il ne sert pas pour l'instant ; `unitsAside` (`[2]`) et `cellsAside` (`["1.3"]`) le font pour une partie |
 | `unitNames`, `cellNames` | Des noms, par exemplaire (`"1"`) et par case (`"1.3"`) |
+| `autoNames` | Ceux de ces noms qui ont été donnés d'après le contenu, sans leur code. Un nom que vous changez est à vous, et reste |
 | `unitCodes`, `cellCodes` | Ce qui s'écrit en grand sur une étiquette, quand ce n'est pas le nom : `"A"`, `"A3"` |
 | `removable`, `walls`, `joined` | Les cloisons qui s'enlèvent : voir [les cloisons](families.md#les-cloisons-qui-senlèvent) |
 | `packedIn` | Les exemplaires portés dans une autre boîte, `{ "1": { "container": "crate", "unit": 1 } }` : ils y prennent la place des pièces |

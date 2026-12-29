@@ -5,7 +5,7 @@ import { familiesIn } from '../../model/families/report.ts';
 import { collectionTold, summaryTold } from '../../told/plan.ts';
 
 export function SummaryPanel() {
-  const { say, plan, project, collection } = useDesk();
+  const { say, plan, project, collection, toName, nameAll } = useDesk();
   const told = useMemo(() => summaryTold(plan, project, collection, say), [plan, project, collection, say]);
   const full = plan.cells.filter(({ items }) => items.length);
   const families = Map.groupBy(full, (cell) => familiesIn(cell, project.families ?? {})[0]);
@@ -16,6 +16,9 @@ export function SummaryPanel() {
       {done > 0 && <p>{say('cell.done', { done, all: full.length })} <progress max={full.length} value={done} /></p>}
       {project.held && <p className="note">{say('page.held')}</p>}
       {told.length > 0 && <ul>{told.map((line) => <li key={line}>{line}</li>)}</ul>}
+      {toName > 0 && (
+        <p>{say('plan.names', { count: toName })} <button type="button" className="btn" onClick={nameAll}>{say('do.nameAll')}</button></p>
+      )}
       {families.size > 0 && <h2>{say('family.cells')}</h2>}
       <dl>{[...families].map(([family, cells]) => <div key={family}><dt>{say(`family.${family}`)}</dt><dd>{cells.length}</dd></div>)}</dl>
       <p className="muted small">{say('page.credit')}</p>

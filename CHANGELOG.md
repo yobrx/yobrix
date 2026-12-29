@@ -2,6 +2,11 @@
 
 Each version, the last one first, in the words of those who use it. *[En français](CHANGELOG.fr.md)*
 
+## 0.7.0, 2026-12-29
+
+- **Boxes named after what is in them**: "Slopes", "Bricks 1×2", "Tile 1×4". Short names, in your language, from the menu **Boxes** or the panel **Summary**. The names you wrote are never replaced; those given this way follow what is inside when you ask again.
+- An assistant does the same with `name_after_content`.
+
 ## 0.6.0, 2026-12-29
 
 - **To be seen**: pictures and films of the page in the README and the documentation, and the project they show, [the playroom](examples/playroom.yobrix.json), with its names, colours and symbols.

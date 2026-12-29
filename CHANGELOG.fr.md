@@ -2,6 +2,11 @@
 
 Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent. *[In English](CHANGELOG.md)*
 
+## 0.7.0, 2026-12-29
+
+- **Des boîtes nommées d'après leur contenu** : « Pentes », « Briques 1×2 », « Tuile 1×4 ». Des noms courts, dans votre langue, par le menu **Boîtes** ou le panneau **Bilan**. Les noms que vous avez écrits ne sont jamais remplacés ; ceux donnés ainsi suivent le contenu quand vous le redemandez.
+- Un assistant fait de même avec `name_after_content`.
+
 ## 0.6.0, 2026-12-29
 
 - **À voir** : des images et des films de la page dans le README et la documentation, et le projet qu'ils montrent, [la salle de jeux](examples/playroom.yobrix.json), avec ses noms, ses couleurs et ses symboles.

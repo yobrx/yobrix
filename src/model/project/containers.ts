@@ -28,7 +28,7 @@ const eachOf = <T>(reader: Reader, read: (one: Reader) => T): Record<string, T> 
 /** What is seen of it, and that no plan depends on. */
 function looksOf(reader: Reader, cells: number): Partial<Container> {
   const looks: Partial<Container> = {};
-  for (const name of ['unitNames', 'cellNames', 'unitCodes', 'cellCodes'] as const) {
+  for (const name of ['unitNames', 'cellNames', 'unitCodes', 'cellCodes', 'autoNames'] as const) {
     const names = reader.textByName(name);
     if (names) looks[name] = names;
   }

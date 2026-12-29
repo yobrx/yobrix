@@ -26,6 +26,7 @@ small one. The plan is not in it, but for the cells of `held`: it is made again 
 | `inside` | `length`, `width` and `height` of the inside of a cell, in millimetres; null for a bag |
 | `aside` | It is not used for now; `unitsAside` (`[2]`) and `cellsAside` (`["1.3"]`) do so for some of it |
 | `unitNames`, `cellNames` | Names, by unit (`"1"`) and by cell (`"1.3"`) |
+| `autoNames` | Those of these names that were given after what is inside, without their codes. One that you change is yours, and stays |
 | `unitCodes`, `cellCodes` | What is written large on a label, when it is not the name: `"A"`, `"A3"` |
 | `removable`, `walls`, `joined` | The partitions that come out: see [partitions](families.md#partitions-that-come-out) |
 | `packedIn` | The units carried in another box, `{ "1": { "container": "crate", "unit": 1 } }`: they take their room from the parts there |

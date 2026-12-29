@@ -24,6 +24,12 @@ nothing moves. When there is not room for all, the rest stays, and the page says
 As soon as you say that a cell is put away, or move something, the plan stays as it is: a new set only looks for a place for its own parts.
 **Make the plan anew** starts again with all the rest; what is put away stays, and what you moved is remembered as a rule.
 
+## Names after what is inside
+
+**Name the boxes after what is in them**, in the menu **Boxes** and in the panel **Summary**, gives a short name to each box and each cell: "Slopes",
+"Bricks 1×2", "Tile 1×4". A name you wrote is never replaced. One given this way is brought up to date when you ask again, until you change it. The codes stay as
+they are, no part moves, and **Undo** takes the names back.
+
 ## The panels
 
 | Panel | What it is for |

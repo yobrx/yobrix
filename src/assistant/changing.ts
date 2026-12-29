@@ -1,4 +1,5 @@
 // The tools that change the project. None takes out a set, a box or a rule: that is for the person, in the page.
+import { type Language, sayIn } from '../i18n/words.ts';
 import type { Container, Size } from '../model/containers/containers.ts';
 import { COLOURS, type Mark, SYMBOLS } from '../model/containers/marks.ts';
 import { USUAL_FAMILIES } from '../model/families/families.ts';
@@ -8,10 +9,12 @@ import { changedContainer, changedSet, marked, renamed, switchedRule, withContai
 import { type Moved, madeAnew, movedParts, putAway, swapped } from '../model/project/moves.ts';
 import type { Project } from '../model/project/project.ts';
 import type { RuleMatch } from '../model/rules/rules.ts';
+import { namedAfterContent } from '../told/content-names.ts';
 import { type Field, amount, fields, listOf, oneOf, text, whole, yes } from './fields.ts';
 import { Impossible, type Scene, boxOf, cellIn, placeIn } from './scene.ts';
 import { changes } from './tool.ts';
 
+const LANGUAGE_NAMES: Language[] = ['en', 'fr'];
 const BOX = text('The id of the box');
 const CELL = text('A cell, as `at` in read_cells: crate#2.5');
 const mm = (what: string): Field => amount(1, 5000, `${what} in millimetres`);
@@ -101,6 +104,13 @@ const namePlaces = changes<{ places: Named[] }>({
   change: ({ project }, { places }) => places.reduce(namedAt, project),
 });
 
+const nameAfterContent = changes<{ language: Language }>({
+  about: 'Names all the boxes and the cells after what the plan puts in them, in short words. A name that the person wrote is never replaced; one given here '
+    + 'before is brought up to date.',
+  takes: fields({ language: oneOf(LANGUAGE_NAMES, 'That of the person: names are on their labels') }),
+  change: ({ project, plan }, { language }) => namedAfterContent(project, plan, sayIn(language)),
+});
+
 const addRule = changes<RuleMatch & { box: string; units?: number[]; cells?: number[]; isOnlyThere?: boolean; isAloneThere?: boolean }>({
   about: 'Sends some parts to a box. It comes before the other rules. Say at least one of categories, parts, word or within.',
   takes: fields({
@@ -185,7 +195,8 @@ const planAnew = changes({
 });
 
 export const CHANGING = {
-  add_sets: addSets, change_set: changeSet, add_box: addBox, change_box: changeBox, name_places: namePlaces, add_rule: addRule,
+  add_sets: addSets, change_set: changeSet, add_box: addBox, change_box: changeBox, name_places: namePlaces,
+  name_after_content: nameAfterContent, add_rule: addRule,
   switch_rule: switchRule, change_sorting: changeSorting, move_parts: moveParts, swap_cells: swapCells,
   mark_put_away: markPutAway, plan_anew: planAnew,
 };

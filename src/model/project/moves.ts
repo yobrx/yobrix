@@ -83,21 +83,31 @@ function nameSpot({ cells }: Container, { unit, cell }: CellPlace) {
     : { names: 'unitNames', codes: 'unitCodes', key: String(unit) } as const;
 }
 
-function named(containers: Container[], place: CellPlace, name: string): Container[] {
+interface Named {
+  name: string;
+  /** It was given after what is inside: it stays so where it goes. */
+  isAuto: boolean;
+}
+function named(containers: Container[], place: CellPlace, { name, isAuto }: Named): Container[] {
   return containers.map((one) => {
     if (one.id !== place.container) return one;
     const { names, codes, key } = nameSpot(one, place);
     const { [key]: _, ...others } = one[names] ?? {};
     const whole = name && nameWithCode(name, one[codes]?.[key]);
-    return { ...one, [names]: whole ? { ...others, [key]: whole } : others };
+    const { [key]: _auto, ...autos } = one.autoNames ?? {};
+    return {
+      ...one, [names]: whole ? { ...others, [key]: whole } : others,
+      ...((one.autoNames || isAuto) && { autoNames: isAuto ? { ...autos, [key]: name } : autos }),
+    };
   });
 }
 
-function nameThere(containers: Container[], place: CellPlace): string {
+function nameThere(containers: Container[], place: CellPlace): Named {
   const own = containers.find(({ id }) => id === place.container);
-  if (!own) return '';
+  if (!own) return { name: '', isAuto: false };
   const { names, codes, key } = nameSpot(own, place);
-  return nameWithoutCode(own[names]?.[key] ?? '', own[codes]?.[key]);
+  const name = nameWithoutCode(own[names]?.[key] ?? '', own[codes]?.[key]);
+  return { name, isAuto: name !== '' && own.autoNames?.[key] === name };
 }
 
 const goesIn = (cell: Cell, target: Cell): Refusal | null => {

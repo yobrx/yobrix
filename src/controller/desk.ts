@@ -7,6 +7,7 @@ import { findParts } from '../model/parts/find.ts';
 import { withContainer, withoutContainer } from '../model/project/changes.ts';
 import { madeAnew } from '../model/project/moves.ts';
 import type { Project } from '../model/project/project.ts';
+import { namedAfterContent, namesToGive } from '../told/content-names.ts';
 import { useFiles } from './files.ts';
 import { findCells } from './found.ts';
 import { useHands } from './hands.ts';
@@ -59,6 +60,7 @@ export function useMadeDesk(first: Project, catalogue: Catalogue, around: Around
     const parts = findParts(collection.parts, query);
     return { parts, cells: findCells(plan, parts, project.containers, query) };
   }, [query, collection, plan, project.containers]);
+  const toName = useMemo(() => namesToGive(project, plan, say), [project, plan, say]);
   const container = project.containers.find(({ id }) => id === place?.container) ?? null;
   return {
     ...around, ...work, printing, screen, hands, files, message, tell, found,
@@ -76,6 +78,11 @@ export function useMadeDesk(first: Project, catalogue: Catalogue, around: Around
       screen.look(null);
     },
     makeAnew: () => change(madeAnew),
+    toName,
+    nameAll: () => {
+      change((now) => namedAfterContent(now, plan, say));
+      tell(say('tell.named', { count: toName }));
+    },
   };
 }
 

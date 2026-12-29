@@ -35,6 +35,8 @@ export interface Container {
   unitNames?: Record<string, string>;
   /** The names given to the cells, as `unit.cell`. */
   cellNames?: Record<string, string>;
+  /** The names given after what is inside, without their codes, by unit and by `unit.cell`: one that a person changed is theirs. */
+  autoNames?: Record<string, string>;
   /** What is written large on a label, when it is not the name: "A", or "B3" for a cell. */
   unitCodes?: Record<string, string>;
   cellCodes?: Record<string, string>;

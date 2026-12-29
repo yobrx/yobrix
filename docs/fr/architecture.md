@@ -8,7 +8,7 @@ Chaque couche ne connaît que celles que nomme le tableau. `tests/architecture.t
 | `src/lang` | les textes, un fichier par langue | lui-même |
 | `src/i18n` | dit une clé dans une langue | `lang` |
 | `src/told` | dit un plan, une règle ou une boîte avec des mots | `model`, `i18n` |
-| `src/assistant` | les outils d'un assistant : ce que chacun prend, et fait d'un projet | `model`, `told` |
+| `src/assistant` | les outils d'un assistant : ce que chacun prend, et fait d'un projet | `model`, `told`, `i18n` |
 | `src/computer` | ce qui demande un ordinateur : les fichiers, les téléchargements, la ligne de commande, les serveurs de la page et d'un assistant | `model`, `told`, `assistant`, `i18n`, `lang`, Node |
 | `src/browser` | ce qui demande un navigateur : le projet en fichier, ou partagé avec d'autres programmes ; ce qui se garde entre deux visites | `model` |
 | `src/controller` | ce que fait la page : l'historique, la recherche, ce que l'on glisse, les menus, les touches | `browser`, `model`, `told`, `i18n`, React |

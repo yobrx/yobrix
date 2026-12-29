@@ -46,12 +46,13 @@ const viewMenu = ({ say, screen, language, setLanguage, theme, zones }: Desk): L
   setLanguage ? (['en', 'fr'] as const).map((one) => ({ id: one, label: LANGUAGES[one], run: () => setLanguage(one), on: language === one })) : [],
 ];
 
-const boxesMenu = ({ say, project, screen, box, addBox, removeBox, makeAnew }: Desk): Line[][] => [
+const boxesMenu = ({ say, project, screen, box, addBox, removeBox, makeAnew, nameAll, toName }: Desk): Line[][] => [
   [
     { id: 'addSet', label: say('do.addSet'), run: () => screen.open('sets') },
     { id: 'addBox', label: say('do.addBox'), run: addBox },
     { id: 'removeBox', label: say('do.removeBox'), run: removeBox, off: !box },
   ],
+  [{ id: 'nameAll', label: say('do.nameAll'), run: nameAll, off: !toName }],
   [{ id: 'anew', label: say('do.anew'), run: makeAnew, off: !project.held?.length }],
 ];
 

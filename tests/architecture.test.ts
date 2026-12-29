@@ -13,7 +13,7 @@ const LAYERS: { [folder: string]: { knows: string[]; packages: string[] } } = {
   lang: { knows: ['lang'], packages: [] },
   i18n: { knows: ['i18n', 'lang'], packages: [] },
   told: { knows: ['told', 'i18n', 'model'], packages: [] },
-  assistant: { knows: ['assistant', 'told', 'model'], packages: [] },
+  assistant: { knows: ['assistant', 'told', 'i18n', 'model'], packages: [] },
   computer: { knows: ['computer', 'assistant', 'told', 'i18n', 'lang', 'model'], packages: ['node:'] },
   browser: { knows: ['browser', 'model'], packages: [] },
   controller: { knows: ['controller', 'browser', 'told', 'i18n', 'model'], packages: ['react'] },

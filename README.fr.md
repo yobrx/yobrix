@@ -19,6 +19,7 @@ On a une fleur dans la main : son nom suffit pour voir sa case. Les noms des pi�
 - **Il sait si une pièce rentre** : 38 785 pièces ont leur taille, et aucune n'est jamais mise là où elle n'entre pas.
 - **Une pièce est à un seul endroit** : avec ses versions imprimées, sauf si aucune case ne peut tout contenir.
 - **Par famille, si vous voulez** : les plaques avec les plaques, une case pour chaque pièce courante, et les cloisons à enlever : voir [le tri par famille](docs/fr/families.md).
+- **Des noms qui disent le contenu** : « Pentes », « Briques 1×2 ». Courts, et jamais à la place de ceux que vous avez écrits.
 - **Vos règles d'abord** : telle catégorie dans telle boîte, les figurines ensemble, les plus petites pièces dans les plus petites cases.
 - **Ce qui manque est dit** : combien de boîtes acheter, et quelles pièces n'ont pas de place.
 - **À vous** : un projet est un fichier que vous gardez. Rien ne sort de votre ordinateur.
@@ -74,10 +75,6 @@ placesOf(plan).get('3001'); // les cases de la brique 2 x 4
 ```
 
 Il tourne dans une page comme dans Node, et n'amène aucun autre paquet. Pour montrer quelque chose, `yobrix/parts` a [les morceaux](docs/fr/embedding.md).
-
-## La suite
-
-Des boîtes nommées d'après leur contenu.
 
 ## Licence
 

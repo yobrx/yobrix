@@ -19,6 +19,7 @@ A flower is in one's hand: its name is enough to see its cell.
 - **It knows whether a part fits**: 38 785 parts have their size, and none is ever put where it does not go in.
 - **A part is in one place**: with its printed versions, unless no cell can hold them all.
 - **By family, if you like**: plates with plates, a cell for each common part, and the partitions to take out: see [sorting by family](docs/families.md).
+- **Names that say what is inside**: "Slopes", "Bricks 1×2". Short, and never in place of those you wrote.
 - **Your rules first**: this category in that box, the figures together, the smallest parts in the smallest cells.
 - **What is missing is told**: how many boxes to buy, and which parts have no room.
 - **Yours**: a project is a file that you keep. Nothing leaves your computer.
@@ -74,10 +75,6 @@ placesOf(plan).get('3001'); // the cells of the 2 x 4 brick
 ```
 
 It runs in a page as in Node, and takes no other package with it. To show something, `yobrix/parts` has [the pieces](docs/embedding.md).
-
-## What comes next
-
-Boxes named after what is in them.
 
 ## Licence
 

@@ -8,7 +8,7 @@ Each layer only knows those that the table names. `tests/architecture.test.ts` c
 | `src/lang` | the texts, one file a language | itself |
 | `src/i18n` | says a key in a language | `lang` |
 | `src/told` | says a plan, a rule or a box in words | `model`, `i18n` |
-| `src/assistant` | the tools of an assistant: what each one takes, and does with a project | `model`, `told` |
+| `src/assistant` | the tools of an assistant: what each one takes, and does with a project | `model`, `told`, `i18n` |
 | `src/computer` | what needs a computer: the files, the downloads, the command line, the servers of the page and of an assistant | `model`, `told`, `assistant`, `i18n`, `lang`, Node |
 | `src/browser` | what needs a browser: the project as a file, or one shared with other programs; what is kept between two visits | `model` |
 | `src/controller` | what the page does: the history, the search, what one drags, the menus, the keys | `browser`, `model`, `told`, `i18n`, React |

@@ -112,3 +112,11 @@ test('each tool is told, and only those that change can be tried', () => {
     assert.equal('onlyTry' in (takes as { properties: object }).properties, changes, name);
   }
 });
+
+test('the boxes are named after what is in them, in the language of the person', async () => {
+  const named = await changed('name_after_content', { language: 'fr' }, { ...start, containers: [{ ...start.containers[0], unitNames: { 2: 'Mine' } }] });
+  const { unitNames, autoNames } = named.containers[0];
+  assert.equal(unitNames?.[2], 'Mine');
+  assert.deepEqual(autoNames, { 1: unitNames?.[1] });
+  await assert.rejects(use('name_after_content', { language: 'de' }), /one of en, fr/);
+});

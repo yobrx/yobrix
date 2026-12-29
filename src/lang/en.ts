@@ -1,5 +1,8 @@
 // The words of YoBriX in English. The other languages have the same keys and the same places to fill: tests/i18n/words.test.ts checks it.
+import { names } from './names/en.ts';
+
 export const en = {
+  ...names,
   'usage': `yobrix catalogue [--to folder] [--from folder]
     makes the catalogue of sets and parts, from the files of Rebrickable and LDraw
 yobrix plan <project> [--catalogue folder]
@@ -46,6 +49,7 @@ The language follows the computer; YOBRIX_LANG=fr or en sets it.`,
   'plan.needs': 'To mix nothing: {needs}',
   'plan.need': '{takes} × {container} (you have {has})',
   'plan.overpacked': 'The boxes packed in it do not seem to go in: {units}',
+  'plan.names': 'Names to give, or that no longer say what is there: {count}',
   'plan.unmeasured': '{parts} parts have no known size, and are in no cell: {pieces} pieces',
   'where.unknown': 'The catalogue does not know part {part}',
   'where.nowhere': '{part} {name}: not in this plan',
@@ -117,6 +121,7 @@ The language follows the computer; YOBRIX_LANG=fr or en sets it.`,
   'do.addSet': 'Add a set',
   'do.addBox': 'Add a box',
   'do.removeBox': 'Remove the box',
+  'do.nameAll': 'Name the boxes after what is in them',
   'do.anew': 'Make the plan anew',
   'do.away': 'It is put away',
   'do.notAway': 'It is not put away any more',
@@ -177,6 +182,7 @@ The language follows the computer; YOBRIX_LANG=fr or en sets it.`,
   'tell.movedSome': '{left} pieces had no room, and stayed',
   'tell.size': 'It is too large for this cell',
   'tell.room': 'There is no room left in this cell',
+  'tell.named': 'Names given or brought up to date: {count}',
   'tell.swapped': 'The two cells were exchanged',
   'tell.saved': 'Saved: {file}',
   'tell.fault': 'It did not work: {why}',

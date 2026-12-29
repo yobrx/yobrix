@@ -1,6 +1,8 @@
 import type { Words } from './en.ts';
+import { names } from './names/fr.ts';
 
 export const fr: Words = {
+  ...names,
   'usage': `yobrix catalogue [--to dossier] [--from dossier]
     fabrique le catalogue des sets et des pièces, avec les fichiers de Rebrickable et de LDraw
 yobrix plan <projet> [--catalogue dossier]
@@ -47,6 +49,7 @@ La langue suit celle de l'ordinateur ; YOBRIX_LANG=fr ou en la fixe.`,
   'plan.needs': 'Pour ne rien mélanger : {needs}',
   'plan.need': '{takes} × {container} (vous en avez {has})',
   'plan.overpacked': 'Les boîtes rangées dedans ne semblent pas y entrer : {units}',
+  'plan.names': 'Noms à donner, ou qui ne disent plus ce qu’il y a : {count}',
   'plan.unmeasured': '{parts} références sans taille connue ne sont dans aucune case : {pieces} pièces',
   'where.unknown': 'Le catalogue ne connaît pas la pièce {part}',
   'where.nowhere': '{part} {name} : absente de ce plan',
@@ -118,6 +121,7 @@ La langue suit celle de l'ordinateur ; YOBRIX_LANG=fr ou en la fixe.`,
   'do.addSet': 'Ajouter un set',
   'do.addBox': 'Ajouter une boîte',
   'do.removeBox': 'Retirer la boîte',
+  'do.nameAll': 'Nommer les boîtes d’après leur contenu',
   'do.anew': 'Refaire le plan',
   'do.away': 'C\'est rangé',
   'do.notAway': 'Ce n\'est plus rangé',
@@ -178,6 +182,7 @@ La langue suit celle de l'ordinateur ; YOBRIX_LANG=fr ou en la fixe.`,
   'tell.movedSome': '{left} pièces n\'avaient pas la place, et sont restées',
   'tell.size': 'C\'est trop grand pour cette case',
   'tell.room': 'Il n\'y a plus de place dans cette case',
+  'tell.named': 'Noms donnés ou mis à jour : {count}',
   'tell.swapped': 'Les deux cases ont été échangées',
   'tell.saved': 'Enregistré : {file}',
   'tell.fault': 'Cela n\'a pas marché : {why}',

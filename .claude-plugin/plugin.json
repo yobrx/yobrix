@@ -1,7 +1,7 @@
 {
   "name": "yobrix",
   "description": "Says in which box each building brick goes: reads and changes a project of YoBriX, prints its labels, and puts its pieces in a web page.",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "author": { "name": "Yoann Brieux" },
   "license": "MPL-2.0",
   "repository": "https://github.com/yobrx/yobrix"

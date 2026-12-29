@@ -5,7 +5,7 @@ import { listByNumber, listByPlace, listBySet } from '../../../src/model/print/l
 import { tilesOf } from '../../../src/model/print/tiles.ts';
 import { smallCatalogue } from '../catalogue/catalogue.kit.ts';
 import { place } from '../plan/plan.kit.ts';
-import { all, now, part, plan } from './print.kit.ts';
+import { all, bag, crate, now, part, plan } from './print.kit.ts';
 
 const rules = [
   { id: 'off', on: false, kind: 'figures', container: 'case' } as const,
@@ -42,6 +42,14 @@ test('the list by place follows the boxes, and starts by what there is the most 
   const list = listByPlace(contents, plan);
   assert.deepEqual(list.map(({ cell }) => `${cell.container} ${cell.cell}`), ['case 1', 'case 3', 'bag 1']);
   assert.deepEqual(list[0].parts.map((one) => one.part), ['3023', '3024']);
+});
+
+test('the list by place goes by the codes written on the boxes, whatever their kind; those without one come last', () => {
+  const told = (unitCodes?: Record<string, string>) => listByPlace(contents, plan, [crate, { ...bag, unitCodes }]).map(({ cell }) => `${cell.container} ${cell.cell}`);
+  assert.deepEqual(told(), ['case 1', 'case 3', 'bag 1']);
+  assert.deepEqual(told({ 1: '2' }), ['bag 1', 'case 1', 'case 3']);
+  assert.deepEqual(told({ 1: 'A2' }), ['case 1', 'bag 1', 'case 3']);
+  assert.deepEqual(told({ 1: 'A10' }), ['case 1', 'case 3', 'bag 1'], 'as a person counts');
 });
 
 test('the list of a set has its parts, built or not, where they go', async () => {

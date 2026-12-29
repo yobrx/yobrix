@@ -77,7 +77,7 @@ export function ListBySet() {
 
 export function ListByPlace() {
   const { say, plan, project: { containers }, printing: { ready } } = useDesk();
-  const places = ready ? listByPlace(ready.contents, plan) : [];
+  const places = ready ? listByPlace(ready.contents, plan, containers) : [];
   return (
     <List title={say('print.byPlace')}>
       {places.map((filled) => {

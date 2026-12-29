@@ -2,6 +2,7 @@
 import type { Catalogue } from '../catalogue/catalogue.ts';
 import type { SetInfo } from '../catalogue/types.ts';
 import { setNumber } from '../catalogue/catalogue.ts';
+import { type Container, cellKey } from '../containers/containers.ts';
 import { compareNumbers } from '../order.ts';
 import { type Collection, type OwnedSet, partsOfSets } from '../parts/parts.ts';
 import { cellsInOrder } from '../plan/places.ts';
@@ -36,10 +37,21 @@ export async function readLines(
   return { contents, lines: listByNumber(contents, plan) };
 }
 
+/** The cells by the code that is written on them, as one looks for them: 1, 2, 10, A1. Those without one come last, box by box. */
+function cellsByCode(plan: Plan, containers: Container[]): Cell[] {
+  const known = new Map(containers.map((one) => [one.id, one]));
+  const codeOf = ({ container, unit, cell }: Cell): string => {
+    const { cellCodes, unitCodes } = known.get(container) ?? {};
+    return cellCodes?.[cellKey(unit, cell)] || unitCodes?.[unit] || '';
+  };
+  return cellsInOrder(plan).map((cell) => ({ cell, code: codeOf(cell) }))
+    .sort((a, b) => Number(!a.code) - Number(!b.code) || compareNumbers(a.code, b.code)).map(({ cell }) => cell);
+}
+
 /** What is in each cell, the most numerous first; the empty ones are left out. */
-export function listByPlace({ filled }: Contents, plan: Plan): Filled[] {
+export function listByPlace({ filled }: Contents, plan: Plan, containers: Container[] = []): Filled[] {
   const byCell = new Map(filled.map((one) => [one.cell, one]));
-  return cellsInOrder(plan).flatMap((cell) => {
+  return cellsByCode(plan, containers).flatMap((cell) => {
     const parts = byCell.get(cell)?.parts ?? [];
     const sorted = [...parts].sort((a, b) => b.now - a.now || b.all - a.all || compareNumbers(a.part, b.part));
     return parts.length ? [{ cell, parts: sorted }] : [];

@@ -30,6 +30,6 @@ export const csvBySet = (sets: SetList[], project: Project, say: Say): string =>
 
 export const csvByPlace = (contents: Contents, plan: Plan, { containers }: Project, say: Say): string => csvOf([
   [say('parts.places'), ...heads(say)],
-  ...listByPlace(contents, plan).flatMap(({ cell, parts }) =>
+  ...listByPlace(contents, plan, containers).flatMap(({ cell, parts }) =>
     parts.map(({ part, name, now, all }) => [nameOf(cell, containers, say), part, name, now, all])),
 ]);

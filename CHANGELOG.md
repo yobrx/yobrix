@@ -2,6 +2,10 @@
 
 Each version, the last one first, in the words of those who use it. *[En français](CHANGELOG.fr.md)*
 
+## 0.9.2, 2026-12-29
+
+- The list place by place follows the codes written on the boxes (1, 2, 3… then A1, A2…), printed or in a spreadsheet. It went kind by kind: a box of another size was far from its number.
+
 ## 0.9.1, 2026-12-29
 
 - **Much faster with few boxes**: with a single case for several sets, each answer could take twenty seconds; it now takes a moment. No part moves.

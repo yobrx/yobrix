@@ -2,6 +2,10 @@
 
 Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent. *[In English](CHANGELOG.md)*
 
+## 0.9.2, 2026-12-29
+
+- La liste endroit par endroit suit les codes écrits sur les boîtes (1, 2, 3… puis A1, A2…), imprimée ou dans un tableur. Elle allait modèle par modèle : une boîte d'une autre taille était loin de son numéro.
+
 ## 0.9.1, 2026-12-29
 
 - **Bien plus rapide avec peu de boîtes** : avec une seule valisette pour plusieurs sets, chaque réponse pouvait prendre vingt secondes ; elle vient maintenant aussitôt. Aucune pièce ne change de place.

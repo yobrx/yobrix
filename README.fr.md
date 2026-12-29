@@ -86,9 +86,19 @@ claude plugin install yobrix --marketplace yobrx/yobrix
 
 Demandez ensuite avec vos mots :
 
-- « Voici mes sets, 10305 et 31165, et mes boîtes : où va chaque chose ? »
-- « Où va la plaque 2 x 4 ? »
-- « J'ai acheté six boîtes de 2 litres : qu'est-ce que ça changerait ? »
+```text
+J'ai les sets 31109, 31120 et 31134, tous démontés et mélangés dans un grand bac. J'ai acheté chez Action une valisette de 18 cases
+d'environ 5 x 5 x 4 cm, et j'ai quatre boîtes à chaussures de 30 x 18 x 10 cm. Aide-moi à tout ranger : où va quoi, et est-ce que ça suffit ?
+```
+
+Donnez les numéros de vos sets, ceux qui restent montés, et les mesures intérieures de vos boîtes, même à peu près : Claude demande ce qui manque. Ensuite :
+
+- « Les enfants trient avec moi : donne aux boîtes des noms courts, une couleur et un symbole chacune. »
+- « J'ai une plaque 2 x 4 dans la main, où va-t-elle ? » ou « Où sont les pièces du set 31120 ? »
+- « Nous avons eu le set 10281 à Noël. Est-ce qu'il rentre encore, et quelles boîtes faudra-t-il ouvrir ? »
+- « J'hésite entre une deuxième valisette comme la première et deux boîtes à chaussures de plus : qu'est-ce que chacune changerait ? »
+- « Le set 31109 est remonté et reste sur l'étagère : retire ses pièces du rangement. »
+- « Prépare les étiquettes à imprimer, et la liste de toutes les pièces avec leur place, pour un tableur. »
 
 La première fois, il demande avant de télécharger de quoi faire [le catalogue](docs/fr/catalogue.md), environ 180 Mo. Pour imprimer, ou voir les boîtes, la
 page se lance depuis une copie de ce dépôt : voir [Commencer](#commencer).

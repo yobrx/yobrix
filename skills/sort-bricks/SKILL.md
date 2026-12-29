@@ -34,6 +34,9 @@ ask the person first, then `$YOBRIX catalogue`.
 3. Copy the file before the first change of a session, and say where: `do` has no undo. The server and the page do.
 4. Change, then read `after`: `withoutRoom.pieces` is to be 0, or the person is to know.
 
+- **From nothing**: `$YOBRIX new my-bricks.yobrix.json`, then `add_sets`, `add_box` for each kind of box, and `change_sorting` with `"byFamily": true`. Ask first for what
+  is missing: the numbers of the sets, those that stay built, and how many boxes, with their cells and what they measure inside. Never invent the size
+  of a box bought in a shop: ask for a ruler, or say that it is a guess. Answer with what goes in each box, then whether it is enough.
 - **New sets**: `add_sets`, then say which boxes receive something, by their names: `boxesThatReceivePieces`, also with `onlyTry`.
 - **More boxes**: `change_box` with `onlyTry` for each choice, and compare `after`.
 - **Names**: `name_after_content` names all that has no name yet, in the language of the person. To say it better, `read_cells` of one box, then `name_places`. Two or three plain words that a child reads: "Small plates", not "Plates, misc. 1-2 studs".

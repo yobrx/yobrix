@@ -2,6 +2,11 @@
 
 Each version, the last one first, in the words of those who use it. *[En français](CHANGELOG.fr.md)*
 
+## 0.9.1, 2026-12-29
+
+- **Much faster with few boxes**: with a single case for several sets, each answer could take twenty seconds; it now takes a moment. No part moves.
+- The README gives true to life examples of what to ask Claude, from "I have these sets and this case" to the labels. The skill knows how to start from nothing, and asks for the sizes of the boxes rather than making them up.
+
 ## 0.9.0, 2026-12-29
 
 - **The real pictures of the parts** on the labels and the lists, in place of the grey drawings: a box to tick in the panel **Labels**. Each part is in grey, white or black when you have it so, else in a colour that you have.

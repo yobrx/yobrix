@@ -85,9 +85,19 @@ claude plugin install yobrix --marketplace yobrx/yobrix
 
 Then ask in your own words:
 
-- "Here are my sets, 10305 and 31165, and my boxes: where does everything go?"
-- "Where does the 2 x 4 plate go?"
-- "I bought six boxes of 2 litres: what would change?"
+```text
+I have the sets 31109, 31120 and 31134, all taken apart and mixed in one big tub. I bought a case at Action with 18 cells
+of about 5 x 5 x 4 cm, and I have four shoeboxes of 30 x 18 x 10 cm. Help me sort it all: what goes where, and is it enough?
+```
+
+Give the numbers of your sets, those that stay built, and what your boxes measure inside, even roughly: Claude asks for what is missing. Afterwards:
+
+- "The children sort with me: give the boxes short names, a colour and a symbol each."
+- "I have a 2 x 4 plate in my hand, where does it go?" or "Where are the parts of the set 31120?"
+- "We got the set 10281 for Christmas. Does it still fit, and which boxes will I have to open?"
+- "I am thinking of buying a second case like the first, or two more shoeboxes: what would each change?"
+- "The set 31109 is built again and stays on the shelf: take its parts out of the plan."
+- "Prepare the labels to print, and the list of all the parts with their place, for a spreadsheet."
 
 The first time, it asks before it downloads what [the catalogue](docs/catalogue.md) is made of, some 180 MB. To print, or to see the boxes, the page has to be
 started from a copy of this repository: see [Starting](#starting).

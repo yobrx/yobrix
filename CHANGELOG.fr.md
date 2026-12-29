@@ -2,6 +2,11 @@
 
 Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent. *[In English](CHANGELOG.md)*
 
+## 0.9.1, 2026-12-29
+
+- **Bien plus rapide avec peu de boîtes** : avec une seule valisette pour plusieurs sets, chaque réponse pouvait prendre vingt secondes ; elle vient maintenant aussitôt. Aucune pièce ne change de place.
+- Le README donne des exemples réalistes de ce qu'on peut demander à Claude, de « j'ai ces sets et cette valisette » aux étiquettes. Le skill sait partir de rien, et demande les mesures des boîtes au lieu de les inventer.
+
 ## 0.9.0, 2026-12-29
 
 - **Les vraies images des pièces** sur les étiquettes et les listes, à la place des dessins gris : une case à cocher dans le panneau **Étiquettes**. Chaque pièce est en gris, blanc ou noir quand vous l'avez ainsi, sinon dans une couleur que vous avez.

@@ -73,6 +73,15 @@ test('when boxes are missing each family has one first, then things are mixed, a
   assert.deepEqual(needsOf(items, { containers: [boxes(2)], fill: 1, rules: [] }), []);
 });
 
+test('how many boxes it takes is known at once, even with parts too large for the only case', () => {
+  const large = Array.from({ length: 40 }, (_, i) => item(`Large ${i}`, piece(`large-${i}`, 5, 0.5, { size: size(300) })));
+  const small = Array.from({ length: 300 }, (_, i) => item(`Small ${i}`, piece(`small-${i}`, 5, 0.01)));
+  const start = performance.now();
+  const [need] = needsOf([...large, ...small], { containers: [tray(1)], fill: 1, rules: [], families });
+  assert.ok(need.takes > 1);
+  assert.ok(performance.now() - start < 3000, 'it took twenty seconds when each cell looked for a place for them again');
+});
+
 test('the rules come first, and what they leave of a part joins it', () => {
   const items = [item('Bricks', piece('a', 30, 0.01), piece('b', 2, 0.01)), item('Minifig Heads', piece('head', 50, 0.001))];
   const rules = [

@@ -11,6 +11,8 @@ export const LOOKAHEAD = 30;
 
 interface Work {
   lots: Lot[];
+  /** Those that fit in some of the cells: the others are not looked for a place again at each cell. */
+  fitting: Lot[];
   /** The cells to fill, the largest first. */
   cells: Cell[];
   universe: Cell[];
@@ -54,7 +56,7 @@ function divert(work: Work, lot: Lot, from: Cell): void {
 
 function fill(work: Work, cell: Cell, limit: number): void {
   let passed = 0;
-  for (const lot of work.lots) {
+  for (const lot of work.fitting) {
     if (!hasLeft(lot)) continue;
     if (!lotFits(lot, cell.inside)) {
       divert(work, lot, cell);
@@ -93,7 +95,10 @@ function placeRest(work: Work, keepWhole: boolean): void {
 
 /** Puts the items in the cells, which it fills, and gives what has no place. */
 export function spread(items: Item[], cells: Cell[], { universe = cells, keepWhole = false }: SpreadOptions = {}): Item[] {
-  const work: Work = { lots: lotsOf(items, universe), cells: [...cells].sort((a, b) => b.capacity - a.capacity), universe };
+  const lots = lotsOf(items, universe);
+  const insides = [...new Set(cells.map(({ inside }) => inside))];
+  const fitting = lots.filter((lot) => insides.some((inside) => lotFits(lot, inside)));
+  const work: Work = { lots, fitting, cells: [...cells].sort((a, b) => b.capacity - a.capacity), universe };
   fillEach(work);
   placeRest(work, keepWhole);
   return leftOver(work.lots, universe);

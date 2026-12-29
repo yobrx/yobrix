@@ -16,6 +16,8 @@ type ReadSource = (source: Source) => string;
 export type Measures = CatalogueFile['parts']['size'][number];
 /** Gives the measures of a part. */
 export type Measure = (part: string) => Measures;
+/** Gives the name of the drawing of a part. */
+export type DrawingOf = (part: string) => string | undefined;
 
 export function relationsOf(readSource: ReadSource): Relation[] {
   const rows = rowsOf(readSource('part_relationships'), 'part_relationships', ['rel_type', 'child_part_num', 'parent_part_num']);
@@ -68,6 +70,7 @@ function partsOf(readSource: ReadSource, measure: Measure): Pick<CatalogueFile, 
       }),
       base: rows.map(([number], i) => places.get(baseOf(number)) ?? i),
       size: rows.map(([number]) => measure(number)),
+      picture: [],
     },
   };
 }
@@ -89,8 +92,28 @@ function placesIn({ categories, parts }: Pick<CatalogueFile, 'categories' | 'par
   };
 }
 
-/** The files of the catalogue, by name. A set without any list of parts is left out: there is nothing to sort in it. */
-export function buildCatalogue(readSource: ReadSource, measure: Measure): Map<string, CatalogueFile | Shard> {
+/** Gives each part its picture. They are numbered from the one that the most sets need: a page finds nearly all of its own in few files. */
+function picturesOf(parts: CatalogueFile['parts'], shards: Shard[], drawingOf: DrawingOf): string[] {
+  const needed = new Map<string, number>();
+  for (const content of shards.flatMap((shard) => Object.values(shard)))
+    for (let at = 0; at < content.length; at += 4) {
+      const drawing = drawingOf(parts.number[content[at]]);
+      if (drawing) needed.set(drawing, (needed.get(drawing) ?? 0) + 1);
+    }
+  const drawings = [...needed].sort(([a, first], [b, second]) => second - first || (a < b ? -1 : 1)).map(([drawing]) => drawing);
+  const places = new Map(drawings.map((drawing, i) => [drawing, i]));
+  parts.picture = parts.number.map((number) => places.get(drawingOf(number) ?? '') ?? null);
+  return drawings;
+}
+
+export interface MadeCatalogue {
+  /** By name. A set without any list of parts is left out: there is nothing to sort in it. */
+  files: Map<string, CatalogueFile | Shard>;
+  /** The drawings to make pictures of, in their order. */
+  drawings: string[];
+}
+
+export function buildCatalogue(readSource: ReadSource, measure: Measure, drawingOf: DrawingOf): MadeCatalogue {
   const known = partsOf(readSource, measure);
   const contentOf = contentsOf(inventories(readSource, placesIn(known)));
   const shards = Array.from({ length: SHARDS }, (): Shard => ({}));
@@ -103,9 +126,13 @@ export function buildCatalogue(readSource: ReadSource, measure: Measure): Map<st
     sets.name.push(name);
     sets.year.push(Number(year));
   }
+  const drawings = picturesOf(known.parts, shards, drawingOf);
   const colours = [...rowsOf(readSource('colors'), 'colors', ['id', 'name', 'rgb'])].map(([id, name, hex]) => ({ id: Number(id), name, hex }));
-  return new Map<string, CatalogueFile | Shard>([
-    [MAIN_FILE, { format: FORMAT, ...known, colours, sets }],
-    ...shards.map((shard, i) => [shardFile(i), shard] as const),
-  ]);
+  return {
+    drawings,
+    files: new Map<string, CatalogueFile | Shard>([
+      [MAIN_FILE, { format: FORMAT, ...known, colours, sets }],
+      ...shards.map((shard, i) => [shardFile(i), shard] as const),
+    ]),
+  };
 }

@@ -13,6 +13,7 @@ small one. The plan is not in it, but for the cells of `held`: it is made again 
 | `grouping` | `category` keeps categories together; `part` puts each part where it is best |
 | `families` | Sorts by family; left out, it does not: see [sorting by family](families.md) |
 | `rules` | The first one comes first: see [your rules](plan.md#your-rules) |
+| `labels` | What was chosen for the labels: see below |
 | `held` | The cells that do not move any more: see below |
 
 ## A container
@@ -28,9 +29,22 @@ small one. The plan is not in it, but for the cells of `held`: it is made again 
 | `unitCodes`, `cellCodes` | What is written large on a label, when it is not the name: `"A"`, `"A3"` |
 | `removable`, `walls`, `joined` | The partitions that come out: see [partitions](families.md#partitions-that-come-out) |
 | `packedIn` | The units carried in another box, `{ "1": { "container": "crate", "unit": 1 } }`: they take their room from the parts there |
-| `top` | `length` and `width` of a unit seen from above, from outside |
+| `top` | `length` and `width` of a unit seen from above, from outside, and its `height`, that only the labels of its sides need |
 | `marks` | By unit, `colour`, `symbol`, `shade` from 1 to 8 and `isPale`: what tells a box from another at a glance |
 | `layout` | Where the cells are, row by row, a dot for a hole: `6 / 6 / 2 . . 2` |
+
+## What is chosen for the labels
+
+All of it may be left out; [labels and lists](labels.md) tells what each one does.
+
+| Field | What it says |
+| --- | --- |
+| `faces` | By container, what is on each face: `{ "case": { "top": "both", "wallFront": "title" } }`, with `title`, `pieces` or `both` |
+| `paper`, `margin` | `A4` or `A3`, and the margin of the sheets in millimetres |
+| `play` | What is left around a label that slides inside, in millimetres |
+| `withBadge`, `withName`, `withNumbers`, `withQuantities` | What is on them |
+| `withVariants`, `withBuilt`, `withEmpty` | A picture for each version, the parts of the sets that stay built, the empty cells |
+| `withPlan`, `onePerPage` | The plan of the box on its top, and each label alone on a page of its size |
 
 ## A cell that stays
 

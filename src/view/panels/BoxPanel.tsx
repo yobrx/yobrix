@@ -97,6 +97,25 @@ function SizeFields({ container }: { container: Container }) {
   );
 }
 
+const OUTSIDE = { length: 0, width: 0 };
+/** The box from outside: only its labels need it. */
+function OutsideFields({ container }: { container: Container }) {
+  const { say } = useDesk();
+  const set = useKind(container);
+  const { top } = container;
+  return (
+    <>
+      <span className="muted wide">{say('box.outside')}</span>
+      {SIDES.map((side) => (
+        <Field key={side} label={say(`box.${side}`)}>
+          <Num value={top?.[side] ?? null} least={0} most={5000} onChange={(value) => set({ top: { ...top ?? OUTSIDE, [side]: value } }, 'outside')}
+            onEmpty={() => set({ top: side === 'height' && top ? { ...top, height: undefined } : undefined })} />
+        </Field>
+      ))}
+    </>
+  );
+}
+
 const numbersIn = (text: string): number[] => (text.match(/\d+/g) ?? []).map(Number);
 
 function CellsFields({ container }: { container: Container }) {
@@ -144,6 +163,7 @@ function BoxFields({ container, unit }: { container: Container; unit: number }) 
         </Field>
         <CellsFields container={container} />
         <SizeFields container={container} />
+        <OutsideFields container={container} />
         <Check label={say('box.used')} checked={!container.aside} onChange={(on) => set({ aside: !on })} />
         <button type="button" className="btn danger" onClick={removeBox}><Icon name="remove" />{say('do.removeBox')}</button>
       </fieldset>

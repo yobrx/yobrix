@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { choice, choose } from '../browser/choices.ts';
 import type { CellPlace } from '../model/plan/held.ts';
 
-export const PANELS = ['summary', 'cell', 'box', 'sets', 'parts', 'rules'] as const;
+export const PANELS = ['summary', 'cell', 'box', 'sets', 'parts', 'rules', 'labels'] as const;
 export type Panel = typeof PANELS[number];
 export const THEMES = ['asComputer', 'light', 'dark'] as const;
 

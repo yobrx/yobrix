@@ -5,7 +5,7 @@ sur votre ordinateur.
 
 - **Rebrickable** donne à télécharger [ses listes](https://rebrickable.com/downloads/) de sets, de pièces et d'inventaires, environ 16 Mo. Lisez
   [ses conditions](https://rebrickable.com/terms/) avant de donner un catalogue à d'autres, ou d'en mettre un sur un site.
-- **LDraw** donne [sa bibliothèque de pièces](https://library.ldraw.org), 146 Mo, sous CC BY 2.0 ou 4.0 : qui montre ses tailles la nomme.
+- **LDraw** donne [sa bibliothèque de pièces](https://library.ldraw.org), 146 Mo, sous CC BY 2.0 ou 4.0 : qui montre ses tailles ou ses dessins la nomme.
 
 Les fichiers sont gardés dans `data/sources`, et seuls ceux qui manquent sont téléchargés. Pour en avoir de plus récents, retirez les anciens et
 recommencez. `--from` les lit ailleurs, et `--to` écrit le catalogue ailleurs.
@@ -20,7 +20,13 @@ La boîte autour de son dessin. Quand une pièce n'en a pas, celui de la pièce 
 une tête imprimée est aussi grande qu'une tête unie. 26 095 pièces sur 64 880 n'ont pas de taille, surtout des objets dérivés, des autocollants et du Duplo : elles
 sont dites à part, et ne sont dans aucune case.
 
+## À quoi ressemble une pièce
+
+Son dessin, en gris, vu de dessus et de côté. 5 793 images suffisent à tous les sets : une pièce et ses impressions ont la même. Elles prennent le plus
+gros du temps de `yobrix catalogue`, deux ou trois minutes.
+
 ## Ses fichiers
 
 `catalogue.json.gz` (1,5 Mo) contient les pièces, les couleurs et les noms des sets. Le contenu des sets est coupé en 256 fichiers, de `sets-0.json.gz`
-à `sets-255.json.gz`, environ 25 Ko chacun : une page ne lit que ceux de ses sets. `openCatalogue` reçoit la façon de lire un fichier, et le déballe lui-même.
+à `sets-255.json.gz`, environ 25 Ko chacun : une page ne lit que ceux de ses sets. Les images des pièces sont dans `pictures-0.json.gz` et les 90 suivants, 23 Mo pour tout le
+catalogue : les pièces présentes dans le plus de sets passent en premier, et une page en lit donc peu. `openCatalogue` reçoit la façon de lire un fichier, et le déballe lui-même.

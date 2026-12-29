@@ -7,7 +7,7 @@ own, or inside your application, with no server and no account.
 
 *[En français](README.fr.md)* · [What changed](CHANGELOG.md) · [Documentation](docs/README.md)
 
-> **At its beginnings.** One sorts in the page and in a terminal. Labels to print are what comes next.
+> **At its beginnings.** One sorts and prints in the page. Taking a piece of it into another page is what comes next.
 
 - **All your sets at once**: their parts are added up, with those of their figures, and without the sets that stay built.
 - **It knows whether a part fits**: 38 785 parts have their size, and none is ever put where it does not go in.
@@ -15,6 +15,7 @@ own, or inside your application, with no server and no account.
 - **By family, if you like**: plates with plates, a cell for each common part, and the partitions to take out: see [sorting by family](docs/families.md).
 - **You have the last word**: move a cell or some parts with the mouse, undo, redo. What is put away stays where it is: see [the page](docs/page.md).
 - **Your rules first**: this category in that box, the figures together, the smallest parts in the smallest cells.
+- **Labels to print**: for the bottom, the top or any side of a box, with a picture of each part, the plan of the cells, and lists by part, by set and by place: see [labels and lists](docs/labels.md).
 - **What is missing is told**: how many boxes to buy, and which parts have no room.
 - **Yours**: a project is a file that you keep. Nothing leaves your computer.
 
@@ -38,7 +39,7 @@ npm run yobrix -- where examples/shelf.yobrix.json 3001
 ```
 
 The first command downloads the lists of [Rebrickable](https://rebrickable.com/downloads/) and the parts library of [LDraw](https://www.ldraw.org), some
-180 MB, and makes a catalogue of 7 MB of them. YoBriX does not bring these files: what one may do with them is for Rebrickable and LDraw to say.
+180 MB, and makes a catalogue of 24 MB of them. YoBriX does not bring these files: what one may do with them is for Rebrickable and LDraw to say.
 [The catalogue](docs/catalogue.md) tells more.
 
 ## In your code
@@ -59,12 +60,11 @@ It runs in a page as in Node, and takes no other package with it.
 
 ## What comes next
 
-1. Labels, plans of the boxes and lists, ready to print.
+1. Each piece alone in any page, skills and MCP.
 2. Boxes named after what is in them.
-3. Each piece alone in any page, skills and MCP.
 
 ## Licence
 
-[MPL 2.0](LICENSE). The sizes come from the LDraw parts library, whose drawings are under CC BY 2.0 or 4.0; the sets and the parts from Rebrickable.
+[MPL 2.0](LICENSE). The sizes and the pictures come from the LDraw parts library, whose drawings are under CC BY 2.0 or 4.0; the sets and the parts from Rebrickable.
 
 LEGO® is a trademark of the LEGO Group, which does not sponsor, authorise or endorse this project.

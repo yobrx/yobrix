@@ -2,6 +2,14 @@
 
 Each version, the last one first, in the words of those who use it. *[En français](CHANGELOG.fr.md)*
 
+## 0.4.0, 2026-12-29
+
+- **Labels to print**, on any face of a box: the bottom of the cells, the top, the sides, under the lid. Each shows a name, the parts, or both, and holds all of its parts.
+- **A picture of each part**, in grey, drawn on your computer from LDraw. A part and its printed versions have one. Run `yobrix catalogue` again to have them: the page asks for the new catalogue.
+- **The plan of a box** with cells, each one at its place, on A4 in two halves or on A3.
+- **Three lists**: every part by number, set by set, and place by place, with what there will be once the sets that stay built are taken apart.
+- A panel **Labels**, and `Ctrl+P`. What you choose is kept in the project.
+
 ## 0.3.0, 2026-12-29
 
 - **A page to sort in**: your boxes and their cells, with their colours, symbols and names. Light or dark, on a computer or a phone. `npm start` opens it.

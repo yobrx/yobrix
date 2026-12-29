@@ -1,0 +1,48 @@
+# Les étiquettes et les listes
+
+Tout s'imprime depuis le panneau **Étiquettes**, ou depuis le menu **Fichier**. On voit d'abord les feuilles comme elles seront, à leur vraie taille.
+
+## Les étiquettes
+
+Sans aucun choix, chaque case qui n'est pas vide en a une, à la taille de son fond : son code, son nom, et une image de chaque pièce avec son numéro. Le
+panneau règle ensuite ce qu'on y met, et sur quelles faces elles vont.
+
+| Face | Une pour | Ce qu'il faut savoir |
+| --- | --- | --- |
+| Dessus, dessous, sous le couvercle | chaque boîte | sa longueur et sa largeur, dehors |
+| Devant, arrière, côté gauche, côté droit | chaque boîte | sa hauteur, dehors, aussi |
+| Fond | chaque case | rien ; l'intérieur donne sa taille, sinon une feuille A4 est prise |
+| Parois | chaque case | l'intérieur de la case |
+
+Sur chaque face va le nom, les pièces, ou les deux. L'extérieur d'une boîte se règle dans le panneau **Boîte**. Ce qui glisse à l'intérieur est un peu
+plus petit, du jeu que l'on règle. Sous une étiquette qui ne va pas au fond, une ligne dit où elle va, en dehors de ce qui se découpe.
+
+- **Aucune pièce n'est oubliée.** Celles sans taille connue, et celles des sets qui restent montés, sont sur l'étiquette de la case où elles iront :
+  celle de leurs versions, sinon celle qu'une règle leur donne, sinon celle qui a le plus de leur catégorie.
+- **Une pièce et ses versions ont une seule image**, sous le numéro sans impression ; on peut en demander une pour chacune.
+- **Toutes tiennent** : les images sont aussi grandes que l'étiquette le permet. Quand même les plus petites n'ont pas la place, les numéros partent en premier, et la page le dit.
+
+## Le plan d'une boîte
+
+Sur le dessus d'une boîte à cases, et sous son couvercle, chaque case est dessinée à sa place, une fois que l'on a dit où sont les cases. En A4, un plan
+trop grand s'imprime en deux moitiés, à poser côte à côte ; en A3, la plupart tiennent en une fois.
+
+## Les listes
+
+| Liste | À quoi elle sert |
+| --- | --- |
+| Toutes les pièces, par numéro | À trouver où va une pièce |
+| Toutes les pièces, set par set | À démonter un set, ou à le reconstruire |
+| Toutes les pièces, endroit par endroit | À savoir ce que contient une boîte |
+
+`12` est ce qu'il y a à ranger maintenant. `12 / 30`, c'est maintenant, puis une fois démontés aussi les sets qui restent montés.
+
+## À l'imprimante
+
+Demandez une échelle de 100 %, et pas de marges : chaque feuille dit sa propre taille. Chrome et Edge impriment chaque feuille à sa taille, les grandes
+aussi ; d'autres navigateurs peuvent tout mettre sur le même papier. Pour garder un fichier, choisissez PDF comme imprimante.
+
+## Les images
+
+Elles sont dessinées sur votre ordinateur par `yobrix catalogue`, en gris, d'après les dessins de [LDraw](https://www.ldraw.org). Une pièce sans dessin,
+souvent un animal ou des cheveux, a son nom à la place.

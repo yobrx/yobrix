@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { after, test } from 'node:test';
-import { gzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { run } from '../../src/computer/command-line.ts';
 import { sayIn } from '../../src/i18n/words.ts';
 import { FILES } from '../model/catalogue/catalogue.kit.ts';
@@ -27,7 +27,10 @@ test('the catalogue is made from the files that are there, without the network',
   writeFileSync(path.join(sources, 'complete.zip'), zipOf({ 'ldraw/parts/3001.dat': brick, 'ldraw/parts/3024.DAT': brick }));
   const { text } = await said('catalogue', '--from', sources, '--to', catalogue);
   assert.match(text, /3 parts measured out of 4/);
+  assert.match(text, /Drawing 2 pictures/);
   assert.match(text, /2 sets, 4 parts/);
+  const pictures = JSON.parse(gunzipSync(readFileSync(path.join(catalogue, 'pictures-0.json.gz'))).toString()) as string[];
+  assert.deepEqual(pictures.map((one) => Buffer.from(one, 'base64').toString('latin1', 1, 4)), ['PNG', 'PNG']);
 });
 
 test('a file that is missing is downloaded, and nothing is left of one that is refused', async (t) => {

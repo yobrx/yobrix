@@ -1,6 +1,7 @@
 // The catalogue as the rest of YoBriX asks it: the sets by number, what they hold, and the parts.
 import {
-  type CatalogueFile, type Colour, type Content, FORMAT, MAIN_FILE, type PartInfo, type SetInfo, type Shard, shardFile, shardOf,
+  type CatalogueFile, type Colour, type Content, FORMAT, MAIN_FILE, PICTURES, type PartInfo, type Pictures, type SetInfo,
+  type Shard, picturesFile, shardFile, shardOf,
 } from './types.ts';
 
 /** Gives a file of the catalogue as it is kept, compressed: from the disk, from a site, from what a browser keeps. */
@@ -19,14 +20,15 @@ async function unpacked<T>(bytes: Uint8Array<ArrayBuffer>): Promise<T> {
 
 export class Catalogue {
   readonly colours: ReadonlyMap<number, Colour>;
-  readonly #file: CatalogueFile;
+  readonly #main: CatalogueFile;
   readonly #readFile: ReadFile;
   readonly #sets: Map<string, number>;
   readonly #parts: Map<string, number>;
-  readonly #shards = new Map<number, Promise<Shard>>();
+  /** What was asked for, by name of file: once is enough. */
+  readonly #asked = new Map<string, Promise<unknown>>();
 
   constructor(file: CatalogueFile, readFile: ReadFile) {
-    this.#file = file;
+    this.#main = file;
     this.#readFile = readFile;
     this.#sets = new Map(file.sets.number.map((number, i) => [number, i]));
     this.#parts = new Map(file.parts.number.map((number, i) => [number, i]));
@@ -34,7 +36,7 @@ export class Catalogue {
   }
 
   set(said: string): SetInfo | null {
-    const { number, name, year } = this.#file.sets;
+    const { number, name, year } = this.#main.sets;
     const place = this.#sets.get(setNumber(said));
     return place === undefined ? null : { number: number[place], name: name[place], year: year[place] };
   }
@@ -43,7 +45,7 @@ export class Catalogue {
   findSets(said: string, most: number): SetInfo[] {
     const words = said.trim().toLocaleLowerCase('en').split(/\s+/).filter(Boolean);
     if (!words.length) return [];
-    const { number, name, year } = this.#file.sets;
+    const { number, name, year } = this.#main.sets;
     const found: SetInfo[] = [];
     for (const [i, one] of name.entries()) {
       const plain = one.toLocaleLowerCase('en');
@@ -60,7 +62,7 @@ export class Catalogue {
 
   /** `place`: as a content names it. */
   partAt(place: number): PartInfo {
-    const { categories, parts } = this.#file;
+    const { categories, parts } = this.#main;
     const size = parts.size[place];
     return {
       number: parts.number[place],
@@ -74,16 +76,30 @@ export class Catalogue {
   /** What one copy of a set holds; null when it is not known. */
   async content(said: string): Promise<Content | null> {
     const set = this.set(said);
-    if (!set) return null;
-    const shard = shardOf(set.number);
-    let asked = this.#shards.get(shard);
-    if (!asked) {
-      asked = this.#readFile(shardFile(shard)).then((bytes) => unpacked<Shard>(bytes));
-      this.#shards.set(shard, asked);
-      // What failed is asked again the next time.
-      asked.catch(() => this.#shards.delete(shard));
-    }
-    return (await asked)[set.number] ?? null;
+    return set && ((await this.#file<Shard>(shardFile(shardOf(set.number))))[set.number] ?? null);
+  }
+
+  /** The pictures of these parts, by number, as an address that a page can show. Those without a drawing are left out. */
+  async pictures(numbers: string[]): Promise<Map<string, string>> {
+    const found = new Map<string, string>();
+    await Promise.all(numbers.map(async (number) => {
+      const place = this.#parts.get(number);
+      const picture = place === undefined ? null : this.#main.parts.picture[place];
+      if (picture === null) return;
+      const file = await this.#file<Pictures>(picturesFile(picture));
+      if (file[picture % PICTURES]) found.set(number, `data:image/png;base64,${file[picture % PICTURES]}`);
+    }));
+    return found;
+  }
+
+  #file<T>(name: string): Promise<T> {
+    const known = this.#asked.get(name);
+    if (known) return known as Promise<T>;
+    const asked = this.#readFile(name).then((bytes) => unpacked<T>(bytes));
+    this.#asked.set(name, asked);
+    // What failed is asked again the next time.
+    asked.catch(() => this.#asked.delete(name));
+    return asked;
   }
 }
 

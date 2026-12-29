@@ -1,6 +1,7 @@
 // The menus, as those of any application: what each line is called, what it does, and its keys.
 import type { Key } from '../i18n/words.ts';
 import type { Desk } from './desk.ts';
+import { PRINTS } from './printing.ts';
 import { PANELS, THEMES } from './screen.ts';
 
 export interface Line {
@@ -22,9 +23,10 @@ export interface Menu {
 
 const LANGUAGES = { en: 'English', fr: 'Français' } as const;
 
-const fileMenu = ({ say, files }: Desk): Line[][] => [
+const fileMenu = ({ say, files, printing }: Desk): Line[][] => [
   [{ id: 'new', label: say('do.new'), run: files.startAnew }, { id: 'open', label: say('do.open'), run: files.open, keys: 'mod+o' }],
   [{ id: 'save', label: say('do.save'), run: files.save, keys: 'mod+s' }, { id: 'saveAs', label: say('do.saveAs'), run: files.saveAs, keys: 'mod+shift+s' }],
+  PRINTS.map((one) => ({ id: `print-${one}`, label: say(`print.${one}`), run: () => printing.show(one), keys: one === 'labels' ? 'mod+p' : undefined })),
 ];
 
 const editMenu = ({ say, undo, redo, canUndo, canRedo }: Desk, search: () => void): Line[][] => [
@@ -49,6 +51,12 @@ const boxesMenu = ({ say, project, screen, box, addBox, removeBox, makeAnew }: D
     { id: 'removeBox', label: say('do.removeBox'), run: removeBox, off: !box },
   ],
   [{ id: 'anew', label: say('do.anew'), run: makeAnew, off: !project.held?.length }],
+];
+
+/** What the keys do while one looks at what is going to be printed: the rest of the page is out of sight, and does not change. */
+export const printLines = ({ say, printing }: Desk): Line[] => [
+  { id: 'go', label: say('print.go'), run: () => { if (printing.ready) window.print(); }, keys: 'mod+p' },
+  { id: 'back', label: say('print.back'), run: () => printing.show(null), keys: 'escape' },
 ];
 
 /** `search`: goes to the field where one asks for a part. */

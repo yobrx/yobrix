@@ -7,7 +7,7 @@ ou dans votre application, sans serveur et sans compte.
 
 *[In English](README.md)* · [Ce qui a changé](CHANGELOG.fr.md) · [Documentation](docs/fr/README.md)
 
-> **À ses débuts.** On range dans la page et dans un terminal. Les étiquettes à imprimer sont la suite.
+> **À ses débuts.** On range et on imprime dans la page. En prendre un morceau dans une autre page est la suite.
 
 - **Tous vos sets à la fois** : leurs pièces s'additionnent, avec celles de leurs figurines, et sans les sets qui restent montés.
 - **Il sait si une pièce entre** : 38 785 pièces ont leur taille, et aucune n'est jamais mise là où elle ne rentre pas.
@@ -15,6 +15,7 @@ ou dans votre application, sans serveur et sans compte.
 - **Par famille, si vous voulez** : les plaques avec les plaques, une case pour chaque pièce courante, et les cloisons à enlever : voir [trier par famille](docs/fr/families.md).
 - **Vous avez le dernier mot** : déplacez une case ou quelques pièces à la souris, annulez, refaites. Ce qui est rangé reste à sa place : voir [la page](docs/fr/page.md).
 - **Vos règles d'abord** : cette catégorie dans cette boîte, les figurines ensemble, les plus petites pièces dans les plus petites cases.
+- **Des étiquettes à imprimer** : pour le fond, le dessus ou n'importe quel côté d'une boîte, avec une image de chaque pièce, le plan des cases, et des listes par pièce, par set et par endroit : voir [les étiquettes et les listes](docs/fr/labels.md).
 - **Ce qui manque est dit** : combien de boîtes acheter, et quelles pièces n'ont pas de place.
 - **À vous** : un projet est un fichier que vous gardez. Rien ne quitte votre ordinateur.
 
@@ -38,7 +39,7 @@ npm run yobrix -- where examples/shelf.yobrix.json 3001
 ```
 
 La première commande télécharge les listes de [Rebrickable](https://rebrickable.com/downloads/) et la bibliothèque de pièces de
-[LDraw](https://www.ldraw.org), environ 180 Mo, et en fait un catalogue de 7 Mo. YoBriX n'apporte pas ces fichiers : ce que l'on peut en faire, c'est
+[LDraw](https://www.ldraw.org), environ 180 Mo, et en fait un catalogue de 24 Mo. YoBriX n'apporte pas ces fichiers : ce que l'on peut en faire, c'est
 à Rebrickable et à LDraw de le dire. [Le catalogue](docs/fr/catalogue.md) en dit plus.
 
 ## Dans votre code
@@ -59,13 +60,12 @@ Il tourne dans une page comme dans Node, et n'amène aucun autre paquet.
 
 ## La suite
 
-1. Les étiquettes, les plans des boîtes et les listes, prêts à imprimer.
+1. Chaque morceau seul dans n'importe quelle page, des skills et MCP.
 2. Des boîtes nommées d'après leur contenu.
-3. Chaque morceau seul dans n'importe quelle page, des skills et MCP.
 
 ## Licence
 
-[MPL 2.0](LICENSE). Les tailles viennent de la bibliothèque de pièces LDraw, dont les dessins sont sous CC BY 2.0 ou 4.0 ; les sets et les pièces, de
+[MPL 2.0](LICENSE). Les tailles et les images viennent de la bibliothèque de pièces LDraw, dont les dessins sont sous CC BY 2.0 ou 4.0 ; les sets et les pièces, de
 Rebrickable.
 
 LEGO® est une marque du groupe LEGO, qui ne parraine, n'autorise ni n'approuve ce projet.

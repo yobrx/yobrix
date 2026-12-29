@@ -1,0 +1,45 @@
+// What is going to be printed, as it will be on paper. It takes the place of the page until one goes back.
+import { useDesk } from '../../controller/desk.ts';
+import type { Print } from '../../controller/printing.ts';
+import { Field, Icon } from '../basics.tsx';
+import { ListByNumber, ListByPlace, ListBySet } from './Lists.tsx';
+import { Sheets } from './Sheets.tsx';
+
+const SHOWN: Record<Print, () => React.ReactNode> = { labels: Sheets, byNumber: ListByNumber, bySet: ListBySet, byPlace: ListByPlace };
+
+/** How many sheets there are, and what does not hold on them. */
+function LabelsBar() {
+  const { say, project: { containers }, printing: { sheets, count, only, setOnly, tooFull, withoutNumbers } } = useDesk();
+  return (
+    <>
+      <Field label={say('print.which')}>
+        <select value={only ?? ''} onChange={(event) => setOnly(event.target.value || null)}>
+          <option value="">{say('print.everyBox')}</option>
+          {containers.map(({ id, name }) => <option key={id} value={id}>{name}</option>)}
+        </select>
+      </Field>
+      <span role="status">{say('print.count', { labels: count, sheets: sheets.length })}</span>
+      {withoutNumbers > 0 && <span className="note">{say('print.withoutNumbers', { count: withoutNumbers })}</span>}
+      {tooFull > 0 && <span className="note">{say('print.tooFull', { count: tooFull })}</span>}
+    </>
+  );
+}
+
+export function PrintRoom() {
+  const { say, printing: { shown, show, ready } } = useDesk();
+  if (!shown) return null;
+  const Shown = SHOWN[shown];
+  return (
+    <div className="print-room">
+      <div className="bar tools">
+        <button type="button" className="btn" autoFocus onClick={() => show(null)}><Icon name="close" />{say('print.back')}</button>
+        <h1>{say(`print.${shown}`)}</h1>
+        {shown === 'labels' && ready && <LabelsBar />}
+        <span className="grow" />
+        <span className="muted small">{say('print.advice')}</span>
+        <button type="button" className="btn main" disabled={!ready} onClick={() => window.print()}><Icon name="print" />{say('print.go')}</button>
+      </div>
+      <div className="paper">{ready ? <Shown /> : <p className="empty" role="status">{say('page.wait')}</p>}</div>
+    </div>
+  );
+}

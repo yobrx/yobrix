@@ -2,7 +2,7 @@
 import type { Size } from '../containers/containers.ts';
 
 /** Changes when the files are no longer made the same way: those of before are then made again. */
-export const FORMAT = 1;
+export const FORMAT = 2;
 /** The content of the sets is cut in as many files: a page reads those of its sets, and not the 28 000 others. */
 export const SHARDS = 256;
 
@@ -20,6 +20,8 @@ export interface CatalogueFile {
     base: number[];
     /** Millimetres, the longest first; null when no drawing of it is known. */
     size: ([number, number, number] | null)[];
+    /** The number of its picture; null when no drawing of it is known. Several parts may have the same. */
+    picture: (number | null)[];
   };
   sets: { number: string[]; name: string[]; year: number[] };
 }
@@ -36,6 +38,10 @@ export type Content = number[];
 /** `sets-<n>.json.gz` */
 export type Shard = Record<string, Content>;
 
+/** `pictures-<n>.json.gz`: PNG files in base 64, one after the other. The first files have the pictures that the most sets need. */
+export type Pictures = string[];
+export const PICTURES = 64;
+
 export interface SetInfo {
   number: string;
   name: string;
@@ -51,6 +57,7 @@ export interface PartInfo {
 }
 
 export const shardFile = (shard: number): string => `sets-${shard}.json.gz`;
+export const picturesFile = (picture: number): string => `pictures-${Math.floor(picture / PICTURES)}.json.gz`;
 export const MAIN_FILE = 'catalogue.json.gz';
 
 /** The shard of a set, from its number. */

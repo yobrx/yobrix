@@ -2,6 +2,14 @@
 
 Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent. *[In English](CHANGELOG.md)*
 
+## 0.4.0, 2026-12-29
+
+- **Des étiquettes à imprimer**, sur n'importe quelle face d'une boîte : le fond des cases, le dessus, les côtés, sous le couvercle. Chacune montre un nom, les pièces, ou les deux, et contient toutes ses pièces.
+- **Une image de chaque pièce**, en gris, dessinée sur votre ordinateur d'après LDraw. Une pièce et ses versions imprimées en ont une seule. Relancez `yobrix catalogue` pour les avoir : la page demande le nouveau catalogue.
+- **Le plan d'une boîte** à cases, chacune à sa place, en A4 en deux moitiés ou en A3.
+- **Trois listes** : toutes les pièces par numéro, set par set, et endroit par endroit, avec ce qu'il y aura une fois démontés les sets qui restent montés.
+- Un panneau **Étiquettes**, et `Ctrl+P`. Ce que vous choisissez est gardé dans le projet.
+
 ## 0.3.0, 2026-12-29
 
 - **Une page où ranger** : vos boîtes et leurs cases, avec leurs couleurs, leurs symboles et leurs noms. Claire ou sombre, sur ordinateur ou téléphone. `npm start` l'ouvre.

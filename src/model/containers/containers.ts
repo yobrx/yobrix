@@ -46,8 +46,8 @@ export interface Container {
   joined?: string[];
   /** The units that are packed in another box, by number. */
   packedIn?: Record<string, UnitPlace>;
-  /** The top of a unit, from outside: what a label covers. */
-  top?: Pick<Size, 'length' | 'width'>;
+  /** A unit from outside: what a label covers. Its height is only needed for the sides. */
+  top?: Pick<Size, 'length' | 'width'> & Partial<Pick<Size, 'height'>>;
   /** By number of unit. */
   marks?: Record<string, Mark>;
   /** Where the cells are, seen from above: see `spotsIn`. */

@@ -32,6 +32,7 @@ propres pièces. **Refaire le plan** recommence avec tout le reste ; ce qui est 
 | **Sets** | Ajoutés par numéro, plusieurs à la fois, ou par nom ; ceux qui restent montés ne sont pas rangés |
 | **Pièces** | Chaque pièce et ses endroits ; la recherche du haut les trie |
 | **Règles** | Le tri par famille, le remplissage d'une case, et ce qui va où |
+| **Étiquettes** | Ce qui s'imprime, et sur quelles faces des boîtes : voir [les étiquettes et les listes](labels.md) |
 
 ## Les touches
 
@@ -40,6 +41,7 @@ propres pièces. **Refaire le plan** recommence avec tout le reste ; ce qui est 
 | `Ctrl+Z`, `Ctrl+Shift+Z` | Annuler, refaire |
 | `Ctrl+S`, `Ctrl+Shift+S` | Enregistrer, enregistrer sous un autre nom |
 | `Ctrl+O` | Ouvrir un projet |
+| `Ctrl+P` | Voir les étiquettes, puis les imprimer ; `Échap` revient |
 | `/` | Chercher une pièce |
 
 Sur un Mac, c'est `⌘` à la place de `Ctrl`.

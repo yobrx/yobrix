@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  changedContainer, changedSet, marked, renamed, shiftedRule, switchedRule, withContainer, withRuleFor, withSets, withoutContainer,
+  changedContainer, changedSet, marked, renamed, shiftedRule, switchedRule, withContainer, withLabels, withRuleFor, withSets,
+  withoutContainer,
   withoutRule, withoutSet,
 } from '../../../src/model/project/changes.ts';
 import { newProject } from '../../../src/model/project/project.ts';
@@ -22,7 +23,9 @@ test('a container goes with what sent something to it', () => {
   assert.deepEqual(one.containers.map(({ id }) => id), ['box-1', 'box-2']);
   const ruled = withRuleFor(withRuleFor(one, { word: 'wheel' }, 'box-1', 2), { categories: ['Plates'] }, 'box-2');
   const held = [1, 2].map((n) => ({ container: `box-${n}`, unit: 1, cell: 1, span: 1, parts: { a: 1 } }));
-  const left = withoutContainer({ ...ruled, held }, 'box-1');
+  const labelled = withLabels(withLabels(ruled, { margin: 5 }), { faces: { 'box-1': { top: 'both' }, 'box-2': {} } });
+  const left = withoutContainer({ ...labelled, held }, 'box-1');
+  assert.deepEqual(left.labels, { margin: 5, faces: { 'box-2': {} } });
   assert.deepEqual(left.containers.map(({ id }) => id), ['box-2']);
   assert.deepEqual(left.held?.map(({ container }) => container), ['box-2']);
   assert.deepEqual(left.rules.map(({ id }) => id), ['rule-2', 'figures', 'small']);

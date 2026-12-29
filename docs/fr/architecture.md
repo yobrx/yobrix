@@ -27,7 +27,8 @@ Chaque couche ne connaît que celles que nomme le tableau. `tests/architecture.t
 | `src/model/rules` | ce qui va où, comme une personne le dit |
 | `src/model/project` | le fichier, lu champ par champ ; `changes.ts` et `moves.ts` donnent le projet d'après, et ne touchent jamais à celui d'avant |
 | `src/model/catalogue` | comment le catalogue se fabrique, et comment il se lit |
-| `src/model/ldraw` | la taille d'une pièce, d'après son dessin |
+| `src/model/ldraw` | la taille d'une pièce et son image, d'après son dessin |
+| `src/model/print` | les étiquettes et les listes : `contents.ts` dit ce que contient chaque case, `labels.ts` mène, `pack.ts` remplit les feuilles, `fit.ts` dit la taille des choses |
 
 ## D'un set à une case
 

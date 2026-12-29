@@ -40,6 +40,16 @@ test('only the files of the sets asked for are read, and once', async () => {
   assert.equal(madeFiles().size, SHARDS + 1);
 });
 
+test('a part has the picture of its drawing, and its prints have the same', async () => {
+  const asked: string[] = [];
+  const catalogue = await smallCatalogue(asked);
+  const pictures = await catalogue.pictures(['3001', '3024', '3024pr1', '3626c', 'none']);
+  // The plate is in two sets, in two lines of one of them: it comes first.
+  assert.deepEqual([...pictures.values()], ['QlJJQ0s=', 'UExBVEU=', 'UExBVEU='].map((bytes) => `data:image/png;base64,${bytes}`));
+  assert.deepEqual([...pictures.keys()], ['3001', '3024', '3024pr1']);
+  assert.deepEqual(asked, [MAIN_FILE, 'pictures-0.json.gz']);
+});
+
 test('a file that could not be read is asked again', async () => {
   let isDown = true;
   const main = madeFiles().get(MAIN_FILE) as CatalogueFile;

@@ -2,6 +2,7 @@
 import { type Container, cellKey } from '../containers/containers.ts';
 import type { Mark } from '../containers/marks.ts';
 import type { OwnedSet } from '../parts/parts.ts';
+import type { LabelSettings } from '../print/settings.ts';
 import type { Rule, RuleMatch } from '../rules/rules.ts';
 import type { Project } from './project.ts';
 
@@ -39,15 +40,21 @@ export const changedContainer = (project: Project, id: string, change: Partial<C
 
 /** A container goes with the rules that send something to it, and with what it kept. */
 export function withoutContainer(project: Project, id: string): Project {
-  const { held, ...others } = project;
+  const { held, labels, ...others } = project;
+  const { [id]: _, ...faces } = labels?.faces ?? {};
   return {
     ...others,
+    ...(labels && { labels: { ...labels, faces } }),
     ...(held && { held: held.filter(({ container }) => container !== id) }),
     containers: project.containers.filter((one) => one.id !== id),
     rules: project.rules.filter((rule) => rule.kind !== 'place' || rule.target.container !== id)
       .map((rule) => (rule.kind === 'figures' && rule.container === id ? { ...rule, container: null } : rule)),
   };
 }
+
+/** Changes what is wanted on the labels. */
+export const withLabels = (project: Project, change: Partial<LabelSettings>): Project =>
+  ({ ...project, labels: { ...project.labels, ...change } });
 
 type Names = 'unitNames' | 'unitCodes' | 'cellNames' | 'cellCodes';
 /** Writes a name or a code, of a unit or of a cell; an empty one is taken out. */

@@ -1,0 +1,48 @@
+# Labels and lists
+
+Everything is printed from the panel **Labels**, or from the menu **File**. One first sees the sheets as they will be, at their real size.
+
+## The labels
+
+Without any choice, each cell that is not empty has one, of the size of its bottom: its code, its name, and a picture of each part with its number. The
+panel then sets what is on them, and on which faces they go.
+
+| Face | One for | What it needs to know |
+| --- | --- | --- |
+| Top, under the box, under the lid | each box | its length and its width from outside |
+| Front, back, left side, right side | each box | its height from outside too |
+| Bottom | each cell | nothing; the inside gives its size, else a sheet of A4 is taken |
+| Walls | each cell | the inside of the cell |
+
+On each face goes the name, the parts, or both. The outside of a box is set in the panel **Box**. What slides inside is a little smaller, by the play
+one sets. Under a label that does not go at the bottom, a line says where it goes, out of what is cut.
+
+- **No part is left out.** Those without a known size, and those of the sets that stay built, are on the label of the cell where they will go: that of
+  their versions, else the one a rule gives them, else the one that has the most of their category.
+- **A part and its versions have one picture**, under the number without a print; one for each can be asked for.
+- **All of them hold**: the pictures are as large as the label allows. When even the smallest have no room, the numbers go first, and the page says so.
+
+## The plan of a box
+
+On the top of a box with cells, and under its lid, each cell is drawn at its place, once one has said where the cells are. On A4, a plan that is too
+large is printed in two halves, to put side by side; on A3, most hold in one.
+
+## The lists
+
+| List | What it is for |
+| --- | --- |
+| Every part, by number | To find where a part goes |
+| Every part, set by set | To take a set apart, or to build it again |
+| Every part, place by place | To know what a box holds |
+
+`12` is what there is to sort now. `12 / 30` is now, then once the sets that stay built are taken apart too.
+
+## At the printer
+
+Ask for a scale of 100 %, and no margins: each sheet says its own size. Chrome and Edge print each sheet at its size, the large ones too; other browsers
+may put all of them on the same paper. To keep a file, choose PDF as the printer.
+
+## The pictures
+
+They are drawn on your computer by `yobrix catalogue`, in grey, from the drawings of [LDraw](https://www.ldraw.org). A part without a drawing, often an
+animal or hair, has its name instead.

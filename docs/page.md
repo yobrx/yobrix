@@ -32,6 +32,7 @@ As soon as you say that a cell is put away, or move something, the plan stays as
 | **Sets** | Added by number, several at once, or by name; those that stay built are not sorted |
 | **Parts** | Each part and its places; the search at the top sorts them out |
 | **Rules** | Sorting by family, how full a cell may be, and what goes where |
+| **Labels** | What is printed, and on which faces of the boxes: see [labels and lists](labels.md) |
 
 ## Keys
 
@@ -40,6 +41,7 @@ As soon as you say that a cell is put away, or move something, the plan stays as
 | `Ctrl+Z`, `Ctrl+Shift+Z` | Undo, redo |
 | `Ctrl+S`, `Ctrl+Shift+S` | Save, save under another name |
 | `Ctrl+O` | Open a project |
+| `Ctrl+P` | See the labels, then print them; `Esc` comes back |
 | `/` | Look for a part |
 
 On a Mac, it is `⌘` in place of `Ctrl`.

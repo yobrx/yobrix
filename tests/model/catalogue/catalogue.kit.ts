@@ -1,6 +1,6 @@
 // A catalogue of a few parts, in the files of Rebrickable.
 import { gzipSync } from 'node:zlib';
-import { type Measure, type Source, buildCatalogue } from '../../../src/model/catalogue/build.ts';
+import { type DrawingOf, type Measure, type Source, buildCatalogue } from '../../../src/model/catalogue/build.ts';
 import { type ReadFile, openCatalogue } from '../../../src/model/catalogue/catalogue.ts';
 
 export const FILES: Record<Source, string> = {
@@ -18,11 +18,13 @@ export const FILES: Record<Source, string> = {
 };
 
 export const measure: Measure = (part) => (part === '3626c' ? null : [32, 16, 9.6]);
-export const madeFiles = (files = FILES) => buildCatalogue((source) => files[source], measure);
+/** The print has the drawing of its plate, and the head has none. */
+export const drawingOf: DrawingOf = (part) => ({ 3001: 'brick', 3024: 'plate', '3024pr1': 'plate' })[part];
+export const madeFiles = (files = FILES) => buildCatalogue((source) => files[source], measure, drawingOf).files;
 
 /** `asked` receives the name of each file that is read. */
 export function smallCatalogue(asked: string[] = []) {
-  const files = madeFiles();
+  const files = new Map<string, object>([...madeFiles(), ['pictures-0.json.gz', ['UExBVEU=', 'QlJJQ0s=']]]);
   const readFile: ReadFile = async (name) => {
     asked.push(name);
     return new Uint8Array(gzipSync(JSON.stringify(files.get(name))));

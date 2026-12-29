@@ -33,7 +33,10 @@ function looksOf(reader: Reader, cells: number): Partial<Container> {
     if (names) looks[name] = names;
   }
   const [top, marks] = [reader.maybe('top'), reader.maybe('marks')];
-  if (top) looks.top = { length: top.number('length', 0, LONGEST), width: top.number('width', 0, LONGEST) };
+  if (top) {
+    looks.top = { length: top.number('length', 0, LONGEST), width: top.number('width', 0, LONGEST) };
+    if (top.has('height')) looks.top.height = top.number('height', 0, LONGEST);
+  }
   if (marks) looks.marks = eachOf(marks, markOf);
   if (reader.has('layout')) looks.layout = reader.textThat('layout', (text) => spotsIn(text, cells) !== null);
   return looks;

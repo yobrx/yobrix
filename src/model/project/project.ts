@@ -3,9 +3,11 @@ import { FAMILIES, type FamilySettings } from '../families/families.ts';
 import type { OwnedSet } from '../parts/parts.ts';
 import type { Grouping } from '../plan/items.ts';
 import type { PlanSettings } from '../plan/plan.ts';
+import type { LabelSettings } from '../print/settings.ts';
 import type { Rule, RuleMatch, RuleTarget } from '../rules/rules.ts';
 import { containerOf, sizeOf } from './containers.ts';
 import { heldCellOf } from './held-cells.ts';
+import { labelSettingsOf } from './label-settings.ts';
 import { ProjectError, type Reader, readerOf } from './reader.ts';
 
 const VERSION = 1;
@@ -14,6 +16,8 @@ export interface Project extends PlanSettings {
   name: string;
   sets: OwnedSet[];
   grouping: Grouping;
+  /** What was chosen for the labels; the rest is as usual. */
+  labels?: Partial<LabelSettings>;
 }
 
 export const newProject = (name: string): Project => ({
@@ -90,6 +94,8 @@ export function readProject(text: string): Project {
   };
   const families = reader.maybe('families');
   if (families) project.families = familiesOf(families);
+  const labels = reader.maybe('labels');
+  if (labels) project.labels = labelSettingsOf(labels);
   if (reader.has('held')) project.held = reader.list('held').map(heldCellOf);
   refuseTwice(project.containers.map(({ id }) => id), 'containers');
   refuseTwice(project.rules.map(({ id }) => id), 'rules');

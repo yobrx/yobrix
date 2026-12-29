@@ -11,7 +11,7 @@ const full: Project = {
   sets: [{ number: '10-1', quantity: 2, isBuilt: true, withSpares: false }],
   containers: [
     { ...box('a', 2, 1.5, 3, size(9)), unitsAside: [2], cellsAside: ['1.2'], unitNames: { 1: 'Top' }, cellNames: { '1.1': 'Wheels' },
-      removable: true, walls: [2], joined: ['1.1'], top: { length: 9, width: 8 }, layout: '3', unitCodes: { 1: 'A' }, cellCodes: { '1.1': 'A1' },
+      removable: true, walls: [2], joined: ['1.1'], top: { length: 9, width: 8, height: 7 }, layout: '3', unitCodes: { 1: 'A' }, cellCodes: { '1.1': 'A1' },
       marks: { 1: { colour: 'blue', symbol: 'wheel', shade: 2, isPale: true } } },
     { ...box('b', 1, 2), aside: true, packedIn: { 1: { container: 'a', unit: 2 } } },
   ],
@@ -21,6 +21,7 @@ const full: Project = {
     { id: 's', on: false, kind: 'small' },
   ],
   families: { commonFrom: 25, commonUpTo: 2, common: 'a', boxes: 'b', bulk: 'b', moved: { Rock: 'bricks' } },
+  labels: { paper: 'A3', margin: 5, play: 2, withBadge: false, withQuantities: true, faces: { a: { top: 'both', floor: 'title' }, b: {} } },
 };
 
 test('a project that is written is read again as it was', () => {
@@ -47,6 +48,8 @@ test('what is wrong is told with its place', () => {
   assert.equal(fault((one) => ({ ...one, rules: [{ id: 'r', on: true, kind: 'place', match: {} }] })), 'field rules[0].target');
   assert.equal(fault((one) => ({ ...one, sets: {} })), 'field sets');
   assert.equal(fault((one) => ({ ...one, families: { commonFrom: 25, commonUpTo: 2, moved: { Rock: 'x' } } })), 'field families.moved.Rock');
+  assert.equal(fault((one) => ({ ...one, labels: { faces: { a: { top: 'x' } } } })), 'field labels.faces.a.top');
+  assert.equal(fault((one) => ({ ...one, labels: { margin: 99 } })), 'field labels.margin');
   assert.equal(fault((one) => { one.containers[0].layout = '2'; return one; }), 'field containers[0].layout');
   assert.equal(fault((one) => ({ ...one, yobrix: 2 })), 'newer yobrix');
   for (const text of ['', '[]', '{}']) assert.throws(() => readProject(text), { fault: 'json' });

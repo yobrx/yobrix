@@ -15,7 +15,8 @@ Each layer only knows those that the table names. `tests/architecture.test.ts` c
 
 | Folder | Holds |
 | --- | --- |
-| `src/model/containers` | the boxes, their units and their cells |
+| `src/model/containers` | the boxes, their units and their cells, the partitions that come out, the boxes packed in others |
+| `src/model/families` | sorting by family: `place.ts` leads, `common.ts` gives the cells, `loads.ts` cuts a family in boxes |
 | `src/model/parts` | the sets of a person, added up in parts |
 | `src/model/plan` | the plan: `plan.ts` leads, `spread.ts` fills the cells, `lots.ts` keeps a part with its versions |
 | `src/model/rules` | what goes where, as a person says it |

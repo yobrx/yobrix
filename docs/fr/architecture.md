@@ -15,7 +15,8 @@ Chaque couche ne connaît que celles que nomme le tableau. `tests/architecture.t
 
 | Dossier | Contient |
 | --- | --- |
-| `src/model/containers` | les boîtes, leurs exemplaires et leurs cases |
+| `src/model/containers` | les boîtes, leurs exemplaires et leurs cases, les cloisons qui s'enlèvent, les boîtes rangées dans d'autres |
+| `src/model/families` | le tri par famille : `place.ts` mène, `common.ts` donne les cases, `loads.ts` découpe une famille en boîtes |
 | `src/model/parts` | les sets d'une personne, additionnés en pièces |
 | `src/model/plan` | le plan : `plan.ts` mène, `spread.ts` remplit les cases, `lots.ts` garde une pièce avec ses versions |
 | `src/model/rules` | ce qui va où, comme une personne le dit |

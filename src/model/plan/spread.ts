@@ -3,7 +3,7 @@
 //
 // Two rules never bend: a piece only goes where it fits, and a part with its variants is in one cell unless none can hold it. The last lot
 // of a cell may then go past the share that was aimed at, never past what the cell holds.
-import { EPSILON, type Lot, freeIn, hasLeft, holds, litresLeft, lotFits, lotsOf, putAll, putUpTo } from './lots.ts';
+import { EPSILON, type Lot, freeIn, hasLeft, holds, leftOver, litresLeft, lotFits, lotsOf, putAll, putUpTo } from './lots.ts';
 import type { Cell, Item } from './types.ts';
 
 /** The lots passed over in a cell, being too large for what is left of it, before the next cell is tried. */
@@ -91,27 +91,10 @@ function placeRest(work: Work, keepWhole: boolean): void {
   }
 }
 
-/** What has no place, item by item, and whether it is the size or the room that is missing. */
-function leftOver({ lots, universe }: Work): Item[] {
-  const items = new Map<string, Item>();
-  for (const lot of lots.filter(hasLeft)) {
-    const item = items.get(lot.label) ?? { label: lot.label, category: lot.category, litres: 0, pieces: [] };
-    for (const { piece, left } of lot.members) {
-      if (left === 0) continue;
-      item.litres += piece.litres * left;
-      item.pieces.push({ ...piece, quantity: left });
-    }
-    if (!universe.some((cell) => lotFits(lot, cell.inside))) item.reason = 'size';
-    else item.reason ??= 'room';
-    items.set(lot.label, item);
-  }
-  return [...items.values()];
-}
-
 /** Puts the items in the cells, which it fills, and gives what has no place. */
 export function spread(items: Item[], cells: Cell[], { universe = cells, keepWhole = false }: SpreadOptions = {}): Item[] {
   const work: Work = { lots: lotsOf(items, universe), cells: [...cells].sort((a, b) => b.capacity - a.capacity), universe };
   fillEach(work);
   placeRest(work, keepWhole);
-  return leftOver(work);
+  return leftOver(work.lots, universe);
 }

@@ -47,6 +47,10 @@ export class Reader {
     return this.#check(name, (value): value is string => typeof value === 'string' && value.trim() !== '');
   }
 
+  textThat(name: string, isRight: (text: string) => boolean): string {
+    return this.#check(name, (value): value is string => typeof value === 'string' && isRight(value));
+  }
+
   number(name: string, least: number, most: number): number {
     return this.#check(name, (value): value is number => typeof value === 'number' && value >= least && value <= most);
   }
@@ -75,10 +79,15 @@ export class Reader {
       : [];
   }
 
-  names(name: string): Record<string, string> | null {
+  textByName(name: string): Record<string, string> | null {
     if (!this.has(name)) return null;
     return this.#check(name, (value): value is Record<string, string> =>
       isFields(value) && Object.values(value).every((one) => typeof one === 'string'));
+  }
+
+  /** The names of all its fields. */
+  names(): string[] {
+    return Object.keys(this.#fields);
   }
 
   inner(name: string): Reader {

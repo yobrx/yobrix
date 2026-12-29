@@ -11,6 +11,7 @@ est un petit. Le plan n'y est pas : il est refait à chaque fois. Quand un champ
 | `containers` | Voir plus bas |
 | `fill` | La part d'une case que l'on peut remplir, de 0.05 à 1 |
 | `grouping` | `category` garde les catégories ensemble ; `part` met chaque pièce au mieux |
+| `families` | Trie par famille ; absent, non : voir [trier par famille](families.md) |
 | `rules` | La première passe d'abord : voir [vos règles](plan.md#vos-règles) |
 
 ## Un contenant
@@ -23,3 +24,9 @@ est un petit. Le plan n'y est pas : il est refait à chaque fois. Quand un champ
 | `inside` | `length`, `width` et `height` : longueur, largeur et hauteur de l'intérieur d'une case, en millimètres ; null pour un sachet |
 | `aside` | Il ne sert pas pour l'instant ; `unitsAside` (`[2]`) et `cellsAside` (`["1.3"]`) le font pour une partie |
 | `unitNames`, `cellNames` | Des noms, par exemplaire (`"1"`) et par case (`"1.3"`) |
+| `unitCodes`, `cellCodes` | Ce qui s'écrit en grand sur une étiquette, quand ce n'est pas le nom : `"A"`, `"A3"` |
+| `removable`, `walls`, `joined` | Les cloisons qui s'enlèvent : voir [les cloisons](families.md#les-cloisons-qui-senlèvent) |
+| `packedIn` | Les exemplaires portés dans une autre boîte, `{ "1": { "container": "crate", "unit": 1 } }` : ils y prennent la place des pièces |
+| `top` | `length` et `width` : longueur et largeur d'un exemplaire vu de dessus, à l'extérieur |
+| `marks` | Par exemplaire, `colour` (couleur), `symbol` (symbole), `shade` (nuance, de 1 à 8) et `isPale` (fond clair) : ce qui distingue une boîte au premier coup d'œil |
+| `layout` | Où sont les cases, rangée par rangée, un point pour un trou : `6 / 6 / 2 . . 2` |

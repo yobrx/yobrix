@@ -1,5 +1,9 @@
 // The plan: which part goes in which cell. The same parts, containers and rules always give the same plan.
 import { type Container, isUsed } from '../containers/containers.ts';
+import { takenIn, unitKey } from '../containers/nesting.ts';
+import { joinedInside, spanOf } from '../containers/partitions.ts';
+import type { FamilySettings } from '../families/families.ts';
+import { placeByFamily } from '../families/place.ts';
 import { type FiguresRule, type PlaceRule, type Rule, isTarget, namedOnes, takeMatching } from '../rules/rules.ts';
 import { boxForFigures, isAboutFigures } from './figures.ts';
 import { renumber } from './numbering.ts';
@@ -14,18 +18,23 @@ export interface PlanSettings {
   fill: number;
   /** The first one comes first. */
   rules: Rule[];
+  /** Sorts by family, as a person would by hand, rather than by filling every cell to the same share. */
+  families?: FamilySettings;
 }
 
-/** Every cell that may be used, empty. */
-export function cellsOf(containers: Container[], fill: number): Cell[] {
+/** Every cell that may be used, empty. `taken`: the litres that the boxes packed in a unit take, by `unitKey`. */
+export function cellsOf(containers: Container[], fill: number, taken = new Map<string, number>()): Cell[] {
   const cells: Cell[] = [];
-  for (const container of containers) {
-    const { inside } = container;
-    const capacity = container.litres * fill;
-    for (let unit = 1; unit <= container.count; unit++)
-      for (let cell = 1; cell <= container.cells; cell++)
-        if (isUsed(container, unit, cell)) cells.push({ container: container.id, unit, cell, capacity, inside, used: 0, items: [] });
-  }
+  for (const container of containers)
+    for (let unit = 1; unit <= container.count; unit++) {
+      const litres = Math.max(0, container.litres - (taken.get(unitKey({ container: container.id, unit })) ?? 0));
+      for (let cell = 1, span = 1; cell <= container.cells; cell += span) {
+        span = spanOf(container, unit, cell);
+        if (!isUsed(container, unit, cell)) continue;
+        const inside = joinedInside(container.inside, span);
+        cells.push({ container: container.id, unit, cell, span, capacity: span * litres * fill, inside, used: 0, items: [] });
+      }
+    }
   return cells;
 }
 
@@ -62,8 +71,9 @@ function placeFigures(state: State, rule: FiguresRule): void {
     capacity: box.reduce((sum, { capacity }) => sum + capacity, 0),
     overflow: litresIn(left),
   };
-  for (const cell of box) state.reserved.add(cell);
   state.items = [...state.items.filter((item) => !figures.includes(item)), ...again(left)];
+  if (rule.isShared) return;
+  for (const cell of box) state.reserved.add(cell);
   state.free = without(state.free, box);
 }
 
@@ -113,12 +123,20 @@ function placeOthers({ items, free, reserved }: State, cells: Cell[]): Item[] {
 export function makePlan(items: Item[], settings: PlanSettings): Plan {
   const fill = Math.min(Math.max(settings.fill, 0.05), 1);
   const containers = settings.containers.filter(({ aside }) => !aside);
-  const cells = cellsOf(containers, fill);
+  const taken = takenIn(settings.containers);
+  const cells = cellsOf(containers, fill, taken);
   const state: State = { items, free: cells, reserved: new Set(), refused: [], overflows: [], figures: null, small: null };
-  for (const rule of settings.rules) follow(state, rule);
-  const unplaced = [...placeOthers(state, cells), ...state.refused];
-  const named = namedOnes(settings.rules);
+  const { families } = settings;
+  for (const rule of settings.rules) if (!families || rule.kind !== 'small') follow(state, rule);
+  const others = families ? placeByFamily(state.items, { cells, free: state.free, containers, fill, settings: families })
+    : placeOthers(state, cells);
+  const unplaced = [...others, ...state.refused];
   const { overflows, figures, small } = state;
-  renumber(cells, containers.map(({ id }) => id).filter((id) => !named.has(id)), figures);
+  if (!families) {
+    const named = namedOnes(settings.rules);
+    // A unit that carries boxes, or whose cells are not all alike, cannot be taken for another.
+    const own = new Set([...taken.keys(), ...cells.filter(({ span }) => span > 1).map(unitKey)]);
+    renumber(cells.filter((cell) => !named.has(cell.container) && !own.has(unitKey(cell))), containers.map(({ id }) => id), figures);
+  }
   return summed({ items, containers, fill, cells, unplaced, overflows, figures, small });
 }

@@ -91,3 +91,20 @@ export function putUpTo(cell: Cell, lot: Lot, room: number): number {
   }
   return done;
 }
+
+/** What has no place, item by item, and whether it is the size or the room that is missing. `universe`: every cell where it could have gone. */
+export function leftOver(lots: Lot[], universe: Cell[] = []): Item[] {
+  const items = new Map<string, Item>();
+  for (const lot of lots.filter(hasLeft)) {
+    const item = items.get(lot.label) ?? { label: lot.label, category: lot.category, litres: 0, pieces: [] };
+    for (const { piece, left } of lot.members) {
+      if (left === 0) continue;
+      item.litres += piece.litres * left;
+      item.pieces.push({ ...piece, quantity: left });
+    }
+    if (!universe.some((cell) => lotFits(lot, cell.inside))) item.reason = 'size';
+    else item.reason ??= 'room';
+    items.set(lot.label, item);
+  }
+  return [...items.values()];
+}

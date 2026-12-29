@@ -4,7 +4,7 @@ import { fits, hasLeft, lotsOf, putUpTo } from '../../../src/model/plan/lots.ts'
 import type { Cell } from '../../../src/model/plan/types.ts';
 import { item, piece, size } from './plan.kit.ts';
 
-const cell = (capacity: number): Cell => ({ container: 'c', unit: 1, cell: 1, capacity, inside: null, used: 0, items: [] });
+const cell = (capacity: number): Cell => ({ container: 'c', unit: 1, cell: 1, span: 1, capacity, inside: null, used: 0, items: [] });
 
 test('a piece may be turned to go in, and what is not known limits nothing', () => {
   assert.ok(fits({ size: size(10, 50, 20) }, size(50, 10, 20)));

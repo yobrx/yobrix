@@ -1,9 +1,10 @@
 // A project: the sets of a person, their containers and their rules, in a file they open and save. The plan is not in it: it is made again.
-import { type Container, type Size, cellKey } from '../containers/containers.ts';
+import { FAMILIES, type FamilySettings } from '../families/families.ts';
 import type { OwnedSet } from '../parts/parts.ts';
 import type { Grouping } from '../plan/items.ts';
 import type { PlanSettings } from '../plan/plan.ts';
 import type { Rule, RuleMatch, RuleTarget } from '../rules/rules.ts';
+import { containerOf, sizeOf } from './containers.ts';
 import { ProjectError, type Reader, readerOf } from './reader.ts';
 
 const VERSION = 1;
@@ -23,38 +24,12 @@ export const newProject = (name: string): Project => ({
   rules: [{ id: 'figures', on: false, kind: 'figures', container: null }, { id: 'small', on: true, kind: 'small' }],
 });
 
-const sizeOf = (reader: Reader): Size =>
-  ({ length: reader.number('length', 0, 5000), width: reader.number('width', 0, 5000), height: reader.number('height', 0, 5000) });
-
 const setOf = (reader: Reader): OwnedSet => ({
   number: reader.text('number'),
   quantity: reader.whole('quantity', 1, 1000),
   isBuilt: reader.truth('isBuilt'),
   withSpares: reader.truth('withSpares'),
 });
-
-function containerOf(reader: Reader): Container {
-  const [count, cells] = [reader.whole('count', 0, 1000), reader.whole('cells', 1, 500)];
-  const inside = reader.maybe('inside');
-  const container: Container = {
-    id: reader.text('id'),
-    name: reader.text('name'),
-    count,
-    cells,
-    litres: reader.number('litres', 0, 10_000),
-    inside: inside && sizeOf(inside),
-  };
-  if (reader.truth('aside')) container.aside = true;
-  const unitsAside = reader.wholes('unitsAside');
-  if (unitsAside.length) container.unitsAside = unitsAside;
-  const cellsAside = reader.texts('cellsAside');
-  if (cellsAside.length) container.cellsAside = cellsAside;
-  const unitNames = reader.names('unitNames');
-  if (unitNames) container.unitNames = unitNames;
-  const cellNames = reader.names('cellNames');
-  if (cellNames) container.cellNames = cellNames;
-  return container;
-}
 
 function matchOf(reader: Reader): RuleMatch {
   const within = reader.maybe('within');
@@ -73,7 +48,10 @@ function ruleOf(reader: Reader): Rule {
   const base = { id: reader.text('id'), on: reader.truth('on') };
   const kind = reader.oneOf('kind', ['place', 'figures', 'small']);
   if (kind === 'small') return { ...base, kind };
-  if (kind === 'figures') return { ...base, kind, container: reader.has('container') ? reader.text('container') : null };
+  if (kind === 'figures') {
+    const container = reader.has('container') ? reader.text('container') : null;
+    return reader.truth('isShared') ? { ...base, kind, container, isShared: true } : { ...base, kind, container };
+  }
   return {
     ...base,
     kind,
@@ -82,6 +60,14 @@ function ruleOf(reader: Reader): Rule {
     only: reader.truth('only'),
     reserve: reader.truth('reserve'),
   };
+}
+
+function familiesOf(reader: Reader): FamilySettings {
+  const families: FamilySettings = { commonFrom: reader.whole('commonFrom', 2, 10_000), commonUpTo: reader.number('commonUpTo', 0, 10_000) };
+  for (const role of ['common', 'boxes', 'bulk'] as const) if (reader.has(role)) families[role] = reader.text(role);
+  const moved = reader.maybe('moved');
+  if (moved) families.moved = Object.fromEntries(moved.names().map((category) => [category, moved.oneOf(category, [...FAMILIES])]));
+  return families;
 }
 
 function refuseTwice(ids: string[], where: string): void {
@@ -101,19 +87,11 @@ export function readProject(text: string): Project {
     grouping: reader.oneOf('grouping', ['category', 'part']),
     rules: reader.list('rules').map(ruleOf),
   };
+  const families = reader.maybe('families');
+  if (families) project.families = familiesOf(families);
   refuseTwice(project.containers.map(({ id }) => id), 'containers');
   refuseTwice(project.rules.map(({ id }) => id), 'rules');
   return project;
 }
 
 export const writeProject = (project: Project): string => `${JSON.stringify({ yobrix: VERSION, ...project }, null, 2)}\n`;
-
-/** The name of a unit: the one it was given, else that of its container and its number. */
-export function unitName({ name, count, unitNames }: Container, unit: number): string {
-  return unitNames?.[unit] || (count > 1 ? `${name} ${unit}` : name);
-}
-
-/** The name of a cell within its unit: the one it was given, else its number. Empty when the unit is a plain box. */
-export function cellName({ cells, cellNames }: Container, unit: number, cell: number): string {
-  return cellNames?.[cellKey(unit, cell)] || (cells > 1 ? String(cell) : '');
-}

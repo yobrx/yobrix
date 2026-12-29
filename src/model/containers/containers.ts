@@ -1,10 +1,17 @@
 // The containers of a person: boxes, cases with cells, bags. A container is a kind of box, of which there are `count` units, all alike.
+import type { Mark } from './marks.ts';
 
 /** Millimetres, in any order: only the three values sorted count. */
 export interface Size {
   length: number;
   width: number;
   height: number;
+}
+
+/** A unit of a container. */
+export interface UnitPlace {
+  container: string;
+  unit: number;
 }
 
 export interface Container {
@@ -28,6 +35,23 @@ export interface Container {
   unitNames?: Record<string, string>;
   /** The names given to the cells, as `unit.cell`. */
   cellNames?: Record<string, string>;
+  /** What is written large on a label, when it is not the name: "A", or "B3" for a cell. */
+  unitCodes?: Record<string, string>;
+  cellCodes?: Record<string, string>;
+  /** The partitions between the cells come out, so that two of them, or three, make one. */
+  removable?: boolean;
+  /** The cells that a wall follows, which never comes out. */
+  walls?: number[];
+  /** The cells whose partition with the next one is out, as `unit.cell`. */
+  joined?: string[];
+  /** The units that are packed in another box, by number. */
+  packedIn?: Record<string, UnitPlace>;
+  /** The top of a unit, from outside: what a label covers. */
+  top?: Pick<Size, 'length' | 'width'>;
+  /** By number of unit. */
+  marks?: Record<string, Mark>;
+  /** Where the cells are, seen from above: see `spotsIn`. */
+  layout?: string;
 }
 
 export const cellKey = (unit: number, cell: number): string => `${unit}.${cell}`;

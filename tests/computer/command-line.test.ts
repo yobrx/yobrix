@@ -59,6 +59,17 @@ test('a project is written, planned, and tells where a part goes', async () => {
   await assert.rejects(said('where', project, 'none', '--catalogue', catalogue), /does not know part none/);
 });
 
+test('sorted by family, a plan tells the partitions to take out and the boxes it takes', async () => {
+  const mine = JSON.parse(readFileSync(project, 'utf8'));
+  mine.families = { commonFrom: 2, commonUpTo: 0 };
+  mine.containers.push({ id: 't', name: 'Tray', count: 1, cells: 4, litres: 0.03, removable: true });
+  const file = path.join(folder, 'families.yobrix.json');
+  writeFileSync(file, JSON.stringify(mine));
+  const { text } = await said('plan', file, '--catalogue', catalogue);
+  assert.match(text, /To mix nothing: .*1 × Tray \(you have 1\)/);
+  assert.match(text, /Partitions to take out, after: Tray, cell 1/);
+});
+
 test('what cannot be done is said in plain words', async () => {
   await assert.rejects(said('plan', project, '--catalogue', folder), /There is no catalogue/);
   await assert.rejects(said('plan', path.join(folder, 'none')), /cannot be read/);

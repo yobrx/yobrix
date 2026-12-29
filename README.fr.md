@@ -12,6 +12,7 @@ ou dans votre application, sans serveur et sans compte.
 - **Tous vos sets à la fois** : leurs pièces s'additionnent, avec celles de leurs figurines, et sans les sets qui restent montés.
 - **Il sait si une pièce entre** : 38 785 pièces ont leur taille, et aucune n'est jamais mise là où elle ne rentre pas.
 - **Une pièce est à un seul endroit** : avec ses versions imprimées, sauf si aucune case ne peut toutes les contenir.
+- **Par famille, si vous voulez** : les plaques avec les plaques, une case pour chaque pièce courante, et les cloisons à enlever : voir [trier par famille](docs/fr/families.md).
 - **Vos règles d'abord** : cette catégorie dans cette boîte, les figurines ensemble, les plus petites pièces dans les plus petites cases.
 - **Ce qui manque est dit** : combien de boîtes acheter, et quelles pièces n'ont pas de place.
 - **À vous** : un projet est un fichier que vous gardez. Rien ne quitte votre ordinateur.
@@ -51,8 +52,8 @@ Il tourne dans une page comme dans Node, et n'amène aucun autre paquet.
 
 ## La suite
 
-1. Les familles de pièces, et les cloisons que l'on enlève entre deux cases.
-2. La page : boîtes et cases avec leurs couleurs et leurs symboles, déplacées à la souris, annulées et refaites.
+1. La page : boîtes et cases avec leurs couleurs et leurs symboles, déplacées à la souris, annulées et refaites.
+2. Ce qui est déjà rangé reste à sa place, et des boîtes nommées d'après leur contenu.
 3. Les étiquettes, les plans des boîtes et les listes, prêts à imprimer.
 4. Chaque morceau seul dans n'importe quelle page, des skills et MCP.
 

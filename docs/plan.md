@@ -11,6 +11,8 @@ is drawn at random, and the language changes nothing.
 
 ## The steps
 
+With `families`, steps 2 to 4 are others: see [sorting by family](families.md).
+
 1. The rules, in their order. Each one takes its parts and its cells before the next.
 2. The rest is spread: every cell is filled to the same share, the largest categories in the largest cells, a category in cells that follow each other.
 3. What found no room is tried again in every cell that no rule keeps.
@@ -24,7 +26,7 @@ is drawn at random, and the language changes nothing.
 | Kind | What it does |
 | --- | --- |
 | `place` | Parts of a category, of a number, with a word in their name or that hold in a size go to a container, or to some of its units and cells |
-| `figures` | The heads, the bodies, the hair and the tools of figures go together in one unit |
+| `figures` | The heads, the bodies, the hair and the tools of figures go together in one unit; with `isShared`, other parts may go in the room they leave |
 | `small` | The smallest parts, whatever their category, go to the smallest cells |
 
 With `only`, what does not fit in the place of a rule goes nowhere else. With `reserve`, nothing else goes in that place.

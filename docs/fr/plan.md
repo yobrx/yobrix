@@ -11,6 +11,8 @@ plan : rien n'est tiré au hasard, et la langue n'y change rien.
 
 ## Les étapes
 
+Avec `families`, les étapes 2 à 4 sont autres : voir [trier par famille](families.md).
+
 1. Les règles, dans leur ordre. Chacune prend ses pièces et ses cases avant la suivante.
 2. Le reste est réparti : chaque case est remplie au même taux, les plus grandes catégories dans les plus grandes cases, une catégorie dans des cases qui se suivent.
 3. Ce qui n'a pas trouvé de place est essayé de nouveau dans toutes les cases qu'aucune règle ne garde.
@@ -24,7 +26,7 @@ plan : rien n'est tiré au hasard, et la langue n'y change rien.
 | Sorte | Ce qu'elle fait |
 | --- | --- |
 | `place` | Les pièces d'une catégorie, d'un numéro, avec un mot dans leur nom ou qui tiennent dans une taille vont dans un contenant, ou dans certains de ses exemplaires et de ses cases |
-| `figures` | Les têtes, les corps, les cheveux et les outils des figurines vont ensemble dans un seul exemplaire |
+| `figures` | Les têtes, les corps, les cheveux et les outils des figurines vont ensemble dans un seul exemplaire ; avec `isShared`, d'autres pièces peuvent prendre la place qui reste |
 | `small` | Les plus petites pièces, quelle que soit leur catégorie, vont dans les plus petites cases |
 
 Avec `only`, ce qui ne tient pas à la place d'une règle ne va nulle part ailleurs. Avec `reserve`, rien d'autre ne va à cette place.

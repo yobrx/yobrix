@@ -34,6 +34,8 @@ export interface Cell {
   unit: number;
   /** From 1. */
   cell: number;
+  /** How many cells it is made of, this one and those after it: more than 1 when their partitions are out, or are to take out. */
+  span: number;
   /** What may be put in it, in litres, once the share to fill is counted. */
   capacity: number;
   inside: Size | null;
@@ -41,7 +43,7 @@ export interface Cell {
   items: Item[];
 }
 
-/** The unit kept for the figures. `overflow`: the litres that did not fit in it and are elsewhere. */
+/** The unit where the figures are. `overflow`: the litres that did not fit in it and are elsewhere. */
 export interface FigureBox {
   container: string;
   unit: number;

@@ -36,8 +36,8 @@ export interface PlaceRule extends Base {
   reserve: boolean;
 }
 
-/** `container`: null for the smallest one that holds them. */
-export type FiguresRule = Base & { kind: 'figures'; container: string | null };
+/** `container`: null for the smallest one that holds them. `isShared`: other parts may go in the room they leave. */
+export type FiguresRule = Base & { kind: 'figures'; container: string | null; isShared?: boolean };
 export type SmallRule = Base & { kind: 'small' };
 export type Rule = PlaceRule | FiguresRule | SmallRule;
 

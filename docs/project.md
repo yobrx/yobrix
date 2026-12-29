@@ -11,6 +11,7 @@ small one. The plan is not in it: it is made again each time. When a field is wr
 | `containers` | See below |
 | `fill` | How much of a cell may be filled, from 0.05 to 1 |
 | `grouping` | `category` keeps categories together; `part` puts each part where it is best |
+| `families` | Sorts by family; left out, it does not: see [sorting by family](families.md) |
 | `rules` | The first one comes first: see [your rules](plan.md#your-rules) |
 
 ## A container
@@ -23,3 +24,9 @@ small one. The plan is not in it: it is made again each time. When a field is wr
 | `inside` | `length`, `width` and `height` of the inside of a cell, in millimetres; null for a bag |
 | `aside` | It is not used for now; `unitsAside` (`[2]`) and `cellsAside` (`["1.3"]`) do so for some of it |
 | `unitNames`, `cellNames` | Names, by unit (`"1"`) and by cell (`"1.3"`) |
+| `unitCodes`, `cellCodes` | What is written large on a label, when it is not the name: `"A"`, `"A3"` |
+| `removable`, `walls`, `joined` | The partitions that come out: see [partitions](families.md#partitions-that-come-out) |
+| `packedIn` | The units carried in another box, `{ "1": { "container": "crate", "unit": 1 } }`: they take their room from the parts there |
+| `top` | `length` and `width` of a unit seen from above, from outside |
+| `marks` | By unit, `colour`, `symbol`, `shade` from 1 to 8 and `isPale`: what tells a box from another at a glance |
+| `layout` | Where the cells are, row by row, a dot for a hole: `6 / 6 / 2 . . 2` |

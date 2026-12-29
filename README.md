@@ -12,6 +12,7 @@ own, or inside your application, with no server and no account.
 - **All your sets at once**: their parts are added up, with those of their figures, and without the sets that stay built.
 - **It knows whether a part fits**: 38 785 parts have their size, and none is ever put where it does not go in.
 - **A part is in one place**: with its printed versions, unless no cell can hold them all.
+- **By family, if you like**: plates with plates, a cell for each common part, and the partitions to take out: see [sorting by family](docs/families.md).
 - **Your rules first**: this category in that box, the figures together, the smallest parts in the smallest cells.
 - **What is missing is told**: how many boxes to buy, and which parts have no room.
 - **Yours**: a project is a file that you keep. Nothing leaves your computer.
@@ -51,8 +52,8 @@ It runs in a page as in Node, and takes no other package with it.
 
 ## What comes next
 
-1. Families of parts, and walls that one takes out between two cells.
-2. The page: boxes and cells with their colours and symbols, moved with the mouse, undone and redone.
+1. The page: boxes and cells with their colours and symbols, moved with the mouse, undone and redone.
+2. What is already put away stays where it is, and boxes named after what is in them.
 3. Labels, plans of the boxes and lists, ready to print.
 4. Each piece alone in any page, skills and MCP.
 

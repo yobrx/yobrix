@@ -42,6 +42,7 @@ each box inside, even when it holds no loose part.
 | Every part, set by set | To take a set apart, or to build it again |
 | Every part, place by place | To know what a box holds |
 | Every part, in pictures | To sort with it in hand, before you stick any label |
+| Decision tree | A part in the hand, and you do not know its box: answer the questions, on its shape then its size, until you get there |
 
 `12` is what there is to sort now. `12 / 30` is now, then once the sets that stay built are taken apart too.
 

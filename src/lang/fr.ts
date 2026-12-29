@@ -1,8 +1,10 @@
 import type { Words } from './en.ts';
 import { names } from './names/fr.ts';
+import { tree } from './tree/fr.ts';
 
 export const fr: Words = {
   ...names,
+  ...tree,
   'usage': `yobrix catalogue [--to dossier] [--from dossier]
     fabrique le catalogue des sets et des pièces, avec les fichiers de Rebrickable et de LDraw
 yobrix plan <projet> [--catalogue dossier]
@@ -264,6 +266,7 @@ La langue suit celle de l'ordinateur ; YOBRIX_LANG=fr ou en la fixe.`,
   'print.byPlace': 'Toutes les pièces, endroit par endroit',
   'print.inPictures': 'Toutes les pièces, en images',
   'print.picturesTold': 'ce qui va à chaque endroit, le plus nombreux d’abord',
+  'print.tree': 'Arbre de décision : où va cette pièce ?',
   'print.back': 'Retour',
   'print.go': 'Imprimer',
   'print.advice': 'Dans la fenêtre d\'impression : échelle 100 %, sans marges.',

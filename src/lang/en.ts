@@ -1,8 +1,10 @@
 // The words of YoBriX in English. The other languages have the same keys and the same places to fill: tests/i18n/words.test.ts checks it.
 import { names } from './names/en.ts';
+import { tree } from './tree/en.ts';
 
 export const en = {
   ...names,
+  ...tree,
   'usage': `yobrix catalogue [--to folder] [--from folder]
     makes the catalogue of sets and parts, from the files of Rebrickable and LDraw
 yobrix plan <project> [--catalogue folder]
@@ -264,6 +266,7 @@ The language follows the computer; YOBRIX_LANG=fr or en sets it.`,
   'print.byPlace': 'Every part, place by place',
   'print.inPictures': 'Every part, in pictures',
   'print.picturesTold': 'what goes in each place, what there is the most of first',
+  'print.tree': 'Decision tree: where does this part go?',
   'print.back': 'Back',
   'print.go': 'Print',
   'print.advice': 'In the window of the printer: scale 100 %, and no margins.',

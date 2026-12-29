@@ -5,6 +5,7 @@ import type { Placed } from './contents.ts';
 export interface Tile {
   number: string;
   name: string;
+  category: string;
   quantity: number;
   /** How many of them are to sort now. */
   now: number;
@@ -30,6 +31,7 @@ function merged(same: Placed[]): Tile {
   return {
     number: same.length > 1 ? number : same[0].part,
     name: ordered[0].name,
+    category: ordered[0].category,
     quantity: countOf(same),
     now: same.reduce((sum, { now }) => sum + now, 0),
     pictures: [...ordered, ...others].map(({ part }) => part),

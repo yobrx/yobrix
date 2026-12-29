@@ -53,6 +53,7 @@ and say to print at 100 %, without margins:
 - `http://localhost:4730/?print=labels`: a label for each cell, with a picture of each part;
 - `?print=byNumber`, `?print=bySet`, `?print=byPlace`: the lists.
 - `?print=inPictures`: every part in pictures, place after place, to sort before any label is stuck.
+- `?print=tree`: the decision tree, from a part in the hand to its box, by questions on its shape and its size.
 
 What is on the labels, and on which sides of the boxes, is chosen in the panel **Labels** of the page. For a spreadsheet:
 `$YOBRIX list shelf.yobrix.json --by place > list.csv` (`number`, `set` or `place`).

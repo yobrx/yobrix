@@ -2,6 +2,10 @@
 
 Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent. *[In English](CHANGELOG.md)*
 
+## 0.12.0, 2026-12-29
+
+- **Un arbre de décision** (**Arbre de décision : où va cette pièce ?**, dans le panneau **Étiquettes**) : une pièce en main, on répond à des questions courtes, « Elle est plate, avec des tenons dessus ? », puis à sa taille, « 1×8 à 1×16 », jusqu'à sa boîte. Il est fait d'après votre plan, et le suit quand il change. Ce que vous avez de plus nombreux à ranger est demandé d'abord, et la plus grande pièce est toujours montrée, avec sa taille.
+
 ## 0.11.0, 2026-12-29
 
 - **Une liste en images** (**Toutes les pièces, en images**, dans le panneau **Étiquettes**) : ce qui va à chaque endroit, dessiné comme sur les étiquettes, un endroit après l'autre sur des feuilles ordinaires. Pour ranger d'abord, et coller les étiquettes une fois que tout a trouvé sa place. Une boîte qui en contient d'autres dit lesquelles.

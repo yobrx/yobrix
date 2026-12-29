@@ -2,6 +2,10 @@
 
 Each version, the last one first, in the words of those who use it. *[En français](CHANGELOG.fr.md)*
 
+## 0.12.0, 2026-12-29
+
+- **A decision tree** (**Decision tree: where does this part go?**, in the panel **Labels**): with a part in the hand, one answers short questions, "Is it flat, with studs on top?", then its size, "1×8 to 1×16", until its box. It is made from your plan, and follows it when it changes. What you have the most of to sort is asked first, and the largest part is always shown, with its size.
+
 ## 0.11.0, 2026-12-29
 
 - **A list in pictures** (**Every part, in pictures**, in the panel **Labels**): what goes in each place, drawn as on the labels, one place after another on ordinary sheets. To sort first, and stick the labels once all has found its place. A box that holds others says which.

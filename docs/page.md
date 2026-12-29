@@ -5,6 +5,8 @@ be put on any site: when there is no catalogue beside it, in `catalogue/`, the p
 
 At the top the menus and the tools, in the middle your boxes with their cells, at the bottom the panels.
 
+![The page in the dark](images/dark.webp)
+
 ## What one does with the mouse
 
 | Gesture | What it does |

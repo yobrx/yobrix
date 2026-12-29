@@ -30,7 +30,7 @@ ask the person first, then `$YOBRIX catalogue`.
 3. Copy the file before the first change of a session, and say where: `do` has no undo. The server and the page do.
 4. Change, then read `after`: `withoutRoom.pieces` is to be 0, or the person is to know.
 
-- **New sets**: `add_sets`, then say which boxes receive something, by the names written on them.
+- **New sets**: `add_sets`, then say which boxes receive something, by their names: `boxesThatReceivePieces`, also with `onlyTry`.
 - **More boxes**: `change_box` with `onlyTry` for each choice, and compare `after`.
 - **Names**: `read_cells` of one box, then `name_places`. Two or three plain words that a child reads: "Small plates", not "Plates, misc. 1-2 studs".
   Keep the names that the person gave. A colour and a symbol help those who do not read yet.

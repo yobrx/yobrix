@@ -14,6 +14,8 @@ every cell is filled to the same share: see [how a plan is made](plan.md).
 | `common`, `boxes`, `bulk` | The container of the common parts, that of the families, that of the large parts. Those not named are chosen |
 | `moved` | The categories you put in another family: `{ "Rock": "bricks" }` |
 
+![The rules of the page, with the sorting by family](images/rules.webp)
+
 ## The steps
 
 1. Your rules, in their order. The rule `small` is passed over: the smallest cells are for the common parts.

@@ -3,6 +3,8 @@
 Claude, or any assistant that speaks the Model Context Protocol (MCP), can read a project and change it, while you watch the boxes in the page. The same tools
 work in a terminal.
 
+![An assistant names a box and swaps two cells: the page shows it at once](images/with-an-assistant.gif)
+
 ## The page and the assistant on one file
 
 ```bash
@@ -45,8 +47,12 @@ change back: keep a copy.
 
 ## The skills
 
-This repository is also a plugin of Claude Code, with two skills: `sort-bricks`, to sort, name and print, and `embed-yobrix`, to put a piece in a page. From
-a copy of it:
+This repository is also a plugin of Claude Code, with two skills: `sort-bricks`, to sort, name and print, and `embed-yobrix`, to put a piece in a page. In
+Claude Code, then from a copy of it:
+
+```text
+/plugin install yobrix --marketplace yobrx/yobrix
+```
 
 ```bash
 claude --plugin-dir /path/to/yobrix

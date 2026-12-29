@@ -2,6 +2,12 @@
 
 Each version, the last one first, in the words of those who use it. *[En français](CHANGELOG.fr.md)*
 
+## 0.6.0, 2026-12-29
+
+- **To be seen**: pictures and films of the page in the README and the documentation, and the project they show, [the playroom](examples/playroom.yobrix.json), with its names, colours and symbols.
+- An assistant is told which boxes receive pieces, and how many, when a set is added.
+- `yobrix plan … | head` no longer ends with an error, and the search counts without a wrong plural.
+
 ## 0.5.0, 2026-12-29
 
 - **With an assistant**: Claude, or any other that speaks MCP, finds a part, adds sets, names the boxes and moves parts. It only reads, unless you say otherwise, and **Undo** takes back what it did.

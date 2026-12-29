@@ -2,26 +2,41 @@
 
 # YoBriX
 
-**Where does each brick go?** Give YoBriX your sets and your boxes: it says which part goes in which cell, and always finds the same answer. On its
-own, or inside your application, with no server and no account.
+**Where does each brick go?** Give YoBriX your sets and your boxes: it says which part goes in which cell, prints the labels, and always finds the same
+answer. In the browser, with no server and no account; on its own, or inside your application, whole or in pieces.
+
+[![Check](https://github.com/yobrx/yobrix/actions/workflows/check.yml/badge.svg)](https://github.com/yobrx/yobrix/actions/workflows/check.yml)
 
 *[En français](README.fr.md)* · [What changed](CHANGELOG.md) · [Documentation](docs/README.md)
 
-> **At its beginnings.** It sorts, prints, goes in other pages and works with an assistant. Boxes named after what is in them are what comes next.
+![Two cases, one of plates and tiles and one of bricks, each cell with its name, and under them the parts of one cell](docs/images/page.webp)
+
+A flower is in one's hand: its name is enough to see its cell.
+
+![“flower” is typed: two cells stay lit, and a press on one shows what it holds](docs/images/find-a-part.gif)
 
 - **All your sets at once**: their parts are added up, with those of their figures, and without the sets that stay built.
 - **It knows whether a part fits**: 38 785 parts have their size, and none is ever put where it does not go in.
 - **A part is in one place**: with its printed versions, unless no cell can hold them all.
 - **By family, if you like**: plates with plates, a cell for each common part, and the partitions to take out: see [sorting by family](docs/families.md).
-- **You have the last word**: move a cell or some parts with the mouse, undo, redo. What is put away stays where it is: see [the page](docs/page.md).
 - **Your rules first**: this category in that box, the figures together, the smallest parts in the smallest cells.
-- **Labels to print**: for the bottom, the top or any side of a box, with a picture of each part, the plan of the cells, and lists by part, by set and by place: see [labels and lists](docs/labels.md).
-- **With an assistant**: ask Claude in your own words where a part goes or what a new set changes, and see the boxes change: see [with an assistant](docs/assistants.md).
-- **In your own site**: the boxes, the search or the labels alone, by one file or a tag: see [in another page](docs/embedding.md).
 - **What is missing is told**: how many boxes to buy, and which parts have no room.
 - **Yours**: a project is a file that you keep. Nothing leaves your computer.
 
 It speaks English and French.
+
+## A look at it
+
+| | |
+| --- | --- |
+| ![A cell is taken with the mouse and let go on another: they change places, then “Undo” takes it back](docs/images/move-by-hand.gif) **You have the last word**: cells and parts are moved with the mouse, and what is put away stays where it is: see [the page](docs/page.md) | ![An assistant names a box and swaps two cells: the page shows it at once, and “Undo” takes it back](docs/images/with-an-assistant.gif) **With an assistant**: ask Claude in your own words, and see the boxes change: see [with an assistant](docs/assistants.md) |
+| ![Labels ready to be cut, each with the name of a box and a picture of each of its parts](docs/images/labels.webp) **Labels**, with a picture of each part, for any side of a box: see [labels and lists](docs/labels.md) | ![The plan of a case, each cell at its place with its part](docs/images/lid.webp) **The plan of a box**, for its top or under its lid, with a colour and a symbol for those who do not read yet |
+
+<p>
+<img src="docs/images/phone-boxes.webp" width="220" alt="The boxes on a phone">
+<img src="docs/images/phone-search.webp" width="220" alt="A part is looked for on a phone: two cells stay lit">
+<img src="docs/images/phone-sets.webp" width="220" alt="The sets on a phone">
+</p>
 
 ## Starting
 
@@ -33,7 +48,7 @@ npm run yobrix -- catalogue
 npm start
 ```
 
-The page is then at `http://localhost:4730`; [examples/shelf.yobrix.json](examples/shelf.yobrix.json) is a project to open there. The same in a terminal:
+The page is then at `http://localhost:4730`; [examples/playroom.yobrix.json](examples/playroom.yobrix.json), the project of these pictures, is one to open there. The same in a terminal:
 
 ```bash
 npm run yobrix -- plan examples/shelf.yobrix.json

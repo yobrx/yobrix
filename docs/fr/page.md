@@ -5,6 +5,8 @@
 
 En haut les menus et les outils, au milieu vos boîtes avec leurs cases, en bas les panneaux.
 
+![La page en sombre](images/dark.webp)
+
 ## Ce qui se fait à la souris
 
 | Geste | Ce qu'il fait |

@@ -68,6 +68,8 @@ test('a change that is only tried says what it would do, and does nothing', asyn
   assert.equal(tried.project, null);
   assert.deepEqual(made.project?.sets.map(({ number }) => number), ['10-1', '20-1']);
   assert.deepEqual({ ...tried.told, changed: true, onlyTried: undefined }, { ...made.told, onlyTried: undefined });
+  const { boxesThatReceivePieces: boxes } = tried.told as { boxesThatReceivePieces: { at: string; pieces: number }[] };
+  assert.ok(boxes.length && boxes.every(({ at, pieces }) => /^(crate|tray)#\d$/.test(at) && pieces > 0));
   assert.deepEqual((await use('change_set', { number: '10', quantity: 1 })), { told: { changed: false }, project: null });
 });
 

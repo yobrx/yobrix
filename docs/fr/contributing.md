@@ -21,6 +21,11 @@ elle, 4 blocs l'un dans l'autre, 6 paramètres, pas 60 mots écrits deux fois, r
 Des gens impriment des étiquettes d'après un plan. Quand le moteur change, les plans d'avant doivent rester les mêmes, au dernier chiffre près, sauf si
 les changer est le but : c'est alors dit dans la liste des changements.
 
+## Les images
+
+`npm run build`, puis `npm run pictures` les reprend toutes, et filme les gestes, dans les deux langues, dans la page telle qu'elle est ; avec des noms, celles-là
+seulement. Leur projet est `examples/playroom.yobrix.json` : jamais le sien. Il faut Chrome, ffmpeg et le catalogue. Regardez chacune avant de la donner.
+
 ## Vérifier
 
 ```bash

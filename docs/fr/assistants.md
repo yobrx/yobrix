@@ -3,6 +3,8 @@
 Claude, ou tout assistant qui parle le Model Context Protocol (MCP), peut lire un projet et le changer, pendant que vous regardez les boîtes dans la page. Les
 mêmes outils marchent dans un terminal.
 
+![Un assistant nomme une boîte et échange deux cases : la page le montre aussitôt](images/with-an-assistant.gif)
+
 ## La page et l'assistant sur un seul fichier
 
 ```bash
@@ -46,7 +48,11 @@ npm run yobrix -- list my-bricks.yobrix.json --by place
 ## Les skills
 
 Ce dépôt est aussi un plugin de Claude Code, avec deux skills : `sort-bricks`, pour trier, nommer et imprimer, et `embed-yobrix`, pour mettre un morceau dans
-une page. Depuis une copie :
+une page. Dans Claude Code, puis depuis une copie :
+
+```text
+/plugin install yobrix --marketplace yobrx/yobrix
+```
 
 ```bash
 claude --plugin-dir /path/to/yobrix

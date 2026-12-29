@@ -27,6 +27,8 @@ one sets. Under a label that does not go at the bottom, a line says where it goe
 On the top of a box with cells, and under its lid, each cell is drawn at its place, once one has said where the cells are. On A4, a plan that is too
 large is printed in two halves, to put side by side; on A3, most hold in one.
 
+![The plan of a case, each cell at its place](images/lid.webp)
+
 ## The lists
 
 | List | What it is for |
@@ -36,6 +38,8 @@ large is printed in two halves, to put side by side; on A3, most hold in one.
 | Every part, place by place | To know what a box holds |
 
 `12` is what there is to sort now. `12 / 30` is now, then once the sets that stay built are taken apart too.
+
+![Every part, place by place](images/list.webp)
 
 ## At the printer
 

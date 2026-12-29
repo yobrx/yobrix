@@ -4,7 +4,7 @@ import type { Catalogue } from '../model/catalogue/catalogue.ts';
 import { CHANGING } from './changing.ts';
 import { wrongIn, yes } from './fields.ts';
 import { READING } from './reading.ts';
-import { Impossible, cellSaid, changesBetween, partsSaid, sceneOf, summaryOf } from './scene.ts';
+import { Impossible, cellSaid, changesBetween, partsSaid, receivingBetween, sceneOf, summaryOf } from './scene.ts';
 import type { Tool } from './tool.ts';
 
 export { Impossible };
@@ -53,7 +53,7 @@ export async function useTool(project: Project, catalogue: Catalogue, name: stri
   return {
     told: {
       changed: !isTried, ...(isTried && { onlyTried: true }), before: summaryOf(before), after: summaryOf(after),
-      cellsThatHoldSomethingElse: cells.length,
+      boxesThatReceivePieces: receivingBetween(before, after), cellsThatHoldSomethingElse: cells.length,
       cells: cells.slice(0, MOST).map((cell) => ({
         ...cellSaid(after, cell), parts: partsSaid(cell).map(({ number, quantity }) => `${quantity} × ${number}`),
       })),

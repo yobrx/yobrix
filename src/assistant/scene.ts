@@ -11,7 +11,7 @@ import { makePlan } from '../model/plan/plan.ts';
 import type { Cell, Plan } from '../model/plan/types.ts';
 import { cellAt, piecesIn } from '../model/project/moves.ts';
 import type { Project } from '../model/project/project.ts';
-import { cellLabel } from '../told/labels.ts';
+import { cellLabel, unitLabel } from '../told/labels.ts';
 
 export interface Scene {
   project: Project;
@@ -91,4 +91,26 @@ export function changesBetween(before: Scene, after: Scene): Cell[] {
   const were = contentOf(before.plan);
   const are = contentOf(after.plan);
   return cellsInOrder(after.plan).filter((cell) => (were.get(placeKey(cell)) ?? '') !== are.get(placeKey(cell)));
+}
+
+/** How many of each part each box has, whichever of its cells they are in. */
+function unitsOf({ cells }: Plan): Map<string, Map<string, number>> {
+  const units = new Map<string, Map<string, number>>();
+  for (const cell of cells) {
+    const key = `${cell.container}#${cell.unit}`;
+    const own = units.get(key) ?? new Map<string, number>();
+    for (const { part, quantity } of piecesIn(cell)) own.set(part, (own.get(part) ?? 0) + quantity);
+    units.set(key, own);
+  }
+  return units;
+}
+
+/** The boxes where a change brings pieces, and how many: what someone has to open. */
+export function receivingBetween(before: Scene, after: Scene) {
+  const were = unitsOf(before.plan);
+  return [...unitsOf(after.plan)].map(([at, parts]) => {
+    const { box, unit } = placeIn(after.project, at);
+    const pieces = [...parts].reduce((sum, [part, quantity]) => sum + Math.max(0, quantity - (were.get(at)?.get(part) ?? 0)), 0);
+    return { at, name: unitLabel(box, unit).name, pieces };
+  }).filter(({ pieces }) => pieces);
 }

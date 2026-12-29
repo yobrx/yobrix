@@ -2,26 +2,41 @@
 
 # YoBriX
 
-**Où va chaque brique ?** Donnez à YoBriX vos sets et vos boîtes : il dit quelle pièce va dans quelle case, et trouve toujours la même réponse. Seul,
-ou dans votre application, sans serveur et sans compte.
+**Où va chaque brique ?** Donnez à YoBriX vos sets et vos boîtes : il dit quelle pièce va dans quelle case, imprime les étiquettes, et trouve toujours la même
+réponse. Dans le navigateur, sans serveur ni compte ; seul, ou dans votre application, entier ou par morceaux.
+
+[![Contrôle](https://github.com/yobrx/yobrix/actions/workflows/check.yml/badge.svg)](https://github.com/yobrx/yobrix/actions/workflows/check.yml)
 
 *[In English](README.md)* · [Ce qui a changé](CHANGELOG.fr.md) · [Documentation](docs/fr/README.md)
 
-> **À ses débuts.** Il trie, imprime, va dans d'autres pages et travaille avec un assistant. Des boîtes nommées d'après leur contenu sont la suite.
+![Deux mallettes, une de plaques et tuiles et une de briques, chaque case avec son nom, et dessous les pièces d'une case](docs/fr/images/page.webp)
+
+On a une fleur dans la main : son nom suffit pour voir sa case. Les noms des pièces sont en anglais.
+
+![« flower » est tapé : deux cases restent éclairées, et un clic sur l'une montre ce qu'elle contient](docs/fr/images/find-a-part.gif)
 
 - **Tous vos sets à la fois** : leurs pièces s'additionnent, avec celles de leurs figurines, et sans les sets qui restent montés.
-- **Il sait si une pièce entre** : 38 785 pièces ont leur taille, et aucune n'est jamais mise là où elle ne rentre pas.
-- **Une pièce est à un seul endroit** : avec ses versions imprimées, sauf si aucune case ne peut toutes les contenir.
-- **Par famille, si vous voulez** : les plaques avec les plaques, une case pour chaque pièce courante, et les cloisons à enlever : voir [trier par famille](docs/fr/families.md).
-- **Vous avez le dernier mot** : déplacez une case ou quelques pièces à la souris, annulez, refaites. Ce qui est rangé reste à sa place : voir [la page](docs/fr/page.md).
-- **Vos règles d'abord** : cette catégorie dans cette boîte, les figurines ensemble, les plus petites pièces dans les plus petites cases.
-- **Des étiquettes à imprimer** : pour le fond, le dessus ou n'importe quel côté d'une boîte, avec une image de chaque pièce, le plan des cases, et des listes par pièce, par set et par endroit : voir [les étiquettes et les listes](docs/fr/labels.md).
-- **Avec un assistant** : demandez à Claude, avec vos mots, où va une pièce ou ce que change un nouveau set, et voyez les boîtes changer : voir [avec un assistant](docs/fr/assistants.md).
-- **Dans votre site** : les boîtes, la recherche ou les étiquettes seules, par un fichier ou une balise : voir [dans une autre page](docs/fr/embedding.md).
+- **Il sait si une pièce rentre** : 38 785 pièces ont leur taille, et aucune n'est jamais mise là où elle n'entre pas.
+- **Une pièce est à un seul endroit** : avec ses versions imprimées, sauf si aucune case ne peut tout contenir.
+- **Par famille, si vous voulez** : les plaques avec les plaques, une case pour chaque pièce courante, et les cloisons à enlever : voir [le tri par famille](docs/fr/families.md).
+- **Vos règles d'abord** : telle catégorie dans telle boîte, les figurines ensemble, les plus petites pièces dans les plus petites cases.
 - **Ce qui manque est dit** : combien de boîtes acheter, et quelles pièces n'ont pas de place.
-- **À vous** : un projet est un fichier que vous gardez. Rien ne quitte votre ordinateur.
+- **À vous** : un projet est un fichier que vous gardez. Rien ne sort de votre ordinateur.
 
 Il parle anglais et français.
+
+## Un coup d'œil
+
+| | |
+| --- | --- |
+| ![Une case est prise à la souris et lâchée sur une autre : elles échangent leurs places, puis « Annuler » revient en arrière](docs/fr/images/move-by-hand.gif) **Vous avez le dernier mot** : cases et pièces se déplacent à la souris, et ce qui est rangé reste où il est : voir [la page](docs/fr/page.md) | ![Un assistant nomme une boîte et échange deux cases : la page le montre aussitôt, et « Annuler » revient en arrière](docs/fr/images/with-an-assistant.gif) **Avec un assistant** : demandez à Claude, avec vos mots, et voyez les boîtes changer : voir [avec un assistant](docs/fr/assistants.md) |
+| ![Des étiquettes prêtes à découper, chacune avec le nom d'une boîte et une image de chacune de ses pièces](docs/fr/images/labels.webp) **Des étiquettes**, avec une image de chaque pièce, pour n'importe quel côté d'une boîte : voir [étiquettes et listes](docs/fr/labels.md) | ![Le plan d'une mallette, chaque case à sa place avec sa pièce](docs/fr/images/lid.webp) **Le plan d'une boîte**, pour son dessus ou sous son couvercle, avec une couleur et un symbole pour ceux qui ne lisent pas encore |
+
+<p>
+<img src="docs/fr/images/phone-boxes.webp" width="220" alt="Les boîtes sur un téléphone">
+<img src="docs/fr/images/phone-search.webp" width="220" alt="Une pièce est cherchée sur un téléphone : deux cases restent éclairées">
+<img src="docs/fr/images/phone-sets.webp" width="220" alt="Les sets sur un téléphone">
+</p>
 
 ## Commencer
 
@@ -33,7 +48,7 @@ npm run yobrix -- catalogue
 npm start
 ```
 
-La page est alors à `http://localhost:4730` ; [examples/shelf.yobrix.json](examples/shelf.yobrix.json) est un projet à y ouvrir. La même chose dans un terminal :
+La page est alors à `http://localhost:4730` ; [examples/playroom.yobrix.json](examples/playroom.yobrix.json), le projet de ces images, est à y ouvrir. La même chose dans un terminal :
 
 ```bash
 npm run yobrix -- plan examples/shelf.yobrix.json

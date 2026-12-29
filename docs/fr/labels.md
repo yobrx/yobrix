@@ -27,6 +27,8 @@ plus petit, du jeu que l'on règle. Sous une étiquette qui ne va pas au fond, u
 Sur le dessus d'une boîte à cases, et sous son couvercle, chaque case est dessinée à sa place, une fois que l'on a dit où sont les cases. En A4, un plan
 trop grand s'imprime en deux moitiés, à poser côte à côte ; en A3, la plupart tiennent en une fois.
 
+![Le plan d'une mallette, chaque case à sa place](images/lid.webp)
+
 ## Les listes
 
 | Liste | À quoi elle sert |
@@ -36,6 +38,8 @@ trop grand s'imprime en deux moitiés, à poser côte à côte ; en A3, la plupa
 | Toutes les pièces, endroit par endroit | À savoir ce que contient une boîte |
 
 `12` est ce qu'il y a à ranger maintenant. `12 / 30`, c'est maintenant, puis une fois démontés aussi les sets qui restent montés.
+
+![Toutes les pièces, endroit par endroit](images/list.webp)
 
 ## À l'imprimante
 

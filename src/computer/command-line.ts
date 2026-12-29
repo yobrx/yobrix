@@ -151,6 +151,8 @@ export async function run(words: string[], say: Say, tell: Tell): Promise<number
 const isStarted = process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isStarted) {
   const { YOBRIX_LANG, LC_ALL, LANG } = process.env;
+  // Whoever reads it may have enough, as `head` does.
+  process.stdout.on('error', ({ code }: NodeJS.ErrnoException) => process.exit(code === 'EPIPE' ? 0 : 1));
   try {
     process.exitCode = await run(process.argv.slice(2), sayIn(languageOf(YOBRIX_LANG, LC_ALL, LANG)), (line) => process.stdout.write(`${line}\n`));
   } catch (error) {

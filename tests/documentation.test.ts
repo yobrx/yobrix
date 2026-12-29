@@ -54,7 +54,7 @@ test('a page and its French one have the same titles, lists, tables, code, links
 
 test('the pictures of the documentation are there, in both languages, and each one is shown', () => {
   const pages = [...english, ...english.map(inFrench)].filter((file) => existsSync(file));
-  const shown = new Set(pages.flatMap((file) => [...read(file).matchAll(/(?:\]\(|src=")([^)"]+\.(?:webp|gif|mp4|svg))/g)]
+  const shown = new Set(pages.flatMap((file) => [...read(file).matchAll(/(?:\]\(|src=")(?!https:)([^)"]+\.(?:webp|gif|mp4|svg))/g)]
     .map(([, to]) => path.join(path.dirname(file), to))));
   none([...shown].filter((file) => !existsSync(file)), 'These are to be taken:');
   none(globSync('docs/**/*.{webp,gif,mp4,svg}').filter((file) => !shown.has(file)), 'No page shows these:');

@@ -2,6 +2,12 @@
 
 Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent. *[In English](CHANGELOG.md)*
 
+## 0.6.0, 2026-12-29
+
+- **À voir** : des images et des films de la page dans le README et la documentation, et le projet qu'ils montrent, [la salle de jeux](examples/playroom.yobrix.json), avec ses noms, ses couleurs et ses symboles.
+- Un assistant sait quelles boîtes reçoivent des pièces, et combien, quand un set s'ajoute.
+- `yobrix plan … | head` ne finit plus par une erreur, et la recherche compte sans faute de pluriel.
+
 ## 0.5.0, 2026-12-29
 
 - **Avec un assistant** : Claude, ou tout autre qui parle MCP, trouve une pièce, ajoute des sets, nomme les boîtes et déplace des pièces. Il ne fait que lire, sauf si vous dites autrement, et **Annuler** défait ce qu'il a fait.

@@ -14,6 +14,8 @@ lui, chaque case est remplie au même taux : voir [comment se fait un plan](plan
 | `common`, `boxes`, `bulk` | Le contenant des pièces courantes, celui des familles, celui des grosses pièces. Ceux qui ne sont pas nommés sont choisis |
 | `moved` | Les catégories que vous mettez dans une autre famille : `{ "Rock": "bricks" }` |
 
+![Les règles de la page, avec le tri par famille](images/rules.webp)
+
 ## Les étapes
 
 1. Vos règles, dans leur ordre. La règle `small` est laissée de côté : les plus petites cases sont pour les pièces courantes.

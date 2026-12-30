@@ -3,6 +3,7 @@ import type { Key } from '../i18n/words.ts';
 import type { Desk } from './desk.ts';
 import { PRINTS } from './printing.ts';
 import { THEMES } from './screen.ts';
+import { MODES } from '../model/project/project.ts';
 
 export interface Line {
   id: string;
@@ -39,8 +40,9 @@ const editMenu = ({ say, undo, redo, canUndo, canRedo }: Desk, search: () => voi
   [{ id: 'search', label: say('do.search'), run: search, keys: '/' }],
 ];
 
-const viewMenu = ({ say, screen, language, setLanguage, theme, zones }: Desk): Line[][] => [
+const viewMenu = ({ say, screen, language, setLanguage, theme, zones, project, choose }: Desk): Line[][] => [
   zones.panels.map((panel) => ({ id: `panel-${panel}`, label: say(`panel.${panel}`), run: () => screen.open(panel), on: screen.panel === panel && !screen.isFolded })),
+  zones.files ? MODES.map((one) => ({ id: one, label: say(`mode.${one}`), run: () => choose(one), on: (project.mode ?? 'collector') === one })) : [],
   [{ id: 'empty', label: say('do.empty'), run: () => screen.showEmpty(!screen.showsEmpty), on: screen.showsEmpty }],
   theme ? [] : THEMES.map((one) => ({ id: one, label: say(`do.${one}`), run: () => screen.setTheme(one), on: screen.theme === one })),
   setLanguage ? (['en', 'fr'] as const).map((one) => ({ id: one, label: LANGUAGES[one], run: () => setLanguage(one), on: language === one })) : [],

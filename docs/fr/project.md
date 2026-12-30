@@ -7,7 +7,9 @@ est un petit. Le plan n'y est pas, sauf les cases de `held` : il est refait à c
 | --- | --- |
 | `yobrix` | La version du format : 1 |
 | `name` | Le nom du projet |
+| `mode` | Pour qui il est, `parents` ou `collector` : ce que montre [la page](page.md#pour-les-parents-ou-pour-un-collectionneur). Absent, tout est montré. Le plan n'en dépend pas |
 | `sets` | `number` (`10305` ou `10305-1`), `quantity`, `isBuilt` quand il reste monté, `withSpares` pour ranger ses pièces de rechange |
+| `withUsual` | Il y a d'autres pièces que celles des sets : [les pièces habituelles](plan.md#les-pièces-habituelles) comptent aussi |
 | `containers` | Voir plus bas |
 | `fill` | La part d'une case que l'on peut remplir, de 0.05 à 1 |
 | `grouping` | `category` garde les catégories ensemble ; `part` met chaque pièce au mieux |

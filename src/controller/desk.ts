@@ -4,20 +4,19 @@ import type { PhotoStore } from '../browser/photos.ts';
 import type { SharedFile } from '../browser/shared-file.ts';
 import type { Language, Say } from '../i18n/words.ts';
 import type { Catalogue } from '../model/catalogue/catalogue.ts';
-import { findParts } from '../model/parts/find.ts';
 import { withContainer, withoutContainer } from '../model/project/changes.ts';
 import { madeAnew } from '../model/project/moves.ts';
-import type { Project } from '../model/project/project.ts';
+import { type Mode, type Project, inMode, isBlank } from '../model/project/project.ts';
 import { namedAfterContent, namesToGive } from '../told/content-names.ts';
 import { otherWords } from '../told/other-words.ts';
 import { useFiles } from './files.ts';
-import { findCells } from './found.ts';
+import { foundOf } from './found.ts';
 import { useHands } from './hands.ts';
 import { useMessages, whyOf } from './messages.ts';
 import { type Print, usePrinting } from './printing.ts';
 import { type Theme, useScreen } from './screen.ts';
 import { useWork } from './work.ts';
-import type { Zones } from './zones.ts';
+import { type Zones, panelsFor } from './zones.ts';
 
 export interface Around {
   say: Say;
@@ -54,23 +53,27 @@ export function useMadeDesk(first: Project, catalogue: Catalogue, around: Around
   const onFault = (error: unknown) => tell(say('tell.fault', { why: whyOf(error) }), true);
   const work = useWork(first, catalogue, onFault);
   const printing = usePrinting(work, around, onFault);
-  const screen = useScreen(around);
+  const { mode } = work.project;
+  const zones = useMemo(() => ({ ...around.zones, panels: panelsFor(around.zones, mode) }), [around.zones, mode]);
+  const screen = useScreen(around, zones.panels);
   const hands = useHands(work, say, tell);
   const files = useFiles(work, around, tell);
   const { project, collection, plan, change } = work;
   const { query, place } = screen;
   const others = useMemo(() => otherWords(say), [say]);
-  const found = useMemo(() => {
-    if (!query.trim()) return null;
-    const parts = findParts(collection.parts, query, others);
-    return { parts, cells: findCells(plan, parts, project.containers, query) };
-  }, [query, collection, plan, project.containers, others]);
+  const found = useMemo(() => (query.trim() ? foundOf({ project, plan, collection }, catalogue, query, others) : null),
+    [query, collection, plan, project, catalogue, others]);
   const toName = useMemo(() => namesToGive(project, plan, say), [project, plan, say]);
   const container = project.containers.find(({ id }) => id === place?.container) ?? null;
   return {
-    ...around, ...work, printing, screen, hands, files, message, tell, onFault, found,
+    ...around, ...work, zones, printing, screen, hands, files, message, tell, onFault, found,
     /** The box one looks at. */
     box: container && place && place.unit <= container.count ? { container, unit: place.unit } : null,
+    /** For parents, only what one uses every day is shown. */
+    isSimple: mode === 'parents' && zones.files,
+    /** Nobody said yet for whom it is, and there is nothing in it. */
+    isUnsaid: !mode && zones.files && isBlank(project),
+    choose: (next: Mode) => change((now) => inMode(now, next)),
     addBox: () => {
       const next = withContainer(project, { name: say('box.new'), ...NEW_BOX });
       change(() => next);

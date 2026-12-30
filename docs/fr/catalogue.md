@@ -33,3 +33,5 @@ elles-mêmes ne sont pas dans le catalogue : [la page récupère celles de vos p
 `catalogue.json.gz` (1,5 Mo) contient les pièces, les couleurs et les noms des sets. Le contenu des sets est coupé en 256 fichiers, de `sets-0.json.gz`
 à `sets-255.json.gz`, environ 25 Ko chacun : une page ne lit que ceux de ses sets. Les images des pièces sont dans `pictures-0.json.gz` et les 90 suivants, 23 Mo pour tout le
 catalogue : les pièces présentes dans le plus de sets passent en premier, et une page en lit donc peu. `openCatalogue` reçoit la façon de lire un fichier, et le déballe lui-même.
+
+`usual.json.gz` (8 Ko) contient [les pièces habituelles](plan.md#les-pièces-habituelles), comptées quand le catalogue est fabriqué. Avec un catalogue d'avant la version 0.15.0, elles sont comptées à partir des sets quand il les faut.

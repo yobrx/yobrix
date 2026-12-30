@@ -1,22 +1,27 @@
 // The project at work: its history, the parts of its sets, and the plan that follows from them.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { Catalogue } from '../model/catalogue/catalogue.ts';
-import { type Collection, partsOfSets } from '../model/parts/parts.ts';
+import type { Collection } from '../model/parts/parts.ts';
 import { itemsOf } from '../model/plan/items.ts';
 import { makePlan } from '../model/plan/plan.ts';
+import { collectionOf } from '../model/project/collection.ts';
 import type { Project } from '../model/project/project.ts';
 import { type History, changed, historyOf, redone, undone } from './history.ts';
 
+const NO_ROOM: Pick<Project, 'containers' | 'fill'> = { containers: [], fill: 1 };
 const NOTHING: Collection = { parts: [], unknown: [] };
 
 /** The parts of the sets. Those of before stay on show until the others are read. */
-function useCollection({ sets }: Project, catalogue: Catalogue, onFault: (error: unknown) => void): Collection {
+function useCollection(project: Project, catalogue: Catalogue, onFault: (error: unknown) => void): Collection {
+  const { sets, withUsual, containers, fill } = project;
   const [collection, setCollection] = useState(NOTHING);
+  // The boxes only count for how many usual parts there are.
+  const room = withUsual ? { containers, fill } : NO_ROOM;
   useEffect(() => {
     let isLate = false;
-    partsOfSets(sets, catalogue).then((read) => { if (!isLate) setCollection(read); }, onFault);
+    collectionOf({ sets, withUsual, ...room }, catalogue).then((read) => { if (!isLate) setCollection(read); }, onFault);
     return () => { isLate = true; };
-  }, [sets, catalogue]);
+  }, [sets, withUsual, room.containers, room.fill, catalogue]);
   return collection;
 }
 

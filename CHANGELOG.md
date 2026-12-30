@@ -2,6 +2,13 @@
 
 Each version, the last one first, in the words of those who use it. *[En français](CHANGELOG.fr.md)*
 
+## 0.15.0, 2026-12-30
+
+- **For parents, or for a collector**: a new project asks who you are sorting for. For parents, the page shows the search first, then the boxes, the sets and the labels; the rules and the fine settings are out of the way. The menu **View** changes it at any time: no part moves, and nothing is lost. A project you already have shows all it did.
+- **Boxes are enough to start**: without any set, YoBriX fills your boxes with the parts that sets usually hold, in their usual proportions. The places count; the quantities are a guess, and it says so. The sets you add make the plan truer, and **I also have other parts than those of these sets** says whether the usual ones still count.
+- **A part that nobody listed has a place too**: when the usual parts count, the search looks through the whole catalogue, and says with which ones to put it.
+- **Claude knows who it is for**: it reads the mode, asks for it when there is none, and speaks accordingly; `choose_mode` changes it.
+
 ## 0.14.0, 2026-12-30
 
 - **The search shows pictures, on the whole page**: each part found with its picture, the box where it goes in large, what sort of box it is ("Box 2 L", "Bag 3 L"), and the larger box it is carried in. Before, one had to open a panel and read a table that took half of a phone. The most likely place comes first, and pressing it opens the box.

@@ -3,7 +3,7 @@ import type { Catalogue } from '../model/catalogue/catalogue.ts';
 import type { Container } from '../model/containers/containers.ts';
 import { partitionsToRemove } from '../model/families/report.ts';
 import { needsOf } from '../model/families/needs.ts';
-import { type Collection, partsOfSets } from '../model/parts/parts.ts';
+import type { Collection } from '../model/parts/parts.ts';
 import { type CellPlace, placeKey } from '../model/plan/held.ts';
 import { itemsOf, unmeasured } from '../model/plan/items.ts';
 import { isUnsized } from '../model/plan/kin.ts';
@@ -11,6 +11,7 @@ import { cellsInOrder, placesOf } from '../model/plan/places.ts';
 import { makePlan } from '../model/plan/plan.ts';
 import type { Cell, Plan } from '../model/plan/types.ts';
 import { cellAt, piecesIn } from '../model/project/moves.ts';
+import { collectionOf } from '../model/project/collection.ts';
 import type { Project } from '../model/project/project.ts';
 import { cellLabel, unitLabel } from '../told/labels.ts';
 
@@ -25,7 +26,7 @@ export interface Scene {
 export class Impossible extends Error {}
 
 export async function sceneOf(project: Project, catalogue: Catalogue): Promise<Scene> {
-  const collection = await partsOfSets(project.sets, catalogue);
+  const collection = await collectionOf(project, catalogue);
   return { project, catalogue, collection, plan: makePlan(itemsOf(collection.parts, project.grouping), project) };
 }
 
@@ -73,6 +74,7 @@ export function summaryOf({ project, collection, plan }: Scene) {
   const without = unmeasured(collection.parts);
   const places = placesOf(plan);
   return {
+    ...(project.withUsual && { quantitiesAreAGuess: true }),
     pieces: count(collection.parts), parts: collection.parts.length, litres: rounded(plan.needed), litresOfRoom: rounded(plan.capacity),
     cellsUsed: full.length, cellsEmpty: cells.length - full.length,
     withoutRoom: { pieces: count(unplaced.flatMap(({ pieces }) => pieces)), what: unplaced.map(({ label }) => label) },

@@ -9,11 +9,11 @@ import { TOOLS_TOLD } from '../assistant/index.ts';
 import { type Say, languageOf, sayIn } from '../i18n/words.ts';
 import { type Catalogue, openCatalogue } from '../model/catalogue/catalogue.ts';
 import { MAIN_FILE } from '../model/catalogue/types.ts';
-import { partsOfSets } from '../model/parts/parts.ts';
 import { itemsOf } from '../model/plan/items.ts';
 import { placesOf } from '../model/plan/places.ts';
 import { makePlan } from '../model/plan/plan.ts';
 import { listBySet, readLines } from '../model/print/lists.ts';
+import { collectionOf } from '../model/project/collection.ts';
 import { type Project, newProject, writeProject } from '../model/project/project.ts';
 import { makeCatalogue } from './make-catalogue.ts';
 import { serveAssistant } from './mcp.ts';
@@ -34,7 +34,7 @@ async function catalogueIn(folder: string, say: Say): Promise<Catalogue> {
 }
 
 async function planned(project: Project, catalogue: Catalogue) {
-  const collection = await partsOfSets(project.sets, catalogue);
+  const collection = await collectionOf(project, catalogue);
   return { collection, plan: makePlan(itemsOf(collection.parts, project.grouping), project) };
 }
 

@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { useDesk } from '../../controller/desk.ts';
 import type { OwnedSet } from '../../model/parts/parts.ts';
 import { changedSet, withSets, withoutSet } from '../../model/project/changes.ts';
-import { Empty, Heads, Icon, IconButton, Num } from '../basics.tsx';
+import { Check, Empty, Heads, Icon, IconButton, Num } from '../basics.tsx';
 
 const OFFERS = 8;
 /** Several numbers at once, as one copies them from a list. */
@@ -42,7 +42,7 @@ function AddSet() {
 }
 
 function SetRow({ set: { number, quantity, isBuilt, withSpares } }: { set: OwnedSet }) {
-  const { say, catalogue, change } = useDesk();
+  const { say, catalogue, change, isSimple } = useDesk();
   const known = catalogue.set(number);
   const set = (next: Partial<OwnedSet>) => change((now) => changedSet(now, number, next));
   const tick = (label: string, on: boolean, write: (on: boolean) => void) =>
@@ -51,30 +51,34 @@ function SetRow({ set: { number, quantity, isBuilt, withSpares } }: { set: Owned
     <tr>
       <td className="num">{number}</td>
       <td>{known?.name ?? <em className="fault">{say('sets.unknown')}</em>}</td>
-      <td className="num">{known?.year}</td>
+      {!isSimple && <td className="num">{known?.year}</td>}
       <td>
         <Num value={quantity} least={1} most={1000} whole label={`${say('sets.quantity')}, ${number}`} onChange={(value) => set({ quantity: value })} />
       </td>
       <td>{tick(say('sets.built'), isBuilt, (on) => set({ isBuilt: on }))}</td>
-      <td>{tick(say('sets.spares'), withSpares, (on) => set({ withSpares: on }))}</td>
+      {!isSimple && <td>{tick(say('sets.spares'), withSpares, (on) => set({ withSpares: on }))}</td>}
       <td><IconButton name="remove" label={`${say('do.remove')} ${number}`} onPress={() => change((now) => withoutSet(now, number))} /></td>
     </tr>
   );
 }
 
 export function SetsPanel() {
-  const { say, project: { sets } } = useDesk();
+  const { say, project: { sets, withUsual }, change, isSimple, zones } = useDesk();
+  const heads = (['number', 'name', 'year', 'quantity', 'built', 'spares'] as const).filter((one) => !isSimple || (one !== 'year' && one !== 'spares'));
   return (
     <>
       <AddSet />
+      {(zones.files || withUsual) && (
+        <Check label={say('sets.others')} checked={!!withUsual} onChange={(on) => change((now) => ({ ...now, withUsual: on || undefined }))} />
+      )}
       {sets.length ? (
         <table>
           <thead>
-            <Heads names={(['number', 'name', 'year', 'quantity', 'built', 'spares'] as const).map((one) => say(`sets.${one}`))} buttons={1} />
+            <Heads names={heads.map((one) => say(`sets.${one}`))} buttons={1} />
           </thead>
           <tbody>{sets.map((set) => <SetRow key={set.number} set={set} />)}</tbody>
         </table>
-      ) : <Empty>{say('sets.none')}</Empty>}
+      ) : <Empty>{say(withUsual ? 'sets.noNeed' : 'sets.none')}</Empty>}
     </>
   );
 }

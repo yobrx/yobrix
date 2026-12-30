@@ -1,6 +1,8 @@
 // The tools that only look.
 import { findParts } from '../model/parts/find.ts';
 import { partsOfSets } from '../model/parts/parts.ts';
+import { pieceOf } from '../model/plan/items.ts';
+import { likelyCell } from '../model/plan/kin.ts';
 import { cellsInOrder, placesOf } from '../model/plan/places.ts';
 import type { Cell } from '../model/plan/types.ts';
 import { fields, listOf, text, whole, yes } from './fields.ts';
@@ -11,12 +13,12 @@ import { reads } from './tool.ts';
 const MOST = 200;
 
 const readProject = reads({
-  about: 'The project: its sets, its boxes with their sizes in millimetres, its rules in their order, and how the plan goes. Start with it.',
+  about: 'The project: for whom it is (`mode`), its sets, its boxes with their sizes in millimetres, its rules in their order, and how the plan goes. Start with it.',
   takes: fields({}),
   run: (scene) => {
-    const { project: { name, fill, grouping, families, sets, containers, rules, held }, catalogue } = scene;
+    const { project: { name, fill, grouping, families, sets, containers, rules, held, mode, withUsual }, catalogue } = scene;
     return {
-      name, fillAtMost: fill, grouping, families: families ?? null,
+      name, mode: mode ?? null, withUsualParts: withUsual ?? false, fillAtMost: fill, grouping, families: families ?? null,
       sets: sets.map((set) => ({ ...set, name: catalogue.set(set.number)?.name ?? null })),
       boxes: containers, rules, cellsPutAway: held?.filter(({ isDone }) => isDone).length ?? 0, planIsKept: held !== undefined,
       plan: summaryOf(scene),
@@ -53,11 +55,14 @@ const findPartsTool = reads<{ words: string }>({
     const places = placesOf(plan);
     const found = words.trim() ? findParts(collection.parts, words) : [];
     const known = found.length ? null : catalogue.part(words.trim());
+    const likely = known && likelyCell(plan.cells, scene.project, known.category, pieceOf({ ...known, quantity: 1, colours: new Map() }));
     return {
       parts: found.slice(0, MOST).map(({ number, name, category, quantity }) =>
         ({ number, name, category, quantity, places: (places.get(number) ?? []).map((cell) => cellSaid(scene, cell)) })),
       more: Math.max(0, found.length - MOST),
-      ...(known && { notInTheSets: { number: known.number, name: known.name, category: known.category } }),
+      ...(known && { notInTheSets: {
+        number: known.number, name: known.name, category: known.category, ...(likely && { goesWithThoseLikeIt: cellSaid(scene, likely) }),
+      } }),
     };
   },
 });

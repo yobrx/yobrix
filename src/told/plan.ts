@@ -63,14 +63,15 @@ export function summaryTold(plan: Plan, project: Project, { parts, unknown }: Co
   ];
 }
 
-export const collectionTold = ({ parts }: Collection, { needed }: Plan, say: Say): string =>
-  say('plan.sets', { pieces: sumOf(parts), parts: parts.length, litres: needed });
+/** `isGuess`: some are usual parts, that nobody counted. */
+export const collectionTold = ({ parts }: Collection, { needed }: Plan, say: Say, isGuess = false): string =>
+  say(isGuess ? 'plan.usual' : 'plan.sets', { pieces: sumOf(parts), parts: parts.length, litres: needed });
 
 export function planTold(plan: Plan, project: Project, collection: Collection, say: Say): string[] {
   const { containers } = project;
   const full = cellsInOrder(plan).filter(({ items }) => items.length);
   return [
-    collectionTold(collection, plan, say),
+    collectionTold(collection, plan, say, project.withUsual),
     ...full.flatMap((cell) => [
       '',
       nameOf(cell, containers, say),

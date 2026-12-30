@@ -315,3 +315,14 @@ fieldset .wide { flex-basis: 100%; }
   @page list { size: A4; margin: 10mm; @bottom-center { content: counter(page) ' / ' counter(pages); font: 2.7mm Arial, sans-serif; } }
   @page tree { size: A4; margin: 10mm 0; @bottom-center { content: counter(page) ' / ' counter(pages); font: 2.7mm Arial, sans-serif; } }
 }
+
+/* The choice of who it is for, and what is one press away for parents. */
+.start { max-width: 760px; margin: 8vh auto 0; padding: 16px; text-align: center; }
+.start > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 22px 0; }
+.start button { display: grid; align-content: start; gap: 8px; padding: 22px 18px; border: 2px solid var(--line); border-radius: 12px; background: var(--sheet); text-align: left; }
+.start button:hover, .start button:focus-visible { border-color: var(--main); }
+.start b { font-size: 1.25em; }
+.fine { flex-basis: 100%; }
+.fine > summary { padding: 6px 0; cursor: pointer; font-weight: 600; }
+.fine > div { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; }
+@container yobrix (max-width: 760px) { .simple .search { order: -1; } }

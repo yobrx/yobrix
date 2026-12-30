@@ -32,3 +32,5 @@ the catalogue: [the page gets those of your parts](labels.md#the-pictures) when 
 `sets-255.json.gz`, some 25 KB each: a page only reads those of its sets. The
 pictures of the parts are in `pictures-0.json.gz` and the 90 after it, 23 MB for the whole catalogue: the parts that the most sets have come first, so
 that a page reads few of them. `openCatalogue` is given the way to read a file, and unpacks it itself.
+
+`usual.json.gz` (8 KB) holds [the usual parts](plan.md#the-usual-parts), counted when the catalogue is made. With a catalogue made before version 0.15.0, they are counted from the sets when they are needed.

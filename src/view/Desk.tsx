@@ -9,6 +9,7 @@ import type { Project } from '../model/project/project.ts';
 import { MenuBar, SearchBar, ToolBar } from './Bars.tsx';
 import { Boxes } from './Boxes.tsx';
 import { Finds } from './Finds.tsx';
+import { Start } from './Start.tsx';
 import { IconButton } from './basics.tsx';
 import { AssistantPanel } from './panels/AssistantPanel.tsx';
 import { BoxPanel } from './panels/BoxPanel.tsx';
@@ -57,15 +58,17 @@ function Page() {
   const field = useRef<HTMLInputElement>(null);
   const menus = menusOf(desk, () => field.current?.focus());
   useShortcuts(desk.printing.shown ? printLines(desk) : menus.flatMap(({ groups }) => groups.flat()), desk.root);
-  const { zones, found } = desk;
+  const { zones, found, isUnsaid, isSimple } = desk;
   const isFinding = !!found && zones.tools !== null;
   if (desk.printing.shown) return <><PrintRoom /><Messages /></>;
   return (
-    <div className={`yobrix${isFinding ? ' finding' : ''}`}>
+    <div className={`yobrix${isFinding ? ' finding' : ''}${isSimple ? ' simple' : ''}`}>
       {zones.menus && <MenuBar menus={menus} />}
-      {zones.tools === 'all' && <ToolBar field={field} />}
+      {isUnsaid && <main><Start /></main>}
+      {zones.tools === 'all' && !isUnsaid && <ToolBar field={field} />}
       {zones.tools === 'search' && <SearchBar field={field} />}
-      {isFinding ? <Finds found={found} /> : <>{zones.boxes && <main><Boxes /></main>}<Panels /></>}
+      {isFinding && <Finds found={found} />}
+      {!isFinding && !isUnsaid && <>{zones.boxes && <main><Boxes /></main>}<Panels /></>}
       <Messages />
     </div>
   );

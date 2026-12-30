@@ -57,7 +57,7 @@ function Search({ field }: { field: RefObject<HTMLInputElement | null> }) {
           // On a phone, the keyboard leaves the room to what is found.
           if (event.key === 'Enter') event.currentTarget.blur();
         }} />
-      {found && <span className="muted" role="status">{isEmpty ? say('page.notFound') : say('page.found', { parts: found.parts.length, cells: found.cells.size })}</span>}
+      {found && !found.likely && <span className="muted" role="status">{isEmpty ? say('page.notFound') : say('page.found', { parts: found.parts.length, cells: found.cells.size })}</span>}
       {query && <button type="button" className="btn only bare" aria-label={say('do.close')} onClick={() => setQuery('')}><Icon name="close" /></button>}
     </div>
   );
@@ -67,13 +67,14 @@ function Search({ field }: { field: RefObject<HTMLInputElement | null> }) {
 export const SearchBar = ({ field }: { field: RefObject<HTMLInputElement | null> }) => <div className="bar tools"><Search field={field} /></div>;
 
 export function ToolBar({ field }: { field: RefObject<HTMLInputElement | null> }) {
-  const { say, project, collection, plan, canUndo, canRedo, undo, redo, addBox, makeAnew, files, zones, screen: { open } } = useDesk();
+  const { say, project, collection, plan, canUndo, canRedo, undo, redo, addBox, makeAnew, files, zones, isSimple, screen } = useDesk();
   return (
     <div className="bar tools">
-      <button type="button" className="btn" hidden={!zones.panels.includes('sets')} onClick={() => open('sets')}><Icon name="set" /><span>{say('do.addSet')}</span></button>
+      {isSimple && <Search field={field} />}
+      <button type="button" className="btn" hidden={!zones.panels.includes('sets')} onClick={() => screen.open('sets')}><Icon name="set" /><span>{say('do.addSet')}</span></button>
       <button type="button" className="btn" onClick={addBox}><Icon name="box" /><span>{say('do.addBox')}</span></button>
-      <Search field={field} />
-      <span className="muted counts">{collectionTold(collection, plan, say)}</span>
+      {!isSimple && <Search field={field} />}
+      <span className="muted counts">{collectionTold(collection, plan, say, project.withUsual)}</span>
       {project.held && <button type="button" className="btn" title={say('page.held')} onClick={makeAnew}><Icon name="anew" /><span>{say('do.anew')}</span></button>}
       <IconButton name="undo" label={say('do.undo')} off={!canUndo} onPress={undo} />
       <IconButton name="redo" label={say('do.redo')} off={!canRedo} onPress={redo} />

@@ -7,7 +7,9 @@ small one. The plan is not in it, but for the cells of `held`: it is made again 
 | --- | --- |
 | `yobrix` | The version of the format: 1 |
 | `name` | The name of the project |
+| `mode` | For whom it is, `parents` or `collector`: what [the page](page.md#for-parents-or-for-a-collector) shows. Left out, all is shown. The plan does not depend on it |
 | `sets` | `number` (`10305` or `10305-1`), `quantity`, `isBuilt` when it stays built, `withSpares` to sort its spare parts |
+| `withUsual` | There are other parts than those of the sets: [the usual ones](plan.md#the-usual-parts) are counted too |
 | `containers` | See below |
 | `fill` | How much of a cell may be filled, from 0.05 to 1 |
 | `grouping` | `category` keeps categories together; `part` puts each part where it is best |

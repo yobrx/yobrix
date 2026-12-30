@@ -16,6 +16,7 @@ A flower is in one's hand: its name is enough to see its cell.
 ![“flower” is typed: two cells stay lit, and a press on one shows what it holds](docs/images/find-a-part.gif)
 
 - **All your sets at once**: their parts are added up, with those of their figures, and without the sets that stay built.
+- **No list of sets? Your boxes are enough**: it gives each family its place, from what sets usually hold. A mode for parents, and one for collectors.
 - **It knows whether a part fits**: 38 785 parts have their size, and none is ever put where it does not go in. The others go with those like them, and are told.
 - **A part is in one place**: with its printed versions, unless no cell can hold them all.
 - **By family, if you like**: plates with plates, a cell for each common part, and the partitions to take out: see [sorting by family](docs/families.md).

@@ -23,6 +23,13 @@ With `families`, steps 2 to 4 are others: see [sorting by family](families.md).
 
 `fill` is how much of a cell may be used. Bricks leave holes between them, and a hand has to go in: 0.75 is a good start.
 
+## The usual parts
+
+With `withUsual`, for whoever does not list all their sets, the parts of the sets are not alone: the 1500 kinds seen the most in the sets since 2005 are added, in their usual
+proportions. The boxes say how many: 60 % of the room of a box, 40 % of that of a case, less what the parts of the sets take. A small room only gets the most usual kinds.
+
+The quantities are then a guess. When the boxes or the sets change, they change too, and the plan with them, but for [what does not move any more](#what-does-not-move-any-more).
+
 ## Your rules
 
 | Kind | What it does |

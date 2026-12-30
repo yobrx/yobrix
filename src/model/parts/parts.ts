@@ -27,6 +27,10 @@ export interface Collection {
   unknown: string[];
 }
 
+/** By category, then from the most numerous. */
+export const inOrder = (a: PartTotal, b: PartTotal): number =>
+  compareNames(a.category, b.category) || b.quantity - a.quantity || compareNames(a.number, b.number);
+
 export async function partsOfSets(sets: OwnedSet[], catalogue: Catalogue): Promise<Collection> {
   const contents = await Promise.all(sets.map(({ number }) => catalogue.content(number)));
   const totals = new Map<number, PartTotal>();
@@ -43,8 +47,7 @@ export async function partsOfSets(sets: OwnedSet[], catalogue: Catalogue): Promi
     }
   });
   return {
-    parts: [...totals.values()].sort((a, b) =>
-      compareNames(a.category, b.category) || b.quantity - a.quantity || compareNames(a.number, b.number)),
+    parts: [...totals.values()].sort(inOrder),
     unknown: sets.filter((_, i) => !contents[i]).map(({ number }) => number),
   };
 }

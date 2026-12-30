@@ -3,7 +3,8 @@ import { useState } from 'react';
 import type { PhotoStore } from '../browser/photos.ts';
 import type { Say } from '../i18n/words.ts';
 import type { Catalogue } from '../model/catalogue/catalogue.ts';
-import { type PartTotal, partsOfSets } from '../model/parts/parts.ts';
+import type { PartTotal } from '../model/parts/parts.ts';
+import { collectionOf } from '../model/project/collection.ts';
 import type { Work } from './work.ts';
 
 export interface Photos {
@@ -26,7 +27,7 @@ export async function photosOf(parts: PartTotal[], catalogue: Catalogue, store: 
 
 /** The photos of all the parts of the collection. */
 export async function photosHere({ project, catalogue }: Pick<Work, 'project' | 'catalogue'>, store: PhotoStore, say: Say): Promise<Photos> {
-  const { parts } = await partsOfSets(project.sets.map((set) => ({ ...set, isBuilt: false })), catalogue);
+  const { parts } = await collectionOf({ ...project, sets: project.sets.map((set) => ({ ...set, isBuilt: false })) }, catalogue);
   await catalogue.photos([]).catch(() => { throw new Error(say('photos.unknown')); });
   return await photosOf(parts, catalogue, store);
 }

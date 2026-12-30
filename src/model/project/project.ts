@@ -1,5 +1,5 @@
 // A project: the sets of a person, their containers and their rules, in a file they open and save. The plan is not in it: it is made again.
-import { FAMILIES, type FamilySettings } from '../families/families.ts';
+import { FAMILIES, type FamilySettings, USUAL_FAMILIES } from '../families/families.ts';
 import type { OwnedSet } from '../parts/parts.ts';
 import type { Grouping } from '../plan/items.ts';
 import type { PlanSettings } from '../plan/plan.ts';
@@ -12,9 +12,17 @@ import { ProjectError, type Reader, readerOf } from './reader.ts';
 
 const VERSION = 1;
 
+/** For whom the page is: it shows more or less, and the plan does not depend on it. */
+export const MODES = ['parents', 'collector'] as const;
+export type Mode = typeof MODES[number];
+
 export interface Project extends PlanSettings {
   name: string;
+  /** Without it, all is shown, as for a collector. */
+  mode?: Mode;
   sets: OwnedSet[];
+  /** There are other parts than those of the sets: the usual ones are counted too, as many as the boxes have room for. */
+  withUsual?: boolean;
   grouping: Grouping;
   /** What was chosen for the labels; the rest is as usual. */
   labels?: Partial<LabelSettings>;
@@ -28,6 +36,16 @@ export const newProject = (name: string): Project => ({
   grouping: 'category',
   rules: [{ id: 'figures', on: false, kind: 'figures', container: null }, { id: 'small', on: true, kind: 'small' }],
 });
+
+export const isBlank = ({ sets, containers }: Project): boolean => !sets.length && !containers.length;
+
+/** The project in this mode. Nothing of it is lost, and no part moves; one where there is nothing yet also starts as the mode wants it. */
+export function inMode(project: Project, mode: Mode): Project {
+  if (!isBlank(project)) return { ...project, mode };
+  const { withUsual: _, ...others } = project;
+  // For parents, the boxes are enough to start.
+  return mode === 'parents' ? { ...others, mode, withUsual: true, families: project.families ?? { ...USUAL_FAMILIES } } : { ...others, mode };
+}
 
 const setOf = (reader: Reader): OwnedSet => ({
   number: reader.text('number'),
@@ -92,6 +110,8 @@ export function readProject(text: string): Project {
     grouping: reader.oneOf('grouping', ['category', 'part']),
     rules: reader.list('rules').map(ruleOf),
   };
+  if (reader.has('mode')) project.mode = reader.oneOf('mode', [...MODES]);
+  if (reader.truth('withUsual')) project.withUsual = true;
   const families = reader.maybe('families');
   if (families) project.families = familiesOf(families);
   const labels = reader.maybe('labels');

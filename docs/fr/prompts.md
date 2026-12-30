@@ -21,6 +21,7 @@ Je n'ai pas encore de boîtes. Voici mes sets : 10305, 21319, et 31058 en double
 de boîtes acheter si je prends des valisettes de 22 cases de 58 x 58 x 51 mm pour les petites pièces, et des boîtes de 2 litres pour le reste.
 ```
 
+- « Nous sommes des parents avec un grand bac de pièces, sans liste de sets. J'ai six boîtes de 2 litres et deux valisettes de 22 cases : qu'est-ce qui va où ? »
 - « Je ne veux pas tout mesurer : de quelles dimensions as-tu vraiment besoin ? »
 - « Range par famille : les plaques avec les plaques, les roues avec les roues. Les pièces que j'ai en grand nombre ont leur propre case. »
 - « Explique-moi en cinq lignes comment tu as rangé, comme si je ne l'avais jamais fait. »

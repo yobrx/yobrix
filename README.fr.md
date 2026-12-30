@@ -16,6 +16,7 @@ On a une fleur dans la main : son nom suffit pour voir sa case. Les noms des pi�
 ![« flower » est tapé : deux cases restent éclairées, et un clic sur l'une montre ce qu'elle contient](docs/fr/images/find-a-part.gif)
 
 - **Tous vos sets à la fois** : leurs pièces s'additionnent, avec celles de leurs figurines, et sans les sets qui restent montés.
+- **Pas de liste de sets ? Vos boîtes suffisent** : il donne sa place à chaque famille, d'après ce que les sets contiennent d'habitude. Un mode pour les parents, un pour les collectionneurs.
 - **Il sait si une pièce rentre** : 38 785 pièces ont leur taille, et aucune n'est jamais mise là où elle n'entre pas. Les autres vont avec celles qui leur ressemblent, et c'est dit.
 - **Une pièce est à un seul endroit** : avec ses versions imprimées, sauf si aucune case ne peut tout contenir.
 - **Par famille, si vous voulez** : les plaques avec les plaques, une case pour chaque pièce courante, et les cloisons à enlever : voir [le tri par famille](docs/fr/families.md).

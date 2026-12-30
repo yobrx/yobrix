@@ -21,6 +21,7 @@ I have no box yet. Here are my sets: 10305, 21319, and 31058 twice. The 75192 st
 to buy if I take cases of 22 cells of 58 x 58 x 51 mm for the small parts, and plastic boxes of 2 litres for the rest.
 ```
 
+- "We are parents with a big tub of parts and no list of sets. I have six boxes of 2 litres and two cases of 22 cells: what goes where?"
 - "I do not want to measure everything: which sizes do you really need?"
 - "Sort by family: plates with plates, wheels with wheels. The parts I have a lot of get a cell of their own."
 - "Explain to me in five lines how you sorted, as if I had never done it."

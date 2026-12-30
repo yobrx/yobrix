@@ -3,6 +3,7 @@
 import { type Family, type FamilySettings, familyOf } from '../families/families.ts';
 import { type Rule, isTarget, matches } from '../rules/rules.ts';
 import { isAboutFigures } from './figures.ts';
+import { fits } from './lots.ts';
 import type { Cell, Item, Piece } from './types.ts';
 
 interface Kin {
@@ -70,11 +71,18 @@ export function bySize(items: Item[]): { sized: Item[]; unsized: Item[] } {
   return { sized: only((piece) => !isUnsized(piece)), unsized: only(isUnsized) };
 }
 
+const toldIn = (cells: Cell[]) => cells.map((cell) => ({
+  cell, parts: cell.items.flatMap(({ category, pieces }) => pieces.map(({ base }) => ({ category, base }))),
+}));
+
+/** Where a part would go that the plan does not know: with those like it, in a cell that can hold it. */
+export function likelyCell(cells: Cell[], ways: Ways, category: string, piece: Piece): Cell | null {
+  return kinOf(toldIn(cells.filter(({ inside }) => fits(piece, inside))), ways, category, piece)?.cell ?? null;
+}
+
 /** Adds to the cells the parts without a size. They take no room there, for none is known, and move nothing. */
 export function putUnsized(cells: Cell[], items: Item[], ways: Ways): void {
-  const told = cells.map((cell) => ({
-    cell, parts: cell.items.flatMap(({ category, pieces }) => pieces.map(({ base }) => ({ category, base }))),
-  }));
+  const told = toldIn(cells);
   const found = items.flatMap((item) => item.pieces.map((piece) => ({ item, piece, to: kinOf(told, ways, item.category, piece) })));
   // Only once all have their place: the first ones would draw the others.
   for (const { item: { label, category }, piece, to } of found) {

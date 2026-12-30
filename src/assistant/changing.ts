@@ -8,7 +8,7 @@ import type { OwnedSet } from '../model/parts/parts.ts';
 import type { Grouping } from '../model/plan/items.ts';
 import { changedContainer, changedSet, marked, packed, renamed, switchedRule, withContainer, withRuleFor, withSets } from '../model/project/changes.ts';
 import { type Moved, madeAnew, movedParts, putAway, swapped } from '../model/project/moves.ts';
-import type { Project } from '../model/project/project.ts';
+import { MODES, type Mode, type Project, inMode } from '../model/project/project.ts';
 import type { RuleMatch } from '../model/rules/rules.ts';
 import { namedAfterContent } from '../told/content-names.ts';
 import { type Field, amount, fields, listOf, oneOf, text, whole, yes } from './fields.ts';
@@ -27,6 +27,13 @@ const ABOUT_BOX = {
   'inside?': INSIDE,
   'removable?': yes('The partitions between the cells come out'),
 };
+const chooseMode = changes<{ mode: Mode }>({
+  about: 'For whom the project is. It changes what the page shows, and no part moves. In an empty project, `parents` also sorts by family and counts the '
+    + 'usual parts, so that boxes are enough to start, without any set.',
+  takes: fields({ mode: oneOf(MODES, 'parents: simple words, few questions, boxes first. collector: everything can be set') }),
+  change: ({ project }, { mode }) => inMode(project, mode),
+});
+
 const LITRE = 1_000_000;
 const litresOf = ({ length, width, height }: Size): number => length * width * height / LITRE;
 
@@ -162,20 +169,24 @@ const switchRule = changes<{ rule: string; isOn: boolean }>({
   },
 });
 
-const changeSorting = changes<{ fillAtMost?: number; grouping?: Grouping; byFamily?: boolean; commonFrom?: number; commonUpTo?: number }>({
+const changeSorting = changes<{
+  fillAtMost?: number; grouping?: Grouping; byFamily?: boolean; commonFrom?: number; commonUpTo?: number; withUsualParts?: boolean;
+}>({
   about: 'How everything is sorted. By family, plates go with plates and each common part has a cell of its own.',
   takes: fields({
     'fillAtMost?': amount(0.05, 1, 'How much of a cell may be filled'), 'grouping?': oneOf(['category', 'part'], 'Used when it is not by family'),
     'byFamily?': yes('Whether it is by family'), 'commonFrom?': whole(2, 10_000, 'By family: a part is common from so many'),
     'commonUpTo?': amount(0, 10_000, 'By family: and when one of them is no larger than so many cubic centimetres'),
+    'withUsualParts?': yes('The person has parts from other sets than those listed: the usual ones are counted too, as many as the boxes have room for'),
   }),
-  change: ({ project }, { fillAtMost, grouping, byFamily, commonFrom, commonUpTo }) => {
-    const { families, ...others } = project;
+  change: ({ project }, { fillAtMost, grouping, byFamily, commonFrom, commonUpTo, withUsualParts }) => {
+    const { families, withUsual, ...others } = project;
     const said = { ...(commonFrom && { commonFrom }), ...(commonUpTo !== undefined && { commonUpTo }) };
     const now = byFamily ?? families !== undefined;
     if (!now && (commonFrom || commonUpTo)) throw new Impossible('It is not sorted by family: say `byFamily` too');
     return {
-      ...others, fill: fillAtMost ?? project.fill, grouping: grouping ?? project.grouping,
+      ...others, ...((withUsualParts ?? withUsual) && { withUsual: true }),
+      fill: fillAtMost ?? project.fill, grouping: grouping ?? project.grouping,
       ...(now && { families: { ...USUAL_FAMILIES, ...families, ...said } }),
     };
   },
@@ -214,6 +225,7 @@ const planAnew = changes({
 });
 
 export const CHANGING = {
+  choose_mode: chooseMode,
   add_sets: addSets, change_set: changeSet, add_box: addBox, change_box: changeBox, name_places: namePlaces, pack_boxes: packBoxes,
   name_after_content: nameAfterContent, add_rule: addRule,
   switch_rule: switchRule, change_sorting: changeSorting, move_parts: moveParts, swap_cells: swapCells,

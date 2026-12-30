@@ -34,7 +34,14 @@ ask the person first, then `$YOBRIX catalogue`.
 3. Copy the file before the first change of a session, and say where: `do` has no undo. The server and the page do.
 4. Change, then read `after`: `withoutRoom.pieces` is to be 0, or the person is to know.
 
-- **From nothing**: `$YOBRIX new my-bricks.yobrix.json`, then `add_sets`, `add_box` for each kind of box, and `change_sorting` with `"byFamily": true`. Ask first for what
+- **For whom** (`mode` in `read_project`): when it is null, ask once, "for parents or for a collector?", then `choose_mode`. No part moves, and it can be changed later.
+  - `parents`: they are tired and want it done. Plain words, one question at a time, and the answer first: which box. Ask for the boxes, not for the sets. Do not
+    speak of rules, shares or litres unless they do.
+  - `collector`: exact numbers, sets, rules and choices are welcome.
+- **Boxes and no list of sets**: `new`, `choose_mode` with `parents`, then `add_box`. The usual parts of all the sets fill the boxes: the places are to be trusted, the
+  quantities are a guess (`quantitiesAreAGuess`), so never give them as counted. Sets may be added later; when all are listed, `change_sorting` with
+  `"withUsualParts": false`. A part that nobody listed has `goesWithThoseLikeIt` in `find_parts`.
+- **From nothing, with the sets**: `$YOBRIX new my-bricks.yobrix.json`, then `add_sets`, `add_box` for each kind of box, and `change_sorting` with `"byFamily": true`. Ask first for what
   is missing: the numbers of the sets, those that stay built, and how many boxes, with their cells and what they measure inside. Never invent the size
   of a box bought in a shop: ask for a ruler, or say that it is a guess. Answer with what goes in each box, then whether it is enough.
 - **New sets**: `add_sets`, then say which boxes receive something, by their names: `boxesThatReceivePieces`, also with `onlyTry`.

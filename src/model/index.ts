@@ -23,6 +23,7 @@ export { inPictures, type Pictured } from './print/in-pictures.ts';
 export { type ListLine, listByNumber, listByPlace, listBySet, readLines, type SetList } from './print/lists.ts';
 export { type LabelSettings, settingsOf } from './print/settings.ts';
 export { type Tile, tilesOf } from './print/tiles.ts';
-export { newProject, type Project, readProject, writeProject } from './project/project.ts';
+export { collectionOf } from './project/collection.ts';
+export { inMode, type Mode, newProject, type Project, readProject, writeProject } from './project/project.ts';
 export { ProjectError } from './project/reader.ts';
 export type { Rule } from './rules/rules.ts';

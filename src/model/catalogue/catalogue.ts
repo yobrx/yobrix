@@ -1,8 +1,9 @@
 // The catalogue as the rest of YoBriX asks it: the sets by number, what they hold, and the parts.
 import { PHOTOS_FILE, type Photos, photoOf } from './photos.ts';
+import { USUAL_FILE, type Usual, usualIn } from '../parts/usual.ts';
 import {
   type CatalogueFile, type Colour, type Content, FORMAT, MAIN_FILE, PICTURES, type PartInfo, type Pictures, type SetInfo,
-  type Shard, picturesFile, shardFile, shardOf,
+  type Shard, SHARDS, picturesFile, shardFile, shardOf,
 } from './types.ts';
 
 /** Gives a file of the catalogue as it is kept, compressed: from the disk, from a site, from what a browser keeps. */
@@ -27,6 +28,8 @@ export class Catalogue {
   readonly #parts: Map<string, number>;
   /** What was asked for, by name of file: once is enough. */
   readonly #asked = new Map<string, Promise<unknown>>();
+  #all: PartInfo[] | undefined;
+  #usual: Promise<Usual> | undefined;
 
   constructor(file: CatalogueFile, readFile: ReadFile) {
     this.#main = file;
@@ -74,6 +77,12 @@ export class Catalogue {
     };
   }
 
+  /** Every part there is. */
+  parts(): PartInfo[] {
+    this.#all ??= this.#main.parts.number.map((_, place) => this.partAt(place));
+    return this.#all;
+  }
+
   /** What one copy of a set holds; null when it is not known. */
   async content(said: string): Promise<Content | null> {
     const set = this.set(said);
@@ -100,6 +109,17 @@ export class Catalogue {
       const link = photoOf(photos, part);
       return link ? [[part.number, link]] : [];
     }));
+  }
+
+  /** The parts that people usually have. A catalogue made before there was a file of them has all that is needed to count them. */
+  usual(): Promise<Usual> {
+    this.#usual ??= this.#file<Usual>(USUAL_FILE).catch(async () => {
+      const files = Array.from({ length: SHARDS }, (_, i) => this.#file<Shard>(shardFile(i)));
+      return usualIn(this.#main, await Promise.all(files));
+    });
+    // What failed is asked again the next time.
+    this.#usual.catch(() => { this.#usual = undefined; });
+    return this.#usual;
   }
 
   #file<T>(name: string): Promise<T> {

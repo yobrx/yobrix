@@ -25,6 +25,7 @@ What follows `--` is good for any assistant that starts its own servers. Without
 | Tool | What it does |
 | --- | --- |
 | `read_project`, `read_cells` | The sets, the boxes, the rules and what is missing; what each cell holds |
+| `choose_mode` | For parents or for a collector: what the page shows, and how the assistant speaks |
 | `find_parts`, `find_sets`, `read_sets` | Where a part goes; a set of the catalogue; what a set would bring |
 | `add_sets`, `change_set` | Adds sets; changes how many there are, and whether they stay built |
 | `add_box`, `change_box`, `name_places` | Adds a kind of box; changes it; names boxes and cells, with a colour and a symbol |

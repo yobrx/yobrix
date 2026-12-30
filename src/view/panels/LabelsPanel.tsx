@@ -8,6 +8,7 @@ import {
   CONTENTS, type Faces, type LabelSettings, MOST_MARGIN, MOST_PLAY, PAPERS, type Paper, PRESETS, SWITCHES, type Switch, facesOf, presetOf,
 } from '../../model/print/settings.ts';
 import { withLabels } from '../../model/project/changes.ts';
+import { Fine } from '../Fine.tsx';
 import { Check, Empty, Field, Icon, Num } from '../basics.tsx';
 
 const useLabels = () => {
@@ -97,7 +98,7 @@ export function LabelsPanel() {
         ))}
       </div>
       <WhichFaces />
-      <OnThem />
+      <Fine><OnThem /></Fine>
     </div>
   );
 }

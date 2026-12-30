@@ -61,7 +61,7 @@ test('a project is read without being changed', async () => {
   const { cells } = await told('read_cells', { box: 'crate' });
   assert.deepEqual(cells.flatMap(({ parts }) => parts ?? []).map(({ number }) => number).includes('3001'), true);
   assert.equal((await told('read_cells', { withEmpty: true })).cells.length, 6);
-  assert.deepEqual((await told('find_parts', { words: '3024pr1' })).notInTheSets, { number: '3024pr1', name: 'Plate 1 x 1, with "1" Print', category: 'Plates' });
+  assert.deepEqual((await told('find_parts', { words: '3024pr1' })).notInTheSets, { number: '3024pr1', name: 'Plate 1 x 1, with "1" Print', category: 'Plates', goesWithThoseLikeIt: { at: 'crate#2.1' } });
   assert.equal(writeProject(start), before);
 });
 
@@ -128,4 +128,14 @@ test('the boxes are named after what is in them, in the language of the person',
   assert.equal(unitNames?.[2], 'Mine');
   assert.deepEqual(autoNames, { 1: unitNames?.[1] });
   await assert.rejects(use('name_after_content', { language: 'de' }), /one of en, fr/);
+});
+
+test('the mode is told and chosen, and an empty project for parents starts with the usual parts', async () => {
+  assert.equal((await use('read_project')).told['mode' as never], null);
+  const parents = await changed('choose_mode', { mode: 'parents' });
+  assert.deepEqual(parents, { ...start, mode: 'parents' });
+  const blank = await changed('choose_mode', { mode: 'parents' }, newProject('New'));
+  assert.deepEqual([blank.mode, blank.withUsual, !!blank.families], ['parents', true, true]);
+  assert.equal((await changed('change_sorting', { withUsualParts: false }, blank)).withUsual, undefined);
+  await assert.rejects(use('choose_mode', { mode: 'robots' }), /one of parents, collector/);
 });

@@ -25,6 +25,7 @@ Ce qui suit `--` vaut pour tout assistant qui lance ses propres serveurs. Sans `
 | Outil | Ce qu'il fait |
 | --- | --- |
 | `read_project`, `read_cells` | Les sets, les boîtes, les règles et ce qui manque ; ce que contient chaque case |
+| `choose_mode` | Pour les parents ou pour un collectionneur : ce que montre la page, et comment parle l'assistant |
 | `find_parts`, `find_sets`, `read_sets` | Où va une pièce ; un set du catalogue ; ce qu'apporterait un set |
 | `add_sets`, `change_set` | Ajoute des sets ; change leur nombre, et s'ils restent montés |
 | `add_box`, `change_box`, `name_places` | Ajoute une sorte de boîte ; la change ; nomme boîtes et cases, avec une couleur et un symbole |

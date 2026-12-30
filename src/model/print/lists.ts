@@ -5,6 +5,7 @@ import { setNumber } from '../catalogue/catalogue.ts';
 import { type Container, cellKey } from '../containers/containers.ts';
 import { compareNumbers } from '../order.ts';
 import { type Collection, type OwnedSet, partsOfSets } from '../parts/parts.ts';
+import { collectionOf } from '../project/collection.ts';
 import { cellsInOrder } from '../plan/places.ts';
 import type { Cell, Plan } from '../plan/types.ts';
 import type { Project } from '../project/project.ts';
@@ -32,7 +33,7 @@ export function listByNumber({ filled, apart }: Contents, plan: Plan): ListLine[
 export async function readLines(
   { project, plan, collection }: { project: Project; plan: Plan; collection: Collection }, catalogue: Catalogue,
 ): Promise<{ contents: Contents; lines: ListLine[] }> {
-  const { parts } = await partsOfSets(project.sets.map((set) => ({ ...set, isBuilt: false })), catalogue);
+  const { parts } = await collectionOf({ ...project, sets: project.sets.map((set) => ({ ...set, isBuilt: false })) }, catalogue);
   const contents = contentsOf(plan, project, collection.parts, parts);
   return { contents, lines: listByNumber(contents, plan) };
 }

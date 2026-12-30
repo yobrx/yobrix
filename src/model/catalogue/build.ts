@@ -3,6 +3,7 @@ import { type Relation, basesOf } from './bases.ts';
 import { type Inside, type Inventories, type InventoryLine, contentsOf } from './contents.ts';
 import { rowsOf } from './csv.ts';
 import { PHOTOS_FILE, type Photos, photosIn } from './photos.ts';
+import { USUAL_FILE, type Usual, usualIn } from '../parts/usual.ts';
 import { type CatalogueFile, FORMAT, MAIN_FILE, SHARDS, type Shard, shardFile, shardOf } from './types.ts';
 
 /** The files needed, as Rebrickable names them, without `.csv.gz`. */
@@ -109,7 +110,7 @@ function picturesOf(parts: CatalogueFile['parts'], shards: Shard[], drawingOf: D
 
 export interface MadeCatalogue {
   /** By name. A set without any list of parts is left out: there is nothing to sort in it. */
-  files: Map<string, CatalogueFile | Shard | Photos>;
+  files: Map<string, CatalogueFile | Shard | Photos | Usual>;
   /** The drawings to make pictures of, in their order. */
   drawings: string[];
 }
@@ -129,10 +130,12 @@ export function buildCatalogue(readSource: ReadSource, measure: Measure, drawing
   }
   const drawings = picturesOf(known.parts, shards, drawingOf);
   const colours = [...rowsOf(readSource('colors'), 'colors', ['id', 'name', 'rgb'])].map(([id, name, hex]) => ({ id: Number(id), name, hex }));
+  const main: CatalogueFile = { format: FORMAT, ...known, colours, sets };
   return {
     drawings,
-    files: new Map<string, CatalogueFile | Shard | Photos>([
-      [MAIN_FILE, { format: FORMAT, ...known, colours, sets }],
+    files: new Map<string, CatalogueFile | Shard | Photos | Usual>([
+      [MAIN_FILE, main],
+      [USUAL_FILE, usualIn(main, shards)],
       [PHOTOS_FILE, photosIn(readSource('inventory_parts'))],
       ...shards.map((shard, i) => [shardFile(i), shard] as const),
     ]),

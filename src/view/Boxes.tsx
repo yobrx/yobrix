@@ -5,6 +5,7 @@ import type { Container } from '../model/containers/containers.ts';
 import { type Spot, spotsIn } from '../model/containers/layout.ts';
 import { placeKey, placeOf } from '../model/plan/held.ts';
 import { cellsInOrder } from '../model/plan/places.ts';
+import { familiesIn } from '../model/families/report.ts';
 import type { Cell } from '../model/plan/types.ts';
 import { cellLabel, unitLabel } from '../told/labels.ts';
 import { Badge, markStyle } from './Badge.tsx';
@@ -23,7 +24,8 @@ function classOf(cell: Cell, { screen: { place }, hands: { over }, found }: Desk
 
 function CellTile({ cell, container, spot, isDone }: { cell: Cell; container: Container; spot?: Spot; isDone: boolean }) {
   const desk = useDesk();
-  const { say, screen: { look, place }, hands } = desk;
+  const { say, screen: { look, place }, hands, isSimple, project: { families } } = desk;
+  const told = () => (isSimple ? familiesIn(cell, families ?? {}).map((family) => say(`family.${family}`)).join(', ') : labelsIn(cell));
   const { code, name } = cellLabel(container, cell);
   const share = Math.round(100 * cell.used / cell.capacity);
   const where: CSSProperties = { gridColumn: spot ? `${spot.column} / span ${cell.span}` : `span ${cell.span}`, gridRow: spot?.row };
@@ -44,7 +46,7 @@ function CellTile({ cell, container, spot, isDone }: { cell: Cell; container: Co
         hands.drop(cell);
       }}>
       {code && <b className="code">{code}</b>}
-      <span className="what">{name || labelsIn(cell)}</span>
+      <span className="what">{name || told()}</span>
       {isDone && <span className="tick" title={say('cell.away')}><Icon name="check" /></span>}
       {cell.items.length > 0 && (
         <span className="fill" title={say('cell.full', { share })}>
@@ -108,12 +110,12 @@ function Kind({ container, done }: { container: Container; done: Set<string> }) 
 }
 
 export function Boxes() {
-  const { say, project: { containers, held }, addBox } = useDesk();
+  const { say, project: { containers, held, withUsual }, addBox } = useDesk();
   const done = new Set(held?.filter(({ isDone }) => isDone).map(placeKey));
   if (!containers.length) {
     return (
       <Empty>
-        {say('page.noBoxes')}<br />
+        {say(withUsual ? 'page.noBoxesYet' : 'page.noBoxes')}<br />
         <button type="button" className="btn main" onClick={addBox}><Icon name="plus" />{say('do.addBox')}</button>
       </Empty>
     );

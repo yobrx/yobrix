@@ -21,7 +21,7 @@ function useKept<T extends string>(isOurs: boolean, name: string, among: readonl
   }] as const;
 }
 
-export function useScreen({ zones: { panels, files }, root, theme: given }: Around) {
+export function useScreen({ zones: { files }, root, theme: given }: Around, panels: readonly Panel[]) {
   const [place, setPlace] = useState<CellPlace | null>(null);
   const [last, setPanel] = useKept(files, 'panel', PANELS, 'summary');
   const panel = panels.includes(last) ? last : panels[0];

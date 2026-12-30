@@ -13,6 +13,14 @@ const MOST = 60;
 /** How long one stops typing before the pictures are asked for, in milliseconds. */
 const PAUSE = 120;
 
+export interface Found {
+  parts: PartTotal[];
+  /** By `placeKey`: see `findCells`. */
+  cells: Set<string>;
+  /** Where the parts would go that the plan does not know, by number. */
+  likely?: Map<string, Cell[]>;
+}
+
 export interface Finds {
   parts: { part: PartTotal; cells: Cell[] }[];
   /** How many parts are not shown. */
@@ -22,9 +30,9 @@ export interface Finds {
 }
 
 /** The place that holds the most pieces of what is found comes first: it is nearly always the one that is looked for. */
-export function findsOf(plan: Plan, { parts, cells }: { parts: PartTotal[]; cells: Set<string> }): Finds {
+export function findsOf(plan: Plan, { parts, cells, likely }: Found): Finds {
   const places = placesOf(plan);
-  const found = parts.map((part) => ({ part, cells: places.get(part.number) ?? [] }));
+  const found = parts.map((part) => ({ part, cells: places.get(part.number) ?? likely?.get(part.number) ?? [] }));
   const counts = new Map<string, number>();
   for (const { part, cells: [cell] } of found)
     if (cell) counts.set(placeKey(cell), (counts.get(placeKey(cell)) ?? 0) + part.quantity);

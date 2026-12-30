@@ -41,7 +41,7 @@ export const List = ({ title, told, children }: { title: string; told?: string; 
   return (
     <article className="list">
       <h1>{title}</h1>
-      <p className="muted">{project.name} · {told ?? say('print.quantities')}</p>
+      <p className="muted">{project.name} · {told ?? say('print.quantities')}{project.withUsual && ` ${say('print.usual')}`}</p>
       {children}
       <p className="muted small">{say('page.credit')}</p>
     </article>

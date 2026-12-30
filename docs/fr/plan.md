@@ -23,6 +23,13 @@ Avec `families`, les étapes 2 à 4 sont autres : voir [trier par famille](famil
 
 `fill` est la part d'une case que l'on peut remplir. Les briques laissent des vides entre elles, et une main doit y entrer : 0,75 est un bon début.
 
+## Les pièces habituelles
+
+Avec `withUsual`, pour qui ne donne pas la liste de tous ses sets, les pièces des sets ne sont pas seules : les 1500 sortes les plus vues dans les sets depuis 2005 s'y ajoutent,
+dans leurs proportions habituelles. Les boîtes disent combien : 60 % de la place d'une boîte, 40 % de celle d'une valisette, moins ce que prennent les pièces des sets. Une petite place ne reçoit que les sortes les plus habituelles.
+
+Les quantités sont alors une estimation. Quand les boîtes ou les sets changent, elles changent aussi, et le plan avec elles, sauf [ce qui ne bouge plus](#ce-qui-ne-bouge-plus).
+
 ## Vos règles
 
 | Sorte | Ce qu'elle fait |

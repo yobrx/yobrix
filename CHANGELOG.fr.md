@@ -2,6 +2,13 @@
 
 Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent. *[In English](CHANGELOG.md)*
 
+## 0.15.0, 2026-12-30
+
+- **Pour les parents, ou pour un collectionneur** : un nouveau projet demande pour qui vous rangez. Pour les parents, la page montre d'abord la recherche, puis les boîtes, les sets et les étiquettes ; les règles et les réglages fins ne sont plus en vue. Le menu **Affichage** le change à tout moment : aucune pièce ne bouge, et rien n'est perdu. Un projet que vous avez déjà montre tout, comme avant.
+- **Des boîtes suffisent pour commencer** : sans aucun set, YoBriX remplit vos boîtes avec les pièces que les sets contiennent d'habitude, dans leurs proportions habituelles. Les endroits comptent ; les quantités sont une estimation, et c'est dit. Les sets que vous ajoutez rendent le plan plus juste, et **J'ai aussi d'autres pièces que celles de ces sets** dit si les pièces habituelles comptent encore.
+- **Une pièce que personne n'a comptée a aussi sa place** : quand les pièces habituelles comptent, la recherche regarde dans tout le catalogue, et dit avec lesquelles la ranger.
+- **Claude sait pour qui c'est** : il lit le mode, le demande quand il n'y en a pas, et parle en conséquence ; `choose_mode` le change.
+
 ## 0.14.0, 2026-12-30
 
 - **La recherche montre des images, sur toute la page** : chaque pièce trouvée avec son image, la boîte où elle va en grand, sa sorte (« Boîte 2 L », « Sachet 3 L »), et la grande boîte qui la contient. Avant, il fallait ouvrir un panneau et lire un tableau qui prenait la moitié d'un téléphone. L'endroit le plus probable vient en premier, et appuyer dessus ouvre la boîte.

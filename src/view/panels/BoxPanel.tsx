@@ -10,6 +10,7 @@ import { nameWithCode, nameWithoutCode } from '../../model/project/moves.ts';
 import { unitLabel } from '../../told/labels.ts';
 import { Badge } from '../Badge.tsx';
 import { Check, Empty, Field, Icon, Num, Text } from '../basics.tsx';
+import { Fine } from '../Fine.tsx';
 
 const CUBIC_MM = 1e6;
 const SIDES = ['length', 'width', 'height'] as const;
@@ -33,11 +34,13 @@ function MarkFields({ container, unit }: { container: Container; unit: number })
           {SYMBOLS.map((one) => <option key={one} value={one}>{say(`symbol.${one}`)}</option>)}
         </select>
       </Field>
-      <Field label={say('box.shade')}>
-        <Num value={mark.shade ?? null} least={1} most={SHADES} whole onChange={(shade) => set({ shade })}
-          onEmpty={() => set({ shade: undefined })} />
-      </Field>
-      <Check label={say('box.pale')} checked={!!mark.isPale} onChange={(on) => set({ isPale: on || undefined })} />
+      <Fine>
+        <Field label={say('box.shade')}>
+          <Num value={mark.shade ?? null} least={1} most={SHADES} whole onChange={(shade) => set({ shade })}
+            onEmpty={() => set({ shade: undefined })} />
+        </Field>
+        <Check label={say('box.pale')} checked={!!mark.isPale} onChange={(on) => set({ isPale: on || undefined })} />
+      </Fine>
     </>
   );
 }
@@ -158,10 +161,10 @@ function CellsFields({ container }: { container: Container }) {
           <Field label={say('box.layout')}>
             <Text value={layout ?? ''} placeholder="6 / 6" onChange={(text) => set({ layout: spotsIn(text, cells) ? text : undefined })} />
           </Field>
-          <Check label={say('box.removable')} checked={!!removable} onChange={(on) => set({ removable: on })} />
+          <Fine><Check label={say('box.removable')} checked={!!removable} onChange={(on) => set({ removable: on })} />
           {removable && (
             <Field label={say('box.walls')}><Text value={walls?.join(', ') ?? ''} onChange={(text) => set({ walls: numbersIn(text) })} /></Field>
-          )}
+          )}</Fine>
         </>
       )}
     </>
@@ -189,7 +192,7 @@ function BoxFields({ container, unit }: { container: Container; unit: number }) 
         </Field>
         <CellsFields container={container} />
         <SizeFields container={container} />
-        <OutsideFields container={container} />
+        <Fine><OutsideFields container={container} /></Fine>
         <Check label={say('box.used')} checked={!container.aside} onChange={(on) => set({ aside: !on })} />
         <button type="button" className="btn danger" onClick={removeBox}><Icon name="remove" />{say('do.removeBox')}</button>
       </fieldset>

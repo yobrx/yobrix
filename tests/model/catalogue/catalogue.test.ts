@@ -37,8 +37,8 @@ test('only the files of the sets asked for are read, and once', async () => {
   const catalogue = await smallCatalogue(asked);
   await Promise.all([catalogue.content('10'), catalogue.content('10-1')]);
   assert.deepEqual(asked, [MAIN_FILE, shardFile(shardOf('10-1'))]);
-  // The main one, and the links of the photos.
-  assert.equal(madeFiles().size, SHARDS + 2);
+  // The main one, the links of the photos and the usual parts.
+  assert.equal(madeFiles().size, SHARDS + 3);
 });
 
 test('a part has the picture of its drawing, and its prints have the same', async () => {

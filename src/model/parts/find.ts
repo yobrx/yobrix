@@ -1,5 +1,5 @@
 // Finds parts as a person asks for them: by a number, or by the words of a name.
-import type { PartTotal } from './parts.ts';
+import type { PartInfo } from '../catalogue/types.ts';
 
 /** Without capitals nor accents, as one types when in a hurry. */
 export const plain = (text: string): string => text.normalize('NFD').replace(/\p{M}/gu, '').toLocaleLowerCase('en').replaceAll('×', 'x');
@@ -44,7 +44,7 @@ const joined = (text: string): string => `${text} ${text.replace(/(\d) x (?=\d)/
  * A number alone is that of a part, or its beginning when no part has it. Of a category, only what it names first counts: "Wheels and
  * Tyres" does not make a tyre of a wheel.
  */
-export function findParts(parts: PartTotal[], said: string, others = NONE): PartTotal[] {
+export function findParts<T extends PartInfo>(parts: T[], said: string, others = NONE): T[] {
   const words = wordsOf(said);
   if (!words.length) return parts;
   const [first] = words;

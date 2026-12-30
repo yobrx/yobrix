@@ -26,12 +26,13 @@ function Place({ cell }: { cell: Cell }) {
 }
 
 export function Finds({ found }: { found: Parameters<typeof findsOf>[1] }) {
-  const { say, plan, catalogue, photos, onFault } = useDesk();
+  const { say, plan, catalogue, photos, onFault, project: { withUsual } } = useDesk();
   const finds = useMemo(() => findsOf(plan, found), [plan, found]);
   const pictures = usePictures(finds, catalogue, photos ?? null, onFault);
   if (!finds.parts.length && !finds.named.length) return <main><Empty>{say('page.notFound')}</Empty></main>;
   return (
     <main>
+      {found.likely && finds.parts.length > 0 && <p className="muted">{say('find.likely')}</p>}
       <ul className="finds">
         {finds.parts.map(({ part: { number, name, quantity }, cells }) => (
           <li key={number}>
@@ -39,7 +40,7 @@ export function Finds({ found }: { found: Parameters<typeof findsOf>[1] }) {
             {cells.map((cell) => <Place key={placeKey(cell)} cell={cell} />)}
             {!cells.length && <p className="find-place muted">{say('parts.nowhere')}</p>}
             <p className="find-name">{name}</p>
-            <p className="muted small">{number} · {say('print.times', { count: quantity })}</p>
+            <p className="muted small">{number}{!withUsual && ` · ${say('print.times', { count: quantity })}`}</p>
           </li>
         ))}
       </ul>

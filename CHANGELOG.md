@@ -10,6 +10,7 @@ Each version, the last one first, in the words of those who use it. *[En frança
 - **The settings stay with the parents**: they are behind a small multiplication.
 - **A label with its colours for each box**, to print and to stick on.
 - **Claude plays too**: it says the next challenge, to the child or to the parent, and `win_star` gives the star; `place_colour` changes the box of a colour.
+- **For the pages that show a piece of YoBriX**: the file `yobrix.js` now weighs 146 KB packed, 6 more than before.
 
 ## 0.15.0, 2026-12-30
 

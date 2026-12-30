@@ -5,7 +5,7 @@ description: Check a change of YoBriX before it is committed or shown. Use at th
 
 # Check a change
 
-1. `npm run typecheck && npm test`. When `tests/quality.test.ts` fails, cut the code as it says; never add to `tests/quality.known.json`.
+1. `npm run typecheck && npm run build && npm test`. When `tests/quality.test.ts` fails, cut the code as it says; never add to `tests/quality.known.json`.
 2. If `src/model/plan` or `src/model/rules` changed: make the plan of [the example](../../../examples/shelf.yobrix.json) before and after, with a catalogue in `data/catalogue`, and compare
    them. A part that moves is a bug, unless it is the aim of the change, which is then told to the user.
 3. If the catalogue changed: `npm run yobrix -- catalogue` again. The numbers of sets, of parts and of measured parts must not go down.

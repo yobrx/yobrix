@@ -29,7 +29,7 @@ project is `examples/playroom.yobrix.json`: never one's own. It needs Chrome, ff
 ## Checking
 
 ```bash
-npm run typecheck && npm test
+npm run typecheck && npm run build && npm test
 npm run hooks
 ```
 

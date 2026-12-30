@@ -29,7 +29,7 @@ seulement. Leur projet est `examples/playroom.yobrix.json` : jamais le sien. Il 
 ## Vérifier
 
 ```bash
-npm run typecheck && npm test
+npm run typecheck && npm run build && npm test
 npm run hooks
 ```
 

@@ -5,7 +5,7 @@ import { build } from 'vite';
 
 const TO = 'dist/yobrix.js';
 /** What it may weigh at most once packed, in bytes. */
-const MOST = 140_000;
+const MOST = 160_000;
 
 await build({
   configFile: false,

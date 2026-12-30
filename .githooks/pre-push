@@ -1,5 +1,5 @@
 #!/bin/sh
-# Before a push: the types and every test. `npm run hooks` puts it to work; `git push --no-verify` goes without it.
+# Before a push: the types, the build and every test, as GitHub does. `npm run hooks` puts it to work; `git push --no-verify` goes without it.
 cd "$(dirname "$0")/.." || exit 1
 . .githooks/say.sh
 
@@ -14,6 +14,6 @@ if [ ! -t 0 ]; then
 fi
 ready
 
-echo "Before the push: the types and every test."
-npm run --silent typecheck && node --test --test-reporter=dot 'tests/**/*.test.ts'
+echo "Before the push: the types, the build and every test."
+npm run --silent typecheck && npm run --silent build && node --test --test-reporter=dot 'tests/**/*.test.ts'
 finish "$?" "Nothing is pushed."

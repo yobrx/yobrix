@@ -10,6 +10,7 @@ Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent.
 - **Les réglages restent aux parents** : ils sont derrière une petite multiplication.
 - **Une étiquette de couleurs par boîte**, à imprimer et à coller.
 - **Claude joue aussi** : il dit le défi suivant, à l'enfant ou au parent, et `win_star` donne l'étoile ; `place_colour` change la boîte d'une couleur.
+- **Pour les pages qui montrent une pièce de YoBriX** : le fichier `yobrix.js` pèse maintenant 146 Ko compressé, 6 de plus qu'avant.
 
 ## 0.15.0, 2026-12-30
 

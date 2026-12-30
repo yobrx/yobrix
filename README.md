@@ -17,6 +17,7 @@ A flower is in one's hand: its name is enough to see its cell.
 
 - **All your sets at once**: their parts are added up, with those of their figures, and without the sets that stay built.
 - **No list of sets? Your boxes are enough**: it gives each family its place, from what sets usually hold. A mode for parents, and one for collectors.
+- **Children put away by themselves**: a few large boxes, sorted by colour, as [a game](docs/kids.md) with challenges and stars.
 - **It knows whether a part fits**: 38 785 parts have their size, and none is ever put where it does not go in. The others go with those like them, and are told.
 - **A part is in one place**: with its printed versions, unless no cell can hold them all.
 - **By family, if you like**: plates with plates, a cell for each common part, and the partitions to take out: see [sorting by family](docs/families.md).

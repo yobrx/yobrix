@@ -1,4 +1,5 @@
 // A project: the sets of a person, their containers and their rules, in a file they open and save. The plan is not in it: it is made again.
+import type { Playing } from '../colours/play.ts';
 import { FAMILIES, type FamilySettings, USUAL_FAMILIES } from '../families/families.ts';
 import type { OwnedSet } from '../parts/parts.ts';
 import type { Grouping } from '../plan/items.ts';
@@ -8,15 +9,16 @@ import type { Rule, RuleMatch, RuleTarget } from '../rules/rules.ts';
 import { containerOf, sizeOf } from './containers.ts';
 import { heldCellOf } from './held-cells.ts';
 import { labelSettingsOf } from './label-settings.ts';
+import { colourBoxesIn, playIn } from './played.ts';
 import { ProjectError, type Reader, readerOf } from './reader.ts';
 
 const VERSION = 1;
 
-/** For whom the page is: it shows more or less, and the plan does not depend on it. */
-export const MODES = ['parents', 'collector'] as const;
+/** For whom the page is: it shows more or less, and the plan does not depend on it. Children sort by colour, beside the plan. */
+export const MODES = ['kids', 'parents', 'collector'] as const;
 export type Mode = typeof MODES[number];
 
-export interface Project extends PlanSettings {
+export interface Project extends PlanSettings, Omit<Playing, 'containers'> {
   name: string;
   /** Without it, all is shown, as for a collector. */
   mode?: Mode;
@@ -112,6 +114,10 @@ export function readProject(text: string): Project {
   };
   if (reader.has('mode')) project.mode = reader.oneOf('mode', [...MODES]);
   if (reader.truth('withUsual')) project.withUsual = true;
+  const colourBoxes = reader.maybe('colourBoxes');
+  if (colourBoxes) project.colourBoxes = colourBoxesIn(colourBoxes);
+  const play = reader.maybe('play');
+  if (play) project.play = playIn(play);
   const families = reader.maybe('families');
   if (families) project.families = familiesOf(families);
   const labels = reader.maybe('labels');

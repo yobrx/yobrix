@@ -23,6 +23,7 @@ shown: a piece is the page with some of them only, never a copy of it.
 
 | Folder | Holds |
 | --- | --- |
+| `src/model/colours` | for children: the colours in the boxes, `boxes.ts`, and the game, `play.ts` |
 | `src/model/containers` | the boxes, their units and their cells, the partitions that come out, the boxes packed in others |
 | `src/model/families` | sorting by family: `place.ts` leads, `common.ts` gives the cells, `loads.ts` cuts a family in boxes |
 | `src/model/parts` | the sets of a person, added up in parts |

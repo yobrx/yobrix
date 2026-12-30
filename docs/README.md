@@ -3,6 +3,7 @@
 *[En français](fr/README.md)*
 
 - [The page](page.md): the gestures, the panels, the keys, and where your work is.
+- [For children](kids.md): sorting by colour, as a game with stars.
 - [How a plan is made](plan.md): the steps, the three rules that never bend, and yours.
 - [Sorting by family](families.md): what goes together, the cells of the common parts, the partitions to take out.
 - [Labels and lists](labels.md): which faces, the plan of a box, and how to print them.

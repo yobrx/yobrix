@@ -7,7 +7,9 @@ small one. The plan is not in it, but for the cells of `held`: it is made again 
 | --- | --- |
 | `yobrix` | The version of the format: 1 |
 | `name` | The name of the project |
-| `mode` | For whom it is, `parents` or `collector`: what [the page](page.md#for-parents-or-for-a-collector) shows. Left out, all is shown. The plan does not depend on it |
+| `mode` | For whom it is, `kids`, `parents` or `collector`: what [the page](page.md#for-children-parents-or-collectors) shows. Left out, all is shown. The plan does not depend on it |
+| `colourBoxes` | For [children](kids.md), the colours that stay in their box: `{ "red": { "container": "crate", "unit": 1 } }` |
+| `play` | The game: `stars`, from 0 to 3 for each colour, and `cups`, how many times everything was put away |
 | `sets` | `number` (`10305` or `10305-1`), `quantity`, `isBuilt` when it stays built, `withSpares` to sort its spare parts |
 | `withUsual` | There are other parts than those of the sets: [the usual ones](plan.md#the-usual-parts) are counted too |
 | `containers` | See below |

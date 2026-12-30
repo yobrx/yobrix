@@ -7,12 +7,13 @@ At the top the menus and the tools, in the middle your boxes with their cells, a
 
 ![The page in the dark](images/dark.webp)
 
-## For parents, or for a collector
+## For children, parents or collectors
 
-A new project asks who you are sorting for, and the menu **View** changes it at any time. No part moves, and nothing is lost: what is not in view is only hidden.
+A new project asks who you are sorting for, and the menu **View** changes it at any time. Nothing is lost: what is not in view is only hidden, and the plan of the parts does not move.
 
 | Mode | What the page shows |
 | --- | --- |
+| **For children** | One thing to do, large, then the boxes with their colours: see [for children](kids.md) |
 | **For parents** | The search first, then the boxes, the sets and the labels. **Parts** and **Rules** are hidden, and what is seldom changed is under **More settings** |
 | **For collectors** | Everything. It is also what a project shows that says nothing of it |
 

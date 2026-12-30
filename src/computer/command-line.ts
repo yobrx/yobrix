@@ -20,6 +20,7 @@ import { serveAssistant } from './mcp.ts';
 import { PORT, isBuilt, servePage } from './page.ts';
 import { Refusal, projectIn, whyOf } from './project-file.ts';
 import { completeSources } from './sources.ts';
+import { colourBoxesTold } from '../told/colours.ts';
 import { csvByNumber, csvByPlace, csvBySet } from '../told/csv.ts';
 import { placesTold, planTold } from '../told/plan.ts';
 import { Workbench } from './workbench.ts';
@@ -115,6 +116,7 @@ const COMMANDS = new Map<string, [number, Command]>(Object.entries({
   }],
   plan: [1, async ([file], { folder }, say, tell) => {
     const project = projectIn(file, say);
+    if (project.mode === 'kids') return colourBoxesTold(project, say).forEach(tell);
     const { plan, collection } = await planned(project, await catalogueIn(folder, say));
     for (const line of planTold(plan, project, collection, say)) tell(line);
   }],

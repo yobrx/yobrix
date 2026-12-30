@@ -7,7 +7,9 @@ est un petit. Le plan n'y est pas, sauf les cases de `held` : il est refait à c
 | --- | --- |
 | `yobrix` | La version du format : 1 |
 | `name` | Le nom du projet |
-| `mode` | Pour qui il est, `parents` ou `collector` : ce que montre [la page](page.md#pour-les-parents-ou-pour-un-collectionneur). Absent, tout est montré. Le plan n'en dépend pas |
+| `mode` | Pour qui il est, `kids`, `parents` ou `collector` : ce que montre [la page](page.md#pour-les-enfants-les-parents-ou-les-collectionneurs). Absent, tout est montré. Le plan n'en dépend pas |
+| `colourBoxes` | Pour [les enfants](kids.md), les couleurs qui restent dans leur boîte : `{ "red": { "container": "crate", "unit": 1 } }` |
+| `play` | Le jeu : `stars`, de 0 à 3 pour chaque couleur, et `cups`, combien de fois tout a été rangé |
 | `sets` | `number` (`10305` ou `10305-1`), `quantity`, `isBuilt` quand il reste monté, `withSpares` pour ranger ses pièces de rechange |
 | `withUsual` | Il y a d'autres pièces que celles des sets : [les pièces habituelles](plan.md#les-pièces-habituelles) comptent aussi |
 | `containers` | Voir plus bas |

@@ -137,5 +137,19 @@ test('the mode is told and chosen, and an empty project for parents starts with 
   const blank = await changed('choose_mode', { mode: 'parents' }, newProject('New'));
   assert.deepEqual([blank.mode, blank.withUsual, !!blank.families], ['parents', true, true]);
   assert.equal((await changed('change_sorting', { withUsualParts: false }, blank)).withUsual, undefined);
-  await assert.rejects(use('choose_mode', { mode: 'robots' }), /one of parents, collector/);
+  await assert.rejects(use('choose_mode', { mode: 'robots' }), /one of kids, parents, collector/);
+});
+
+test('for children, the box of each colour is told, a star is won, and nothing of it is done in another mode', async () => {
+  await assert.rejects(use('win_star', { colour: 'red' }), /mode kids/);
+  const kids = await changed('choose_mode', { mode: 'kids' });
+  const read = async (project: typeof kids) => (await use('read_project', {}, project)).told['kids' as never] as
+    { boxOfEachColour: { at: string; colours: string[] }[]; stars: { won: number }; nextChallenge: { colour: string; pieces: number } };
+  const { boxOfEachColour, nextChallenge } = await read(kids);
+  assert.deepEqual([boxOfEachColour.flatMap(({ colours }) => colours).length, nextChallenge.colour, nextChallenge.pieces], [12, 'red', 5]);
+  const starred = await changed('win_star', { colour: 'red' }, kids);
+  assert.deepEqual([(await read(starred)).stars.won, (await read(starred)).nextChallenge.colour], [1, 'orange']);
+  const placed = await changed('place_colour', { colour: 'red', at: 'tray#1' }, starred);
+  assert.ok((await read(placed)).boxOfEachColour.find(({ at }) => at === 'tray#1')?.colours.includes('red'));
+  await assert.rejects(use('place_colour', { colour: 'teal', at: 'crate#1' }, kids), /one of red/);
 });

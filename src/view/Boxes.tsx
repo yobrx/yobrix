@@ -110,12 +110,12 @@ function Kind({ container, done }: { container: Container; done: Set<string> }) 
 }
 
 export function Boxes() {
-  const { say, project: { containers, held, withUsual }, addBox } = useDesk();
+  const { say, project: { containers, held, withUsual }, addBox, isForKids } = useDesk();
   const done = new Set(held?.filter(({ isDone }) => isDone).map(placeKey));
   if (!containers.length) {
     return (
       <Empty>
-        {say(withUsual ? 'page.noBoxesYet' : 'page.noBoxes')}<br />
+        {say(isForKids ? 'kids.noBoxes' : withUsual ? 'page.noBoxesYet' : 'page.noBoxes')}<br />
         <button type="button" className="btn main" onClick={addBox}><Icon name="plus" />{say('do.addBox')}</button>
       </Empty>
     );

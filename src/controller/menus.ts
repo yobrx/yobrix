@@ -1,7 +1,7 @@
 // The menus, as those of any application: what each line is called, what it does, and its keys.
 import type { Key } from '../i18n/words.ts';
 import type { Desk } from './desk.ts';
-import { PRINTS } from './printing.ts';
+import { printsFor } from './printing.ts';
 import { THEMES } from './screen.ts';
 import { MODES } from '../model/project/project.ts';
 
@@ -24,38 +24,39 @@ export interface Menu {
 
 const LANGUAGES = { en: 'English', fr: 'Français' } as const;
 
-const fileMenu = ({ say, files, printing, zones }: Desk): Line[][] => [
+const fileMenu = ({ say, files, printing, zones, isForKids }: Desk): Line[][] => [
   ...(zones.files ? [
     [{ id: 'new', label: say('do.new'), run: files.startAnew }, { id: 'open', label: say('do.open'), run: files.open, keys: 'mod+o' }],
     [{ id: 'save', label: say('do.save'), run: files.save, keys: 'mod+s' }, { id: 'saveAs', label: say('do.saveAs'), run: files.saveAs, keys: 'mod+shift+s' }],
   ] : []),
-  PRINTS.map((one) => ({ id: `print-${one}`, label: say(`print.${one}`), run: () => printing.show(one), keys: one === 'labels' ? 'mod+p' : undefined })),
+  printsFor(isForKids).map((one) => ({ id: `print-${one}`, label: say(`print.${one}`), run: () => printing.show(one), keys: one === 'labels' || one === 'colours' ? 'mod+p' : undefined })),
 ];
 
-const editMenu = ({ say, undo, redo, canUndo, canRedo }: Desk, search: () => void): Line[][] => [
+const editMenu = ({ say, undo, redo, canUndo, canRedo, isForKids }: Desk, search: () => void): Line[][] => [
   [
     { id: 'undo', label: say('do.undo'), run: undo, keys: 'mod+z', off: !canUndo },
     { id: 'redo', label: say('do.redo'), run: redo, keys: 'mod+shift+z', off: !canRedo },
   ],
-  [{ id: 'search', label: say('do.search'), run: search, keys: '/' }],
+  isForKids ? [] : [{ id: 'search', label: say('do.search'), run: search, keys: '/' }],
 ];
 
-const viewMenu = ({ say, screen, language, setLanguage, theme, zones, project, choose }: Desk): Line[][] => [
+const viewMenu = ({ say, screen, language, setLanguage, theme, zones, project, choose, isForKids, child }: Desk): Line[][] => [
+  isForKids ? [{ id: 'kids-screen', label: say('kids.screen'), run: child.close, off: !project.containers.length }] : [],
   zones.panels.map((panel) => ({ id: `panel-${panel}`, label: say(`panel.${panel}`), run: () => screen.open(panel), on: screen.panel === panel && !screen.isFolded })),
   zones.files ? MODES.map((one) => ({ id: one, label: say(`mode.${one}`), run: () => choose(one), on: (project.mode ?? 'collector') === one })) : [],
-  [{ id: 'empty', label: say('do.empty'), run: () => screen.showEmpty(!screen.showsEmpty), on: screen.showsEmpty }],
+  isForKids ? [] : [{ id: 'empty', label: say('do.empty'), run: () => screen.showEmpty(!screen.showsEmpty), on: screen.showsEmpty }],
   theme ? [] : THEMES.map((one) => ({ id: one, label: say(`do.${one}`), run: () => screen.setTheme(one), on: screen.theme === one })),
   setLanguage ? (['en', 'fr'] as const).map((one) => ({ id: one, label: LANGUAGES[one], run: () => setLanguage(one), on: language === one })) : [],
 ];
 
-const boxesMenu = ({ say, project, screen, box, addBox, removeBox, makeAnew, nameAll, toName }: Desk): Line[][] => [
+const boxesMenu = ({ say, project, screen, box, addBox, removeBox, makeAnew, nameAll, toName, isForKids }: Desk): Line[][] => [
   [
-    { id: 'addSet', label: say('do.addSet'), run: () => screen.open('sets') },
+    ...(isForKids ? [] : [{ id: 'addSet', label: say('do.addSet'), run: () => screen.open('sets') }]),
     { id: 'addBox', label: say('do.addBox'), run: addBox },
     { id: 'removeBox', label: say('do.removeBox'), run: removeBox, off: !box },
   ],
-  [{ id: 'nameAll', label: say('do.nameAll'), run: nameAll, off: !toName }],
-  [{ id: 'anew', label: say('do.anew'), run: makeAnew, off: !project.held?.length }],
+  isForKids ? [] : [{ id: 'nameAll', label: say('do.nameAll'), run: nameAll, off: !toName }],
+  isForKids ? [] : [{ id: 'anew', label: say('do.anew'), run: makeAnew, off: !project.held?.length }],
 ];
 
 /** What the keys do while one looks at what is going to be printed: the rest of the page is out of sight, and does not change. */

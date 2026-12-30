@@ -3,6 +3,7 @@
 *[In English](../README.md)*
 
 - [La page](page.md) : les gestes, les panneaux, les touches, et où est votre travail.
+- [Pour les enfants](kids.md) : trier par couleur, comme un jeu avec des étoiles.
 - [Comment se fait un plan](plan.md) : les étapes, les trois règles qui ne plient jamais, et les vôtres.
 - [Trier par famille](families.md) : ce qui va ensemble, les cases des pièces courantes, les cloisons à enlever.
 - [Les étiquettes et les listes](labels.md) : quelles faces, le plan d'une boîte, et comment les imprimer.

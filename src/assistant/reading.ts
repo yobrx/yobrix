@@ -5,6 +5,10 @@ import { pieceOf } from '../model/plan/items.ts';
 import { likelyCell } from '../model/plan/kin.ts';
 import { cellsInOrder, placesOf } from '../model/plan/places.ts';
 import type { Cell } from '../model/plan/types.ts';
+import { colourBoxesOf } from '../model/colours/boxes.ts';
+import { ALL_STARS, PIECES, challengeOf, starsWon } from '../model/colours/play.ts';
+import type { Project } from '../model/project/project.ts';
+import { boxCalled } from '../told/colours.ts';
 import { fields, listOf, text, whole, yes } from './fields.ts';
 import { Impossible, boxOf, cellSaid, partsSaid, rounded, summaryOf } from './scene.ts';
 import { reads } from './tool.ts';
@@ -12,8 +16,20 @@ import { reads } from './tool.ts';
 /** The most that is given at once: more is asked for by a narrower question. */
 const MOST = 200;
 
+/** What there is to say to a child: the box of each colour, and the next thing to do. */
+function forKids(project: Project) {
+  const next = challengeOf(project);
+  return {
+    boxOfEachColour: colourBoxesOf(project).filter(({ colours }) => colours.length)
+      .map((box) => ({ at: `${box.container.id}#${box.unit}`, called: boxCalled(box), colours: box.colours })),
+    stars: { won: starsWon(project), all: ALL_STARS, byColour: project.play?.stars ?? {}, cups: project.play?.cups ?? 0 },
+    nextChallenge: next && { colour: next.colour, pieces: next.step === 'last' ? 'all that are left' : PIECES[next.step], boxes: next.boxes.map(boxCalled) },
+  };
+}
+
 const readProject = reads({
-  about: 'The project: for whom it is (`mode`), its sets, its boxes with their sizes in millimetres, its rules in their order, and how the plan goes. Start with it.',
+  about: 'The project: for whom it is (`mode`), its sets, its boxes with their sizes in millimetres, its rules in their order, and how the plan goes. In the mode `kids`, '
+    + '`kids` says the box of each colour, the stars and the next challenge: the plan by sort of part does not count then. Start with it.',
   takes: fields({}),
   run: (scene) => {
     const { project: { name, fill, grouping, families, sets, containers, rules, held, mode, withUsual }, catalogue } = scene;
@@ -21,7 +37,7 @@ const readProject = reads({
       name, mode: mode ?? null, withUsualParts: withUsual ?? false, fillAtMost: fill, grouping, families: families ?? null,
       sets: sets.map((set) => ({ ...set, name: catalogue.set(set.number)?.name ?? null })),
       boxes: containers, rules, cellsPutAway: held?.filter(({ isDone }) => isDone).length ?? 0, planIsKept: held !== undefined,
-      plan: summaryOf(scene),
+      ...(mode === 'kids' && { kids: forKids(scene.project) }), plan: summaryOf(scene),
     };
   },
 });

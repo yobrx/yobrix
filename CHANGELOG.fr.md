@@ -2,6 +2,15 @@
 
 Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent. *[In English](CHANGELOG.md)*
 
+## 0.16.0, 2026-12-30
+
+- **Pour les enfants** : un troisième mode, qui trie par couleur dans quelques grandes boîtes. Dites quelles boîtes vous avez : chacune des douze couleurs a la sienne, ou la partage avec une couleur qui lui ressemble.
+- **Un jeu** : une seule chose à faire à la fois, « Range 5 pièces rouges », avec la couleur et la boîte en grand ; puis une étoile, et le défi suivant. Trois étoiles par couleur, et une coupe quand tout est rangé. Rien n'est chronométré. Ce qui a une étoile garde sa boîte, même quand vous en ajoutez d'autres.
+- **Sans savoir lire** : des couleurs, de grands codes, et une voix si on le veut, celle de l'ordinateur lui-même : rien n'est envoyé nulle part.
+- **Les réglages restent aux parents** : ils sont derrière une petite multiplication.
+- **Une étiquette de couleurs par boîte**, à imprimer et à coller.
+- **Claude joue aussi** : il dit le défi suivant, à l'enfant ou au parent, et `win_star` donne l'étoile ; `place_colour` change la boîte d'une couleur.
+
 ## 0.15.0, 2026-12-30
 
 - **Pour les parents, ou pour un collectionneur** : un nouveau projet demande pour qui vous rangez. Pour les parents, la page montre d'abord la recherche, puis les boîtes, les sets et les étiquettes ; les règles et les réglages fins ne sont plus en vue. Le menu **Affichage** le change à tout moment : aucune pièce ne bouge, et rien n'est perdu. Un projet que vous avez déjà montre tout, comme avant.

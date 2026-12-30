@@ -67,15 +67,21 @@ function Search({ field }: { field: RefObject<HTMLInputElement | null> }) {
 export const SearchBar = ({ field }: { field: RefObject<HTMLInputElement | null> }) => <div className="bar tools"><Search field={field} /></div>;
 
 export function ToolBar({ field }: { field: RefObject<HTMLInputElement | null> }) {
-  const { say, project, collection, plan, canUndo, canRedo, undo, redo, addBox, makeAnew, files, zones, isSimple, screen } = useDesk();
+  const { say, project, collection, plan, canUndo, canRedo, undo, redo, addBox, makeAnew, files, zones, screen } = useDesk();
+  const { isSimple, isForKids, child } = useDesk();
   return (
     <div className="bar tools">
-      {isSimple && <Search field={field} />}
+      {isForKids && (
+        <button type="button" className="btn main" disabled={!project.containers.length} onClick={child.close}>
+          <Icon name="star" />{say('kids.screen')}
+        </button>
+      )}
+      {isSimple && !isForKids && <Search field={field} />}
       <button type="button" className="btn" hidden={!zones.panels.includes('sets')} onClick={() => screen.open('sets')}><Icon name="set" /><span>{say('do.addSet')}</span></button>
       <button type="button" className="btn" onClick={addBox}><Icon name="box" /><span>{say('do.addBox')}</span></button>
       {!isSimple && <Search field={field} />}
-      <span className="muted counts">{collectionTold(collection, plan, say, project.withUsual)}</span>
-      {project.held && <button type="button" className="btn" title={say('page.held')} onClick={makeAnew}><Icon name="anew" /><span>{say('do.anew')}</span></button>}
+      {isForKids ? <span className="grow" /> : <span className="muted counts">{collectionTold(collection, plan, say, project.withUsual)}</span>}
+      {project.held && !isForKids && <button type="button" className="btn" title={say('page.held')} onClick={makeAnew}><Icon name="anew" /><span>{say('do.anew')}</span></button>}
       <IconButton name="undo" label={say('do.undo')} off={!canUndo} onPress={undo} />
       <IconButton name="redo" label={say('do.redo')} off={!canRedo} onPress={redo} />
       {zones.files && <IconButton name="save" label={say('do.save')} onPress={files.save} main />}

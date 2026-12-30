@@ -10,7 +10,7 @@ import { servePage } from '../src/computer/page.ts';
 import { Workbench } from '../src/computer/workbench.ts';
 import { type Key, type Language, type Say, sayIn } from '../src/i18n/words.ts';
 import { openCatalogue } from '../src/model/catalogue/catalogue.ts';
-import { type Project, writeProject } from '../src/model/project/project.ts';
+import { type Project, newProject, writeProject } from '../src/model/project/project.ts';
 import { type Page, type Point, type Screen, inChrome, wait } from './look/chrome.ts';
 import { Hand } from './look/hand.ts';
 import { playroom } from './look/playroom.ts';
@@ -69,7 +69,19 @@ const lidOnly = (project: Project): Project => ({ ...project, labels: { paper: '
 /** A sheet of a PDF, as it comes out of the printer. */
 const printed = (asked: string, sheet = 1, project?: Scene['project']): Scene => ({ screen: DESK, asked: `?print=${asked}`, sheet, project, act: pictured });
 
+/** A child's room: two crates and four boxes, and some stars already. */
+const bedroom = (): Project => ({
+  ...newProject('Room'), mode: 'kids', play: { stars: { red: 2, orange: 1, yellow: 1, green: 1, blue: 1 }, cups: 0 },
+  containers: [
+    { id: 'crate', name: 'Crate', count: 2, cells: 1, litres: 38, inside: null, unitCodes: { 1: 'A', 2: 'B' } },
+    { id: 'box', name: 'Box', count: 4, cells: 1, litres: 10, inside: null, unitCodes: { 1: 'C', 2: 'D', 3: 'E', 4: 'F' } },
+  ],
+});
+
 const SCENES: Record<string, Scene> = {
+  // The browser takes a moment to know its voices.
+  kids: { screen: { width: 1000, height: 760 }, project: bedroom, act: ({ page }) => page.until('.kids-bar [aria-pressed]') },
+  'pdf-colours': printed('colours', 1, bedroom),
   'pdf-boxes': printed('boxes'), 'pdf-tree': printed('tree'), 'pdf-tree-answers': printed('tree', 2), 'pdf-pictures': printed('inPictures'),
   'pdf-by-number': printed('byNumber'), 'pdf-by-place': printed('byPlace'), 'pdf-by-set': printed('bySet'),
   'pdf-labels': printed('labels', 1, boxesOnly),
@@ -139,7 +151,7 @@ async function take(page: Page, name: string, lang: Language): Promise<void> {
     await wait(200);
     await page.run((spoken) => localStorage.setItem('yobrix language', spoken), lang);
     await page.ask('Page.navigate', { url: home + asked });
-    await page.until(asked ? '.print-room' : '.cell');
+    await page.until(asked ? '.print-room' : '.cell, .to-do');
     const to = path.join(lang === 'en' ? 'docs/images' : `docs/${lang}/images`, `${name}.${film ? 'gif' : 'webp'}`);
     mkdirSync(path.dirname(to), { recursive: true });
     const shown = { page, say, file };

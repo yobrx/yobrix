@@ -22,6 +22,7 @@ to buy if I take cases of 22 cells of 58 x 58 x 51 mm for the small parts, and p
 ```
 
 - "We are parents with a big tub of parts and no list of sets. I have six boxes of 2 litres and two cases of 22 cells: what goes where?"
+- "My children are 4 and 8, and we have six large boxes: make it a game where they sort by colour."
 - "I do not want to measure everything: which sizes do you really need?"
 - "Sort by family: plates with plates, wheels with wheels. The parts I have a lot of get a cell of their own."
 - "Explain to me in five lines how you sorted, as if I had never done it."

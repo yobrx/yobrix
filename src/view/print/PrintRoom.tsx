@@ -3,6 +3,7 @@ import { useDesk } from '../../controller/desk.ts';
 import type { Print } from '../../controller/printing.ts';
 import { Check, Field, Icon } from '../basics.tsx';
 import { BoxLabels } from './BoxLabels.tsx';
+import { ColourLabels } from './ColourLabels.tsx';
 import { DecisionTree } from './DecisionTree.tsx';
 import { ListByNumber, ListByPlace, ListBySet } from './Lists.tsx';
 import { ListInPictures } from './PictureList.tsx';
@@ -10,7 +11,7 @@ import { Sheets } from './Sheets.tsx';
 
 const SHOWN: Record<Print, () => React.ReactNode> = {
   labels: Sheets, boxes: BoxLabels, byNumber: ListByNumber, bySet: ListBySet, byPlace: ListByPlace, inPictures: ListInPictures,
-  tree: DecisionTree,
+  tree: DecisionTree, colours: ColourLabels,
 };
 
 /** How many sheets there are, and what does not hold on them. */
@@ -60,7 +61,8 @@ export function PrintRoom() {
         <button type="button" className="btn" autoFocus onClick={() => show(null)}><Icon name="close" />{say('print.back')}</button>
         <h1>{say(`print.${shown}`)}</h1>
         {shown === 'labels' && ready && <LabelsBar />}
-        {shown === 'boxes' ? <Check label={say('print.withCells')} checked={withCells} onChange={setWithCells} /> : <PhotosBar />}
+        {shown === 'boxes' && <Check label={say('print.withCells')} checked={withCells} onChange={setWithCells} />}
+        {shown !== 'boxes' && shown !== 'colours' && <PhotosBar />}
         <span className="grow" />
         <span className="muted small">{say('print.advice')}</span>
         <button type="button" className="btn main" disabled={!ready} onClick={print}><Icon name="print" />{say('print.go')}</button>

@@ -2,6 +2,15 @@
 
 Each version, the last one first, in the words of those who use it. *[En français](CHANGELOG.fr.md)*
 
+## 0.16.0, 2026-12-30
+
+- **For children**: a third mode, that sorts by colour in a few large boxes. Say what boxes you have: each of twelve colours gets its own, or shares one with a colour that looks like it.
+- **A game**: one thing to do at a time, "Put away 5 red pieces", with the colour and the box in large; then a star, and the next one. Three stars for each colour, and a cup when everything is put away. Nothing is timed. What has a star keeps its box, even when you add others.
+- **Without reading**: colours, large codes, and a voice when one wants it, that of the computer itself: nothing is sent anywhere.
+- **The settings stay with the parents**: they are behind a small multiplication.
+- **A label with its colours for each box**, to print and to stick on.
+- **Claude plays too**: it says the next challenge, to the child or to the parent, and `win_star` gives the star; `place_colour` changes the box of a colour.
+
 ## 0.15.0, 2026-12-30
 
 - **For parents, or for a collector**: a new project asks who you are sorting for. For parents, the page shows the search first, then the boxes, the sets and the labels; the rules and the fine settings are out of the way. The menu **View** changes it at any time: no part moves, and nothing is lost. A project you already have shows all it did.

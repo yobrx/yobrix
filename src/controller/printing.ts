@@ -9,8 +9,10 @@ import type { Around } from './desk.ts';
 import { photosHere, useGettingPhotos } from './photos.ts';
 import type { Work } from './work.ts';
 
-export const PRINTS = ['labels', 'boxes', 'byNumber', 'bySet', 'byPlace', 'inPictures', 'tree'] as const;
+export const PRINTS = ['labels', 'boxes', 'byNumber', 'bySet', 'byPlace', 'inPictures', 'tree', 'colours'] as const;
 export type Print = typeof PRINTS[number];
+/** What there is to print: children have a label with the colours of each box, and the others all the rest. */
+export const printsFor = (isForKids: boolean): Print[] => PRINTS.filter((one) => (one === 'colours') === isForKids);
 
 export interface Ready {
   contents: Contents;

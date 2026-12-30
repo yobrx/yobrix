@@ -34,7 +34,11 @@ ask the person first, then `$YOBRIX catalogue`.
 3. Copy the file before the first change of a session, and say where: `do` has no undo. The server and the page do.
 4. Change, then read `after`: `withoutRoom.pieces` is to be 0, or the person is to know.
 
-- **For whom** (`mode` in `read_project`): when it is null, ask once, "for parents or for a collector?", then `choose_mode`. No part moves, and it can be changed later.
+- **For whom** (`mode` in `read_project`): when it is null, ask once, "for children, for parents or for a collector?", then `choose_mode`. No part moves, and it can be changed later.
+  - `kids`: sorted by colour in a few large boxes, never by sort of part, so `find_parts` and the plan do not answer: look at the colour, then at `kids.boxOfEachColour` in
+    `read_project`. Speak to whoever speaks to you. To a child: one short warm sentence, `nextChallenge` alone ("Put away 5 red pieces, in box C!"), then `win_star`
+    only once they say it is done, and cheer. No numbers of parts, nothing that hurries or scolds. To the parent: ask for the boxes with `add_box`, give the codes with
+    `name_places`, `place_colour` when they want a colour elsewhere, and the labels with `?print=colours`.
   - `parents`: they are tired and want it done. Plain words, one question at a time, and the answer first: which box. Ask for the boxes, not for the sets. Do not
     speak of rules, shares or litres unless they do.
   - `collector`: exact numbers, sets, rules and choices are welcome.

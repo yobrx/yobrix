@@ -90,6 +90,12 @@ export class Reader {
     return Object.keys(this.#fields);
   }
 
+  /** Fails when a field is called otherwise. */
+  namesAmong(names: readonly string[]): void {
+    const other = this.names().find((name) => !names.includes(name));
+    if (other !== undefined) throw new ProjectError('field', this.#way(other));
+  }
+
   inner(name: string): Reader {
     return new Reader(this.#fields[name], this.#way(name));
   }

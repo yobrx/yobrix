@@ -3,6 +3,8 @@ import { type Language, sayIn } from '../i18n/words.ts';
 import type { Container, Size } from '../model/containers/containers.ts';
 import { carriedIn, unitKey } from '../model/containers/nesting.ts';
 import { COLOURS, type Mark, SYMBOLS } from '../model/containers/marks.ts';
+import { PART_COLOURS, type PartColour } from '../model/colours/colours.ts';
+import { STEPS, starsOf, withColourIn, withStar } from '../model/colours/play.ts';
 import { USUAL_FAMILIES } from '../model/families/families.ts';
 import type { OwnedSet } from '../model/parts/parts.ts';
 import type { Grouping } from '../model/plan/items.ts';
@@ -30,8 +32,32 @@ const ABOUT_BOX = {
 const chooseMode = changes<{ mode: Mode }>({
   about: 'For whom the project is. It changes what the page shows, and no part moves. In an empty project, `parents` also sorts by family and counts the '
     + 'usual parts, so that boxes are enough to start, without any set.',
-  takes: fields({ mode: oneOf(MODES, 'parents: simple words, few questions, boxes first. collector: everything can be set') }),
+  takes: fields({ mode: oneOf(MODES, 'kids: a few large boxes sorted by colour, and a game. parents: simple words, few questions, boxes first. collector: everything can be set') }),
   change: ({ project }, { mode }) => inMode(project, mode),
+});
+
+const COLOUR = oneOf(PART_COLOURS, 'The colour, with all its shades');
+const onlyForKids = ({ project }: Scene): void => {
+  if (project.mode !== 'kids') throw new Impossible('Only a project in the mode kids is sorted by colour: see choose_mode');
+};
+const placeColour = changes<{ colour: PartColour; at: string }>({
+  about: 'In the mode `kids`: the box where a colour goes. The others stay where they are. Ask first when it has stars: its pieces are in a box for real.',
+  takes: fields({ colour: COLOUR, at: text('A box, as `at` in read_project: crate#2') }),
+  change: (scene, { colour, at }) => {
+    onlyForKids(scene);
+    const { box, unit } = placeIn(scene.project, at);
+    return withColourIn(scene.project, colour, { container: box.id, unit });
+  },
+});
+const winStar = changes<{ colour: PartColour }>({
+  about: 'In the mode `kids`: gives a star for a colour, once the child or the parent says that its challenge is done. Never before.',
+  takes: fields({ colour: COLOUR }),
+  change: (scene, { colour }) => {
+    onlyForKids(scene);
+    if (starsOf(scene.project, colour) >= STEPS.length) throw new Impossible(`All the stars of ${colour} are won`);
+    if (!scene.project.containers.length) throw new Impossible('There is no box yet');
+    return withStar(scene.project, colour);
+  },
 });
 
 const LITRE = 1_000_000;
@@ -225,7 +251,7 @@ const planAnew = changes({
 });
 
 export const CHANGING = {
-  choose_mode: chooseMode,
+  choose_mode: chooseMode, place_colour: placeColour, win_star: winStar,
   add_sets: addSets, change_set: changeSet, add_box: addBox, change_box: changeBox, name_places: namePlaces, pack_boxes: packBoxes,
   name_after_content: nameAfterContent, add_rule: addRule,
   switch_rule: switchRule, change_sorting: changeSorting, move_parts: moveParts, swap_cells: swapCells,

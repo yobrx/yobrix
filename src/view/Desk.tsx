@@ -8,12 +8,15 @@ import type { Catalogue } from '../model/catalogue/catalogue.ts';
 import type { Project } from '../model/project/project.ts';
 import { MenuBar, SearchBar, ToolBar } from './Bars.tsx';
 import { Boxes } from './Boxes.tsx';
+import { ColourBoxes } from './ColourBoxes.tsx';
 import { Finds } from './Finds.tsx';
+import { Kids } from './Kids.tsx';
 import { Start } from './Start.tsx';
 import { IconButton } from './basics.tsx';
 import { AssistantPanel } from './panels/AssistantPanel.tsx';
 import { BoxPanel } from './panels/BoxPanel.tsx';
 import { CellPanel } from './panels/CellPanel.tsx';
+import { ColoursPanel } from './panels/ColoursPanel.tsx';
 import { LabelsPanel } from './panels/LabelsPanel.tsx';
 import { PartsPanel } from './panels/PartsPanel.tsx';
 import { RulesPanel } from './panels/RulesPanel.tsx';
@@ -22,6 +25,7 @@ import { SummaryPanel } from './panels/SummaryPanel.tsx';
 import { PrintRoom } from './print/PrintRoom.tsx';
 
 const SHOWN: Record<Panel, () => React.ReactNode> = {
+  colours: ColoursPanel,
   summary: SummaryPanel, cell: CellPanel, box: BoxPanel, sets: SetsPanel, parts: PartsPanel, rules: RulesPanel, labels: LabelsPanel,
   assistant: AssistantPanel,
 };
@@ -57,10 +61,14 @@ function Page() {
   const desk = useDesk();
   const field = useRef<HTMLInputElement>(null);
   const menus = menusOf(desk, () => field.current?.focus());
-  useShortcuts(desk.printing.shown ? printLines(desk) : menus.flatMap(({ groups }) => groups.flat()), desk.root);
-  const { zones, found, isUnsaid, isSimple } = desk;
-  const isFinding = !!found && zones.tools !== null;
+  const { isLocked } = desk.child;
+  // A child who presses the keys opens nothing.
+  useShortcuts(desk.printing.shown ? printLines(desk) : isLocked ? [] : menus.flatMap(({ groups }) => groups.flat()), desk.root);
+  const { zones, found, isUnsaid, isSimple, isForKids, project } = desk;
+  const isFinding = !!found && zones.tools !== null && !isForKids;
   if (desk.printing.shown) return <><PrintRoom /><Messages /></>;
+  if (isLocked) return <><Kids /><Messages /></>;
+  const Middle = isForKids && project.containers.length ? ColourBoxes : Boxes;
   return (
     <div className={`yobrix${isFinding ? ' finding' : ''}${isSimple ? ' simple' : ''}`}>
       {zones.menus && <MenuBar menus={menus} />}
@@ -68,7 +76,7 @@ function Page() {
       {zones.tools === 'all' && !isUnsaid && <ToolBar field={field} />}
       {zones.tools === 'search' && <SearchBar field={field} />}
       {isFinding && <Finds found={found} />}
-      {!isFinding && !isUnsaid && <>{zones.boxes && <main><Boxes /></main>}<Panels /></>}
+      {!isFinding && !isUnsaid && <>{zones.boxes && <main><Middle /></main>}<Panels /></>}
       <Messages />
     </div>
   );

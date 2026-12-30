@@ -2,6 +2,9 @@
 export { Catalogue, openCatalogue, type ReadFile, setNumber } from './catalogue/catalogue.ts';
 export { buildCatalogue, type Measure, type Source, SOURCES } from './catalogue/build.ts';
 export type { Colour, PartInfo, SetInfo } from './catalogue/types.ts';
+export { type ColourBox, colourBoxesOf } from './colours/boxes.ts';
+export { PART_COLOURS, type PartColour } from './colours/colours.ts';
+export { type Challenge, challengeOf, type Play, withStar } from './colours/play.ts';
 export type { Container, Size, UnitPlace } from './containers/containers.ts';
 export { type Spot, spotsIn } from './containers/layout.ts';
 export type { Mark } from './containers/marks.ts';

@@ -4,7 +4,7 @@ import { choice, choose } from '../browser/choices.ts';
 import type { CellPlace } from '../model/plan/held.ts';
 import type { Around } from './desk.ts';
 
-export const PANELS = ['summary', 'cell', 'box', 'sets', 'parts', 'rules', 'labels', 'assistant'] as const;
+export const PANELS = ['colours', 'summary', 'cell', 'box', 'sets', 'parts', 'rules', 'labels', 'assistant'] as const;
 export type Panel = typeof PANELS[number];
 export const THEMES = ['asComputer', 'light', 'dark'] as const;
 export type Theme = typeof THEMES[number];

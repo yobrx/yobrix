@@ -9,6 +9,7 @@ import { madeAnew } from '../model/project/moves.ts';
 import { type Mode, type Project, inMode, isBlank } from '../model/project/project.ts';
 import { namedAfterContent, namesToGive } from '../told/content-names.ts';
 import { otherWords } from '../told/other-words.ts';
+import { useChild } from './child.ts';
 import { useFiles } from './files.ts';
 import { foundOf } from './found.ts';
 import { useHands } from './hands.ts';
@@ -64,16 +65,24 @@ export function useMadeDesk(first: Project, catalogue: Catalogue, around: Around
   const found = useMemo(() => (query.trim() ? foundOf({ project, plan, collection }, catalogue, query, others) : null),
     [query, collection, plan, project, catalogue, others]);
   const toName = useMemo(() => namesToGive(project, plan, say), [project, plan, say]);
+  const isForKids = mode === 'kids' && zones.files;
+  const child = useChild(work, around, isForKids);
   const container = project.containers.find(({ id }) => id === place?.container) ?? null;
   return {
-    ...around, ...work, zones, printing, screen, hands, files, message, tell, onFault, found,
+    ...around, ...work, zones, printing, screen, hands, files, message, tell, onFault, found, child,
     /** The box one looks at. */
     box: container && place && place.unit <= container.count ? { container, unit: place.unit } : null,
     /** For parents, only what one uses every day is shown. */
-    isSimple: mode === 'parents' && zones.files,
+    isSimple: (mode === 'parents' && zones.files) || isForKids,
+    /** Children sort by colour: neither sets nor parts are spoken of. */
+    isForKids,
     /** Nobody said yet for whom it is, and there is nothing in it. */
     isUnsaid: !mode && zones.files && isBlank(project),
-    choose: (next: Mode) => change((now) => inMode(now, next)),
+    choose: (next: Mode) => {
+      // Who chose it is a parent, and may have boxes to add.
+      if (next === 'kids') child.open();
+      change((now) => inMode(now, next));
+    },
     addBox: () => {
       const next = withContainer(project, { name: say('box.new'), ...NEW_BOX });
       change(() => next);

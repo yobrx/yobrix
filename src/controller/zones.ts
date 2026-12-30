@@ -17,6 +17,10 @@ export const WHOLE: Zones = { menus: true, tools: 'all', boxes: true, panels: PA
 
 /** What parents do without: it is all there again in the other mode. */
 const FINE: readonly Panel[] = ['parts', 'rules'];
+/** What there is to set when children sort by colour. */
+const FOR_KIDS: readonly Panel[] = ['colours', 'box', 'assistant'];
 /** The panels for this mode. A page that wants only some pieces gets those it asked for. */
-export const panelsFor = ({ panels, files }: Zones, mode?: Mode): readonly Panel[] =>
-  (mode === 'parents' && files ? panels.filter((one) => !FINE.includes(one)) : panels);
+export function panelsFor({ panels, files }: Zones, mode?: Mode): readonly Panel[] {
+  if (mode === 'kids' && files) return panels.filter((one) => FOR_KIDS.includes(one));
+  return panels.filter((one) => one !== 'colours' && !(mode === 'parents' && files && FINE.includes(one)));
+}

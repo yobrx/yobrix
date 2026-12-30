@@ -23,6 +23,7 @@ montrent : un morceau est la page avec quelques-unes seulement, jamais une copie
 
 | Dossier | Contient |
 | --- | --- |
+| `src/model/colours` | pour les enfants : les couleurs dans les boîtes, `boxes.ts`, et le jeu, `play.ts` |
 | `src/model/containers` | les boîtes, leurs exemplaires et leurs cases, les cloisons qui s'enlèvent, les boîtes rangées dans d'autres |
 | `src/model/families` | le tri par famille : `place.ts` mène, `common.ts` donne les cases, `loads.ts` découpe une famille en boîtes |
 | `src/model/parts` | les sets d'une personne, additionnés en pièces |

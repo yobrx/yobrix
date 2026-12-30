@@ -13,7 +13,8 @@ const META = 'io.modelcontextprotocol/';
 const SERVER = { name: 'yobrix', title: 'YoBriX', version: '1' };
 const CAPABILITIES = { tools: {} };
 const INSTRUCTIONS = 'YoBriX says in which box each building brick of a person goes. Start with read_project, then read_cells for one box. '
-  + 'Its mode says for whom it is. parents: plain words, one question at a time, boxes before sets, no rule nor setting unless they ask. '
+  + 'Its mode says for whom it is. kids: read_project gives the box of each colour and the next challenge; say it in one short warm sentence, to the child or to '
+  + 'the parent, whoever speaks; win_star once they say it is done; no numbers of parts, no plan. parents: plain words, one question at a time, boxes before sets, no rule nor setting unless they ask. '
   + 'collector: every detail is welcome. None: ask who it is for before the first change, then choose_mode. '
   + 'The plan is computed: do not guess where a part goes, ask find_parts. Names of parts are in English. With onlyTry, a change is computed '
   + 'and not made: use it before a change that moves many parts, and tell the person what would move. Once parts are really in their boxes, '

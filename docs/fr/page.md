@@ -7,12 +7,13 @@ En haut les menus et les outils, au milieu vos boîtes avec leurs cases, en bas 
 
 ![La page en sombre](images/dark.webp)
 
-## Pour les parents, ou pour un collectionneur
+## Pour les enfants, les parents ou les collectionneurs
 
-Un nouveau projet demande pour qui vous rangez, et le menu **Affichage** le change à tout moment. Aucune pièce ne bouge et rien n'est perdu : ce qui n'est pas en vue est seulement caché.
+Un nouveau projet demande pour qui vous rangez, et le menu **Affichage** le change à tout moment. Rien n'est perdu : ce qui n'est pas en vue est seulement caché, et le plan des pièces ne bouge pas.
 
 | Mode | Ce que montre la page |
 | --- | --- |
+| **Pour les enfants** | Une seule chose à faire, en grand, puis les boîtes avec leurs couleurs : voir [pour les enfants](kids.md) |
 | **Pour les parents** | D'abord la recherche, puis les boîtes, les sets et les étiquettes. **Pièces** et **Règles** sont cachés, et ce qui change rarement est sous **Plus de réglages** |
 | **Pour les collectionneurs** | Tout. C'est aussi ce que montre un projet qui n'en dit rien |
 

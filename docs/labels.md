@@ -49,6 +49,15 @@ each box inside, even when it holds no loose part.
 
 ![Every part, place by place](images/list.webp)
 
+## A few parts, in one picture
+
+With some parts in the hand and their numbers known, a script draws where they go: each part with its size, then the label of its box. After `:`, a note
+of yours, as its colour. It needs Chrome, takes the photos you already have, and downloads nothing.
+
+```bash
+node scripts/show-parts.ts my-boxes.yobrix.json where.png 3001 2357:red
+```
+
 ## At the printer
 
 Ask for a scale of 100 %, and no margins: each sheet says its own size. Chrome and Edge print each sheet at its size, the large ones too; other browsers

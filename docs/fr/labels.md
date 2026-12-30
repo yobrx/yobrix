@@ -49,6 +49,15 @@ code et la couleur de chaque boîte à l'intérieur, même quand elle ne contien
 
 ![Toutes les pièces, endroit par endroit](images/list.webp)
 
+## Quelques pièces, en une image
+
+Quelques pièces en main, dont vous connaissez les numéros : un script dessine où elles vont, chaque pièce avec sa taille, puis l'étiquette de sa boîte.
+Après `:`, une note à vous, comme sa couleur. Il lui faut Chrome ; il prend les photos que vous avez déjà, et ne télécharge rien.
+
+```bash
+node scripts/show-parts.ts mes-boites.yobrix.json ou.png 3001 2357:rouge --lang fr
+```
+
 ## À l'imprimante
 
 Demandez une échelle de 100 %, et pas de marges : chaque feuille dit sa propre taille. Chrome et Edge impriment chaque feuille à sa taille, les grandes

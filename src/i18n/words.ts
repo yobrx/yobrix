@@ -13,11 +13,12 @@ export function languageOf(...wished: (string | undefined)[]): Language {
   return short ?? 'en';
 }
 
-/** Numbers are written as the language does. */
+/** Numbers are written as the language does, with one decimal, or two where the text says `{name:exact}`. */
 export function sayIn(language: Language): Say {
   const written = new Intl.NumberFormat(language, { maximumFractionDigits: 1 });
-  return (key, places = {}) => LANGUAGES[language][key].replace(/\{(\w+)\}/g, (whole, name: string) => {
+  const exact = new Intl.NumberFormat(language, { maximumFractionDigits: 2 });
+  return (key, places = {}) => LANGUAGES[language][key].replace(/\{(\w+)(:exact)?\}/g, (whole, name: string, isExact?: string) => {
     const value = places[name];
-    return value === undefined ? whole : typeof value === 'number' ? written.format(value) : value;
+    return value === undefined ? whole : typeof value === 'number' ? (isExact ? exact : written).format(value) : value;
   });
 }

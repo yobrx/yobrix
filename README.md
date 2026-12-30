@@ -35,7 +35,7 @@ It speaks English and French.
 
 <p>
 <img src="docs/images/phone-boxes.webp" width="220" alt="The boxes on a phone">
-<img src="docs/images/phone-search.webp" width="220" alt="A part is looked for on a phone: two cells stay lit">
+<img src="docs/images/phone-search.webp" width="220" alt="A part is looked for on a phone: its picture, and the box where it goes">
 <img src="docs/images/phone-sets.webp" width="220" alt="The sets on a phone">
 </p>
 

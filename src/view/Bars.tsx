@@ -52,7 +52,11 @@ function Search({ field }: { field: RefObject<HTMLInputElement | null> }) {
     <div className="search" role="search">
       <Icon name="search" />
       <input ref={field} type="text" value={query} placeholder={say('page.search')} aria-label={say('page.search')} onChange={(event) => setQuery(event.target.value)}
-        onKeyDown={(event) => { if (event.key === 'Escape') setQuery(''); }} />
+        enterKeyHint="search" onKeyDown={(event) => {
+          if (event.key === 'Escape') setQuery('');
+          // On a phone, the keyboard leaves the room to what is found.
+          if (event.key === 'Enter') event.currentTarget.blur();
+        }} />
       {found && <span className="muted" role="status">{isEmpty ? say('page.notFound') : say('page.found', { parts: found.parts.length, cells: found.cells.size })}</span>}
       {query && <button type="button" className="btn only bare" aria-label={say('do.close')} onClick={() => setQuery('')}><Icon name="close" /></button>}
     </div>

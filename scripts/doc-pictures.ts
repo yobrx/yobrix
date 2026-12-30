@@ -95,7 +95,9 @@ const SCENES: Record<string, Scene> = {
   'find-a-part': { screen: FILMED, act: (shown) => tab(shown, 'panel.parts'), film: async (hand, { page }) => {
     await hand.press(await at(page, '.search input'));
     await hand.write('flower');
-    await hand.press(await at(page, 'td .link', (await cellNamed(page, 'B19')).name));
+    await page.until('.find-picture img');
+    await hand.see(1500);
+    await hand.press(await at(page, '.find-place', 'B19'));
   } },
   'move-by-hand': { screen: FILMED, film: async (hand, { page, say }) => {
     await hand.press(await cell(page, 'A14'));
@@ -127,7 +129,7 @@ async function take(page: Page, name: string, lang: Language): Promise<void> {
   const file = path.join(folder, 'playroom.yobrix.json');
   writeFileSync(file, writeProject(project(playroom(lang))));
   const say = sayIn(lang);
-  const server = await servePage({ catalogue: CATALOGUE, photos: 'data/photos', project: file, command: 'yobrix mcp playroom.yobrix.json', say }, 0);
+  const server = await servePage({ catalogue: CATALOGUE, photos: folder, project: file, command: 'yobrix mcp playroom.yobrix.json', say }, 0);
   try {
     const address = server.address();
     if (!address || typeof address === 'string') throw new Error('The page is not served');

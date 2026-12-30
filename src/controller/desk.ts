@@ -68,7 +68,7 @@ export function useMadeDesk(first: Project, catalogue: Catalogue, around: Around
   const toName = useMemo(() => namesToGive(project, plan, say), [project, plan, say]);
   const container = project.containers.find(({ id }) => id === place?.container) ?? null;
   return {
-    ...around, ...work, printing, screen, hands, files, message, tell, found,
+    ...around, ...work, printing, screen, hands, files, message, tell, onFault, found,
     /** The box one looks at. */
     box: container && place && place.unit <= container.count ? { container, unit: place.unit } : null,
     addBox: () => {

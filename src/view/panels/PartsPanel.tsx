@@ -1,4 +1,4 @@
-// The parts of the collection, and where each one goes. What is searched above sorts them out.
+// The parts of the collection, and where each one goes.
 import { useMemo } from 'react';
 import { useDesk } from '../../controller/desk.ts';
 import { compareNumbers } from '../../model/order.ts';
@@ -11,11 +11,10 @@ import { Empty, Heads } from '../basics.tsx';
 const ROWS = 300;
 
 export function PartsPanel() {
-  const { say, found, collection, plan, project: { containers }, screen: { look } } = useDesk();
+  const { say, collection, plan, project: { containers }, screen: { look } } = useDesk();
   const places = useMemo(() => placesOf(plan), [plan]);
-  const shown = found?.parts ?? collection.parts;
-  const parts = useMemo(() => shown.toSorted((a, b) => compareNumbers(a.number, b.number)), [shown]);
-  if (!parts.length) return <Empty>{say(found ? 'page.notFound' : 'parts.none')}</Empty>;
+  const parts = useMemo(() => collection.parts.toSorted((a, b) => compareNumbers(a.number, b.number)), [collection]);
+  if (!parts.length) return <Empty>{say('parts.none')}</Empty>;
   return (
     <>
       <table>

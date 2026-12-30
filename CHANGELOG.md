@@ -2,6 +2,10 @@
 
 Each version, the last one first, in the words of those who use it. *[En français](CHANGELOG.fr.md)*
 
+## 0.14.0, 2026-12-30
+
+- **The search shows pictures, on the whole page**: each part found with its picture, the box where it goes in large, what sort of box it is ("Box 2 L", "Bag 3 L"), and the larger box it is carried in. Before, one had to open a panel and read a table that took half of a phone. The most likely place comes first, and pressing it opens the box.
+
 ## 0.13.1, 2026-12-30
 
 - **The search understands everyday words**: "remote", "tire" or "wrench" are found, though the catalogue calls them otherwise. In French, where nothing was found but the English names, "manette", "roues" or "plaque 2x4" now are.

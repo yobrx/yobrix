@@ -38,12 +38,17 @@ they are, no part moves, and **Undo** takes the names back.
 | **Cell** | What a cell holds, its name, and whether it is put away |
 | **Box** | One box, then the size and the number of all those of its kind |
 | **Sets** | Added by number, several at once, or by name; those that stay built are not sorted |
-| **Parts** | Each part and its places; the search at the top sorts them out, by number or in [everyday words](#everyday-words) |
+| **Parts** | Each part and its places; to look for one, see [where does this part go?](#where-does-this-part-go) |
 | **Rules** | Sorting by family, how full a cell may be, and what goes where |
 | **Labels** | What is printed, and on which faces of the boxes: see [labels and lists](labels.md) |
 | **Assistant** | How Claude, or another one, works on the same project: see [with an assistant](assistants.md) |
 
-## Everyday words
+## Where does this part go?
+
+Type a number or a name at the top. What is found takes the whole page: the picture of each part, the box where it goes, large, with its sort ("Box 2 L", "Bag 3 L") and the one it is carried in, and how
+many you have. The place that holds the most pieces of what is found comes first. Press a place to see all that is in it. On a phone, the menus leave until you close the search.
+
+The pictures are the photos you got from Rebrickable, when `yobrix page` serves the page and they are on this computer, and the drawings of LDraw otherwise.
 
 The names of the catalogue are in English, and not always those one expects: a remote is a "Control Unit". The search knows the usual words too, "controller", "tire",
 "wrench", and in French "manette", "roue" or "plaque 2x4", in the singular or not, without minding the accents. They are in `src/lang/search`, one line each.

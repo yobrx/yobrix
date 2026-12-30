@@ -35,7 +35,7 @@ Il parle anglais et français.
 
 <p>
 <img src="docs/fr/images/phone-boxes.webp" width="220" alt="Les boîtes sur un téléphone">
-<img src="docs/fr/images/phone-search.webp" width="220" alt="Une pièce est cherchée sur un téléphone : deux cases restent éclairées">
+<img src="docs/fr/images/phone-search.webp" width="220" alt="Une pièce est cherchée sur un téléphone : son image, et la boîte où elle va">
 <img src="docs/fr/images/phone-sets.webp" width="220" alt="Les sets sur un téléphone">
 </p>
 

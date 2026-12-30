@@ -2,6 +2,10 @@
 
 Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent. *[In English](CHANGELOG.md)*
 
+## 0.14.0, 2026-12-30
+
+- **La recherche montre des images, sur toute la page** : chaque pièce trouvée avec son image, la boîte où elle va en grand, sa sorte (« Boîte 2 L », « Sachet 3 L »), et la grande boîte qui la contient. Avant, il fallait ouvrir un panneau et lire un tableau qui prenait la moitié d'un téléphone. L'endroit le plus probable vient en premier, et appuyer dessus ouvre la boîte.
+
 ## 0.13.1, 2026-12-30
 
 - **La recherche comprend les mots de tous les jours** : « manette », « roues » ou « plaque 2x4 » sont trouvés. Elle ne connaissait que les noms anglais du catalogue, où une manette est un « Control Unit ».

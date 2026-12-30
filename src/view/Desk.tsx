@@ -8,6 +8,7 @@ import type { Catalogue } from '../model/catalogue/catalogue.ts';
 import type { Project } from '../model/project/project.ts';
 import { MenuBar, SearchBar, ToolBar } from './Bars.tsx';
 import { Boxes } from './Boxes.tsx';
+import { Finds } from './Finds.tsx';
 import { IconButton } from './basics.tsx';
 import { AssistantPanel } from './panels/AssistantPanel.tsx';
 import { BoxPanel } from './panels/BoxPanel.tsx';
@@ -56,15 +57,15 @@ function Page() {
   const field = useRef<HTMLInputElement>(null);
   const menus = menusOf(desk, () => field.current?.focus());
   useShortcuts(desk.printing.shown ? printLines(desk) : menus.flatMap(({ groups }) => groups.flat()), desk.root);
-  const { zones } = desk;
+  const { zones, found } = desk;
+  const isFinding = !!found && zones.tools !== null;
   if (desk.printing.shown) return <><PrintRoom /><Messages /></>;
   return (
-    <div className="yobrix">
+    <div className={`yobrix${isFinding ? ' finding' : ''}`}>
       {zones.menus && <MenuBar menus={menus} />}
       {zones.tools === 'all' && <ToolBar field={field} />}
       {zones.tools === 'search' && <SearchBar field={field} />}
-      {zones.boxes && <main><Boxes /></main>}
-      <Panels />
+      {isFinding ? <Finds found={found} /> : <>{zones.boxes && <main><Boxes /></main>}<Panels /></>}
       <Messages />
     </div>
   );

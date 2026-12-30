@@ -1,4 +1,5 @@
 // What is written on a box and on a cell: its code, large, then the name of what is in it.
+import type { Say } from '../i18n/words.ts';
 import type { Label as PaperLabel } from '../model/print/labels.ts';
 import { type Container, cellKey } from '../model/containers/containers.ts';
 import { nameOfCell, unitName } from '../model/containers/names.ts';
@@ -30,6 +31,23 @@ export function codeOf(container: Container, unit: number, cell: Pick<Cell, 'uni
   if (!cell || container.cells === 1) return own;
   const { code } = cellLabel(container, cell);
   return container.cellCodes?.[cellKey(unit, cell.cell)] || !own ? code : `${own}.${code}`;
+}
+
+/** What one looks for on the shelf: "Box 2 L". A box without sides that hold is a bag. */
+export function sortTold({ cells, inside, litres }: Container, say: Say): string {
+  if (cells > 1) return say('find.case');
+  return say(inside ? 'find.box' : 'find.bag', { litres });
+}
+
+/** Where to put one's hand: the code, what it is called, and the code of the larger box it is carried in. */
+export function placeLabel(container: Container, cell: Pick<Cell, 'unit' | 'cell' | 'span'>, containers: Container[]): Label & { inside: string } {
+  const carrier = container.packedIn?.[cell.unit];
+  const host = containers.find(({ id }) => id === carrier?.container);
+  const inside = host && carrier ? unitLabel(host, carrier.unit) : null;
+  return {
+    code: codeOf(container, cell.unit, cell), name: cellLabel(container, cell).name || unitLabel(container, cell.unit).name,
+    inside: inside ? inside.code || inside.name : '',
+  };
 }
 
 /** The title of a label on paper. */

@@ -36,6 +36,7 @@ de boîtes acheter si je prends des valisettes de 22 cases de 58 x 58 x 51 mm po
 - « Je remonte le set 31109 : quelles boîtes je sors ? »
 - « Donne-moi les pièces du set 21319 qui sont dans la boîte 5. »
 - « Quelles pièces n'ont pas de place, et pourquoi ? »
+- Avec une photo de pièces sur une table : « Où va tout ça ? Dessine-le sur la photo. »
 
 ## Quand de nouveaux sets arrivent
 
@@ -109,6 +110,6 @@ Claude donne une adresse à ouvrir dans le navigateur ; là, imprimez, ou choisi
 
 ## Ce qu'il ne fait pas
 
-- Il ne reconnaît pas une pièce sur une photo : dites son numéro, souvent écrit dessous, ou ce à quoi elle ressemble.
+- Il peut se tromper de pièce sur une photo : il dit quand il doute. Le numéro écrit sous la pièce tranche.
 - Il ne retire jamais un set, une boîte ou une règle : c'est à vous de le faire, dans [la page](page.md).
 - Il n'achète rien et n'envoie rien : votre projet reste sur votre ordinateur. Ce que vous écrivez à Claude va à Claude.

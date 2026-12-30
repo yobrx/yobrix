@@ -58,6 +58,15 @@ of yours, as its colour. It needs Chrome, takes the photos you already have, and
 node scripts/show-parts.ts my-boxes.yobrix.json where.png 3001 2357:red
 ```
 
+## On a photo of the table
+
+Lay parts on a table, take a photo, and give it to Claude: the skill `label-photo` draws a line from each part to the label of its box. Claude says which
+part is which, and may be wrong; the boxes come from your project. The same script takes the numbers and the points from a file, which its first lines describe:
+
+```bash
+node scripts/label-photo.ts my-boxes.yobrix.json table.jpg where.webp groups.json
+```
+
 ## At the printer
 
 Ask for a scale of 100 %, and no margins: each sheet says its own size. Chrome and Edge print each sheet at its size, the large ones too; other browsers

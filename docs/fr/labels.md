@@ -58,6 +58,16 @@ Après `:`, une note à vous, comme sa couleur. Il lui faut Chrome ; il prend le
 node scripts/show-parts.ts mes-boites.yobrix.json ou.png 3001 2357:rouge --lang fr
 ```
 
+## Sur une photo de la table
+
+Posez des pièces sur une table, prenez une photo, et donnez-la à Claude : le skill `label-photo` trace un trait de chaque pièce à l'étiquette de sa boîte.
+Claude dit quelle pièce est laquelle, et peut se tromper ; les boîtes viennent de votre projet. Le même script prend les numéros et les points dans un
+fichier, que ses premières lignes décrivent :
+
+```bash
+node scripts/label-photo.ts mes-boites.yobrix.json table.jpg ou.webp groupes.json --lang fr
+```
+
 ## À l'imprimante
 
 Demandez une échelle de 100 %, et pas de marges : chaque feuille dit sa propre taille. Chrome et Edge impriment chaque feuille à sa taille, les grandes

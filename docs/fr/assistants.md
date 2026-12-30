@@ -51,8 +51,8 @@ npm run yobrix -- list my-bricks.yobrix.json --by place
 
 ## Les skills
 
-Ce dépôt est aussi un plugin de Claude Code, avec deux skills : `sort-bricks`, pour trier, nommer et imprimer, et `embed-yobrix`, pour mettre un morceau dans
-une page. Le [README](../../README.fr.md#avec-claude-code) dit comment s'en servir. Dans Claude Code, puis depuis une copie :
+Ce dépôt est aussi un plugin de Claude Code, avec trois skills : `sort-bricks`, pour trier, nommer et imprimer, `label-photo`, pour dire sur
+une photo où va chaque pièce, et `embed-yobrix`, pour mettre un morceau dans une page. Le [README](../../README.fr.md#avec-claude-code) dit comment s'en servir. Dans Claude Code, puis depuis une copie :
 
 ```text
 /plugin install yobrix --marketplace yobrx/yobrix

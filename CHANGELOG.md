@@ -2,6 +2,10 @@
 
 Each version, the last one first, in the words of those who use it. *[En français](CHANGELOG.fr.md)*
 
+## 0.13.1, 2026-12-30
+
+- **The search understands everyday words**: "remote", "tire" or "wrench" are found, though the catalogue calls them otherwise. In French, where nothing was found but the English names, "manette", "roues" or "plaque 2x4" now are.
+
 ## 0.13.0, 2026-12-29
 
 - **Tabs on the decision tree**: at the right edge of each sheet, the families it is about, in the colour of their boxes. Each family has the same place on every sheet, and the first one shows them all: one finds the right sheet without opening the pile. A family that goes on says so in its title.

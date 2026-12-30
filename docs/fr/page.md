@@ -38,10 +38,15 @@ vous ne l'avez pas changé. Les codes restent les mêmes, aucune pièce ne bouge
 | **Case** | Ce que contient une case, son nom, et si elle est rangée |
 | **Boîte** | Une boîte, puis la taille et le nombre de toutes celles de sa sorte |
 | **Sets** | Ajoutés par numéro, plusieurs à la fois, ou par nom ; ceux qui restent montés ne sont pas rangés |
-| **Pièces** | Chaque pièce et ses endroits ; la recherche du haut les trie |
+| **Pièces** | Chaque pièce et ses endroits ; la recherche du haut les trie, par numéro ou avec des [mots de tous les jours](#des-mots-de-tous-les-jours) |
 | **Règles** | Le tri par famille, le remplissage d'une case, et ce qui va où |
 | **Étiquettes** | Ce qui s'imprime, et sur quelles faces des boîtes : voir [les étiquettes et les listes](labels.md) |
 | **Assistant** | Comment Claude, ou un autre, travaille sur le même projet : voir [avec un assistant](assistants.md) |
+
+## Des mots de tous les jours
+
+Les noms du catalogue sont en anglais, et pas toujours ceux qu'on attend : une manette est un « Control Unit ». La recherche connaît aussi les mots courants,
+« manette », « roue » ou « plaque 2x4 », au singulier ou au pluriel, avec ou sans accents. Ils sont dans `src/lang/search`, une ligne chacun.
 
 ## Les touches
 

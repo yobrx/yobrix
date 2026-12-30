@@ -1,9 +1,11 @@
 import type { Words } from './en.ts';
 import { names } from './names/fr.ts';
+import { search } from './search/fr.ts';
 import { tree } from './tree/fr.ts';
 
 export const fr: Words = {
   ...names,
+  ...search,
   ...tree,
   'usage': `yobrix catalogue [--to dossier] [--from dossier]
     fabrique le catalogue des sets et des pièces, avec les fichiers de Rebrickable et de LDraw

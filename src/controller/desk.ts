@@ -9,6 +9,7 @@ import { withContainer, withoutContainer } from '../model/project/changes.ts';
 import { madeAnew } from '../model/project/moves.ts';
 import type { Project } from '../model/project/project.ts';
 import { namedAfterContent, namesToGive } from '../told/content-names.ts';
+import { otherWords } from '../told/other-words.ts';
 import { useFiles } from './files.ts';
 import { findCells } from './found.ts';
 import { useHands } from './hands.ts';
@@ -58,11 +59,12 @@ export function useMadeDesk(first: Project, catalogue: Catalogue, around: Around
   const files = useFiles(work, around, tell);
   const { project, collection, plan, change } = work;
   const { query, place } = screen;
+  const others = useMemo(() => otherWords(say), [say]);
   const found = useMemo(() => {
     if (!query.trim()) return null;
-    const parts = findParts(collection.parts, query);
+    const parts = findParts(collection.parts, query, others);
     return { parts, cells: findCells(plan, parts, project.containers, query) };
-  }, [query, collection, plan, project.containers]);
+  }, [query, collection, plan, project.containers, others]);
   const toName = useMemo(() => namesToGive(project, plan, say), [project, plan, say]);
   const container = project.containers.find(({ id }) => id === place?.container) ?? null;
   return {

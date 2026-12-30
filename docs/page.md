@@ -38,10 +38,15 @@ they are, no part moves, and **Undo** takes the names back.
 | **Cell** | What a cell holds, its name, and whether it is put away |
 | **Box** | One box, then the size and the number of all those of its kind |
 | **Sets** | Added by number, several at once, or by name; those that stay built are not sorted |
-| **Parts** | Each part and its places; the search at the top sorts them out |
+| **Parts** | Each part and its places; the search at the top sorts them out, by number or in [everyday words](#everyday-words) |
 | **Rules** | Sorting by family, how full a cell may be, and what goes where |
 | **Labels** | What is printed, and on which faces of the boxes: see [labels and lists](labels.md) |
 | **Assistant** | How Claude, or another one, works on the same project: see [with an assistant](assistants.md) |
+
+## Everyday words
+
+The names of the catalogue are in English, and not always those one expects: a remote is a "Control Unit". The search knows the usual words too, "controller", "tire",
+"wrench", and in French "manette", "roue" or "plaque 2x4", in the singular or not, without minding the accents. They are in `src/lang/search`, one line each.
 
 ## Keys
 

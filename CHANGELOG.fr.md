@@ -2,6 +2,10 @@
 
 Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent. *[In English](CHANGELOG.md)*
 
+## 0.13.1, 2026-12-30
+
+- **La recherche comprend les mots de tous les jours** : « manette », « roues » ou « plaque 2x4 » sont trouvés. Elle ne connaissait que les noms anglais du catalogue, où une manette est un « Control Unit ».
+
 ## 0.13.0, 2026-12-29
 
 - **Des onglets sur l'arbre de décision** : au bord droit de chaque feuille, les familles dont elle parle, dans la couleur de leurs boîtes. Chaque famille a la même place sur toutes les feuilles, et la première les montre toutes : on trouve la bonne feuille sans ouvrir la pile. Une famille qui continue le dit dans son titre.

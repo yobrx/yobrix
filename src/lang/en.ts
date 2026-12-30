@@ -1,9 +1,11 @@
 // The words of YoBriX in English. The other languages have the same keys and the same places to fill: tests/i18n/words.test.ts checks it.
 import { names } from './names/en.ts';
+import { search } from './search/en.ts';
 import { tree } from './tree/en.ts';
 
 export const en = {
   ...names,
+  ...search,
   ...tree,
   'usage': `yobrix catalogue [--to folder] [--from folder]
     makes the catalogue of sets and parts, from the files of Rebrickable and LDraw

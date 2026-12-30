@@ -1,6 +1,6 @@
 ---
 name: label-photo
-description: Say where the bricks of a photo go, on the photo itself, with a line from each part to the label of its box. Use when someone sends one or more photos of LEGO parts laid on a table, or in the hand, and wants to know where to put them away with YoBriX. Works on a `.yobrix.json` file.
+description: Say where the bricks of a photo go, on the photo itself, with a line from each part to the label of its box. Use when someone sends one or more photos of LEGO parts laid on a table, or in the hand, and wants to know where to put them away with YoBriX, or a page that circles the parts of one box at a time, with a button for the next one. Works on a `.yobrix.json` file.
 ---
 
 # Label a photo of parts
@@ -55,7 +55,23 @@ Write the groups, then make the picture:
 
 **Look at the picture before you give it**: each line ends on its part, no label hides one, every part has its line.
 
-## 4. Answer
+## 4. A page to put them away
+
+With many parts on the table, or when they ask for it, make the page too, from the same groups: the parts of one box are circled, and a button goes to the next
+one, so that each case is opened once.
+
+```bash
+node ${CLAUDE_PLUGIN_ROOT}/scripts/tidy-photo.ts shelf.yobrix.json photo.jpg tidy.html groups.json --catalogue folder
+```
+
+- Here a circle has to hold the whole part: a third number in a point is how far it reaches, in the same measure, `[200, 560, 45]`. Without it, a
+  twenty-fifth of the width.
+- Every part needs its own point, or to be in the circle of another: what is not circled stays on the table.
+- Several photos of one table make several pages, unless you join them first. Say it before you make more than one.
+- Open it, on a narrow screen too, and go through the boxes: each circle holds its part, and the numbers it prints are those you counted.
+- Give the file, or put it online as a private page when you can: their photo is in it. Never where others see it, unless they ask.
+
+## 5. Answer
 
 1. Give the labelled photo. When there are more than a few sorts of parts, give the list of `show-parts.ts` too.
 2. The box first, then what goes in it, one line a box: "B13: the small angles". Few words: they have parts in their hands.

@@ -68,6 +68,16 @@ fichier, que ses premières lignes décrivent :
 node scripts/label-photo.ts mes-boites.yobrix.json table.jpg ou.webp groupes.json --lang fr
 ```
 
+**Pour ranger avec moins d'allers-retours**, demandez à Claude la page pour ranger la table. La photo s'assombrit, et seules les pièces d'une même boîte
+restent claires et entourées ; **Rangé, suivant** passe à la boîte suivante, valisette après valisette. Elle retient où vous en étiez, sur l'appareil
+utilisé, et marche sur un téléphone. C'est un seul fichier, qui ne demande rien à personne :
+
+```bash
+node scripts/tidy-photo.ts mes-boites.yobrix.json table.jpg ranger.html groupes.json --lang fr
+```
+
+La photo est dans ce fichier : à qui vous le donnez, vous montrez votre table. Où et quand elle a été prise n'y est pas.
+
 ## À l'imprimante
 
 Demandez une échelle de 100 %, et pas de marges : chaque feuille dit sa propre taille. Chrome et Edge impriment chaque feuille à sa taille, les grandes

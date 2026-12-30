@@ -67,6 +67,16 @@ part is which, and may be wrong; the boxes come from your project. The same scri
 node scripts/label-photo.ts my-boxes.yobrix.json table.jpg where.webp groups.json
 ```
 
+**To put them away with fewer trips**, ask Claude for the page to tidy the table. The photo goes dark, and only the parts of one box stay lit and circled;
+**Put away, next** goes to the next box, case after case. It remembers where you were, on the device you use, and works on a phone. It is one file, that asks
+for nothing:
+
+```bash
+node scripts/tidy-photo.ts my-boxes.yobrix.json table.jpg tidy.html groups.json
+```
+
+The photo is in this file: whoever you give it to sees your table. Where and when it was taken is not in it.
+
 ## At the printer
 
 Ask for a scale of 100 %, and no margins: each sheet says its own size. Chrome and Edge print each sheet at its size, the large ones too; other browsers

@@ -11,24 +11,21 @@
 //
 // `at`: the points to show, in a photo that is `width` wide (its own width when not said). `label`: where the label goes, when the place found
 // for it is not good. A group without parts is not known, and gets "?". Without any group, it is a part of the photo, larger and lighter.
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { languageOf, sayIn } from '../src/i18n/words.ts';
 import { inChrome } from './look/chrome.ts';
+import { type Asked, type Group, askedIn, photoIn } from './look/groups.ts';
 import { type Frame, type Spot, placeLabels, sizeOf } from './look/photo-labels.ts';
 import { type Shelf, badgeOf, openShelf, safe, takePicture } from './look/shelf.ts';
 
-interface Group { parts?: string[]; at: Spot[]; isSure?: boolean; label?: Spot }
-interface Asked { width?: number; crop?: [number, number, number, number]; light?: number; groups: Group[] }
 interface Label { text: string; ground: string; ink: string; edge: string; at: Spot[]; label?: Spot; isSure: boolean }
 
 const WIDEST = 2000;
 const LINE = '#e6007e';
 const DOUBT = '#e65100';
-const KINDS: { [end: string]: string } = { '.jpg': 'jpeg', '.jpeg': 'jpeg', '.png': 'png', '.webp': 'webp' };
 
-function labelOf({ parts = [], at, label, isSure = true }: Group, { project, places }: Shelf): Label {
+function labelOf({ parts = [], at: points, label, isSure = true }: Group, { project, places }: Shelf): Label {
+  const at = points.map(([x, y]): Spot => [x, y]);
   const badges = parts.flatMap((number) => (places.get(number) ?? []).map((place) => badgeOf(place, project)));
   const codes = [...new Set(badges.map(({ code, name }) => code || name))];
   const homeless = parts.filter((number) => !places.get(number)?.length);
@@ -75,11 +72,9 @@ const { values, positionals: [file, photoFile, out, groupsFile] } = parseArgs({
   allowPositionals: true, options: { lang: { type: 'string' }, catalogue: { type: 'string', default: 'data/catalogue' } },
 });
 if (!groupsFile) throw new Error('node scripts/label-photo.ts <project> <photo.jpg> <picture.webp> <groups.json> [--lang fr]');
-const kind = KINDS[path.extname(photoFile).toLowerCase()];
-if (!kind) throw new Error(`A photo in ${Object.keys(KINDS).join(', ')}, and not ${photoFile}`);
-const asked = JSON.parse(readFileSync(groupsFile, 'utf8')) as Asked;
+const photo = photoIn(photoFile);
+const asked = askedIn(groupsFile);
 const shelf = await openShelf(file, values.catalogue, sayIn(languageOf(values.lang, process.env.YOBRIX_LANG, process.env.LANG)));
-const photo = `data:image/${kind};base64,${readFileSync(photoFile).toString('base64')}`;
 const [wide, high] = await inChrome((page) => page.run(async (src): Promise<Spot> => {
   const image = Object.assign(new Image(), { src });
   await image.decode();

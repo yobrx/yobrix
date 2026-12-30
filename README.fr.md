@@ -64,8 +64,8 @@ La première commande télécharge les listes de [Rebrickable](https://rebrickab
 
 ## Avec Claude Code
 
-Deux skills viennent avec YoBriX : `sort-bricks` trouve une pièce, ajoute des sets, nomme les boîtes et prépare les étiquettes ; `embed-yobrix` en met un
-morceau dans une page. Il faut [Claude Code](https://code.claude.com/docs) et Node 24 ; sans Node, Claude propose de l'installer.
+Trois skills viennent avec YoBriX : `sort-bricks` trouve une pièce, ajoute des sets, nomme les boîtes et prépare les étiquettes ; `label-photo` prend une
+photo de pièces sur une table, et y dessine où va chacune ; `embed-yobrix` en met un morceau dans une page. Il faut [Claude Code](https://code.claude.com/docs) et Node 24 ; sans Node, Claude propose de l'installer.
 
 **Dans l'application Claude Desktop**, sans terminal : ouvrez l'onglet **Code** sur votre ordinateur, choisissez le dossier où est votre projet, ou là où il
 sera, et collez ceci :

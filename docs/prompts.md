@@ -36,6 +36,7 @@ to buy if I take cases of 22 cells of 58 x 58 x 51 mm for the small parts, and p
 - "I am building the set 31109 again: which boxes do I take out?"
 - "Give me the parts of the set 21319 that are in box 5."
 - "Which parts have no place, and why?"
+- With a photo of parts on a table: "Where does all this go? Draw it on the photo."
 
 ## When new sets come
 
@@ -109,6 +110,6 @@ Claude gives an address to open in the browser; there, print, or choose PDF as t
 
 ## What it does not do
 
-- It does not know a part from a photo: say its number, often written under it, or what it looks like.
+- It is not always right about a part on a photo: it says when it doubts. The number written under the part settles it.
 - It never takes out a set, a box or a rule: that is for you, in [the page](page.md).
 - It does not buy anything, and sends nothing: your project stays on your computer. What you write to Claude goes to Claude.

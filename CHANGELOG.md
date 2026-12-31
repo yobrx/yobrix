@@ -2,7 +2,7 @@
 
 Each version, the last one first, in the words of those who use it. *[En français](CHANGELOG.fr.md)*
 
-## Not published yet
+## 0.17.0, 2026-12-31
 
 - **A table put away box after box**: on a photo of the parts, only those of one box stay lit, and a button goes to the next box, case after case. Say which part is which by pressing it, or open the table that Claude prepared; what is wrong is corrected there. What is put away disappears from the photo. It works on a phone, and remembers how far you are.
 - **Nothing is forgotten on the table**: the button to the next box first shows the parts that one has not seen yet. A part that one is not sure of can be set aside: it comes back at the end, with its box. The number of each part is under it, and the top says how many are left.

@@ -2,7 +2,7 @@
 
 Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent. *[In English](CHANGELOG.md)*
 
-## Pas encore publié
+## 0.17.0, 2026-12-31
 
 - **Une table rangée boîte après boîte** : sur une photo des pièces, seules celles d'une boîte restent claires, et un bouton passe à la suivante, valisette après valisette. Dites quelle pièce est laquelle en la touchant, ou ouvrez la table que Claude a préparée ; ce qui est faux s'y corrige. Ce qui est rangé disparaît de la photo. Cela marche sur un téléphone, et retient où vous en êtes.
 - **Rien n'est oublié sur la table** : le bouton qui passe à la boîte suivante montre d'abord les pièces que l'on n'a pas encore vues. Une pièce dont on doute se met de côté : elle revient à la fin, avec sa boîte. Le numéro de chaque pièce est dessous, et le haut dit combien il en reste.

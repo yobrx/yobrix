@@ -28,6 +28,7 @@ shown: a piece is the page with some of them only, never a copy of it.
 | `src/model/families` | sorting by family: `place.ts` leads, `common.ts` gives the cells, `loads.ts` cuts a family in boxes |
 | `src/model/parts` | the sets of a person, added up in parts |
 | `src/model/plan` | the plan: `plan.ts` leads, `spread.ts` fills the cells, `lots.ts` keeps a part with its versions, `held.ts` what does not move any more |
+| `src/model/table` | the parts laid on a table, on a photo of it, and those that are put away |
 | `src/model/rules` | what goes where, as a person says it |
 | `src/model/project` | the file, read field by field; `changes.ts` and `moves.ts` give the project of after, and never touch that of before |
 | `src/model/catalogue` | how the catalogue is made, and how it is read |

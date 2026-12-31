@@ -22,6 +22,7 @@ On a une fleur dans la main : son nom suffit pour voir sa case. Les noms des pi�
 - **Une pièce est à un seul endroit** : avec ses versions imprimées, sauf si aucune case ne peut tout contenir.
 - **Par famille, si vous voulez** : les plaques avec les plaques, une case pour chaque pièce courante, et les cloisons à enlever : voir [le tri par famille](docs/fr/families.md).
 - **Des noms qui disent le contenu** : « Pentes », « Briques 1×2 ». Courts, et jamais à la place de ceux que vous avez écrits.
+- **Toute une table à la fois** : une photo des pièces, et il dit lesquelles prendre pour chaque boîte, dans l'ordre qui n'ouvre chaque valisette qu'une fois.
 - **Vos règles d'abord** : telle catégorie dans telle boîte, les figurines ensemble, les plus petites pièces dans les plus petites cases.
 - **Ce qui manque est dit** : combien de boîtes acheter, et quelles pièces n'ont pas de place.
 - **À vous** : un projet est un fichier que vous gardez. Rien ne sort de votre ordinateur ; il ne va chercher des fichiers que si vous le dites.
@@ -34,11 +35,13 @@ Il parle anglais et français.
 | --- | --- |
 | ![Une case est prise à la souris et lâchée sur une autre : elles échangent leurs places, puis « Annuler » revient en arrière](docs/fr/images/move-by-hand.gif) **Vous avez le dernier mot** : cases et pièces se déplacent à la souris, et ce qui est rangé reste où il est : voir [la page](docs/fr/page.md) | ![Un assistant nomme une boîte et échange deux cases : la page le montre aussitôt, et « Annuler » revient en arrière](docs/fr/images/with-an-assistant.gif) **Avec un assistant** : demandez à Claude, avec vos mots, et voyez les boîtes changer : voir [avec un assistant](docs/fr/assistants.md) |
 | ![Des étiquettes prêtes à découper, chacune avec le nom d'une boîte et une image de chacune de ses pièces](docs/fr/images/labels.webp) **Des étiquettes**, avec un dessin ou la vraie image de chaque pièce, pour n'importe quel côté d'une boîte : voir [étiquettes et listes](docs/fr/labels.md) | ![Le plan d'une mallette, chaque case à sa place avec sa pièce](docs/fr/images/lid.webp) **Le plan d'une boîte**, pour son dessus ou sous son couvercle, avec une couleur et un symbole pour ceux qui ne lisent pas encore |
+| ![Une table de pièces s’assombrit, celles d’une boîte restent claires, et un bouton passe à la boîte suivante](docs/fr/images/tidy-a-table.gif) **Une table rangée boîte après boîte** : sur sa photo, seules les pièces d’une boîte restent claires, puis celles de la suivante ; aucune valisette ne s’ouvre deux fois : voir [la page](docs/fr/page.md#une-table-à-ranger) | ![Une photo de pièces, avec un trait de chacune à l’étiquette de sa boîte](docs/fr/images/on-a-photo.webp) **Où va tout cela, sur la photo elle-même** : donnez à Claude une photo de votre table, il y dessine la boîte de chaque pièce : voir [sur une photo](docs/fr/labels.md#sur-une-photo-de-la-table) |
 
 <p>
 <img src="docs/fr/images/phone-boxes.webp" width="220" alt="Les boîtes sur un téléphone">
 <img src="docs/fr/images/phone-search.webp" width="220" alt="Une pièce est cherchée sur un téléphone : son image, et la boîte où elle va">
 <img src="docs/fr/images/phone-sets.webp" width="220" alt="Les sets sur un téléphone">
+<img src="docs/fr/images/phone-table.webp" width="220" alt="Une table rangée avec un téléphone : les trois pièces d’une boîte, entourées">
 </p>
 
 ## Commencer
@@ -65,7 +68,7 @@ La première commande télécharge les listes de [Rebrickable](https://rebrickab
 ## Avec Claude Code
 
 Trois skills viennent avec YoBriX : `sort-bricks` trouve une pièce, ajoute des sets, nomme les boîtes et prépare les étiquettes ; `label-photo` prend une
-photo de pièces sur une table, y dessine où va chacune, et fait une page pour les ranger boîte après boîte ; `embed-yobrix` en met un morceau dans une page. Il faut [Claude Code](https://code.claude.com/docs) et Node 24 ; sans Node, Claude propose de l'installer.
+photo de pièces sur une table, y dessine où va chacune, et prépare la table que la page, ou un téléphone, range ensuite boîte après boîte ; `embed-yobrix` en met un morceau dans une page. Il faut [Claude Code](https://code.claude.com/docs) et Node 24 ; sans Node, Claude propose de l'installer.
 
 **Dans l'application Claude Desktop**, sans terminal : ouvrez l'onglet **Code** sur votre ordinateur, choisissez le dossier où est votre projet, ou là où il
 sera, et collez ceci :

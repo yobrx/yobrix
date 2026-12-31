@@ -14,6 +14,7 @@ import type { Catalogue } from '../model/catalogue/catalogue.ts';
 import { MAIN_FILE } from '../model/catalogue/types.ts';
 import { type Project, newProject, readProject } from '../model/project/project.ts';
 import { Desk } from '../view/Desk.tsx';
+import { Tidy } from '../view/Tidy.tsx';
 
 /** The file one was started with; else what was at work the last time. Without it, or if it cannot be read any more, a new project. */
 async function firstProject(say: Say, shared: SharedFile | null): Promise<Project> {
@@ -82,7 +83,7 @@ function App() {
   return (
     <>
       {(asks || !catalogue) && <NeedCatalogue say={say} onTaken={take} onLeave={catalogue ? () => setAsks(false) : undefined} />}
-      {catalogue && <div hidden={asks}><Desk first={first} catalogue={catalogue} around={around} /></div>}
+      {catalogue && <div hidden={asks}><Desk first={first} catalogue={catalogue} around={around} Tidy={Tidy} /></div>}
     </>
   );
 }

@@ -79,6 +79,12 @@ export class Reader {
       : [];
   }
 
+  /** Points, or what has more numbers than two. */
+  points(name: string): number[][] {
+    return this.#check(name, (value): value is number[][] => Array.isArray(value)
+      && value.every((one) => Array.isArray(one) && one.length >= 2 && one.every((number) => Number.isFinite(number))));
+  }
+
   textByName(name: string): Record<string, string> | null {
     if (!this.has(name)) return null;
     return this.#check(name, (value): value is Record<string, string> =>

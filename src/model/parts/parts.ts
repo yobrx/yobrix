@@ -20,6 +20,9 @@ export interface PartTotal extends PartInfo {
   colours: Map<number, number>;
 }
 
+/** A part of the catalogue that nobody has. */
+export const notOwned = (part: PartInfo): PartTotal => ({ ...part, quantity: 0, colours: new Map() });
+
 export interface Collection {
   /** By category, then from the most numerous. */
   parts: PartTotal[];

@@ -62,7 +62,7 @@ async function picturesOf(parts: PartTotal[], catalogue: Catalogue, store: Photo
   return new Map([...drawings, ...photos?.addresses ?? []]);
 }
 
-export function usePictures({ parts }: Finds, catalogue: Catalogue, store: PhotoStore | null, onFault: (error: unknown) => void) {
+export function usePictures({ parts }: Pick<Finds, 'parts'>, catalogue: Catalogue, store: PhotoStore | null, onFault: (error: unknown) => void) {
   const [pictures, setPictures] = useState<ReadonlyMap<string, string>>(new Map());
   const asked = parts.map(({ part }) => part.number).join(' ');
   useEffect(() => {

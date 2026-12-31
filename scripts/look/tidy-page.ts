@@ -1,11 +1,12 @@
 // What the page of a table to tidy does. It is written whole in that page, which has nothing else: it takes nothing from the other files.
 import type { Ring, Stop } from './stops.ts';
 
-export interface Table { key: string; width: number; height: number; stops: Stop[]; words: Record<string, string> }
+/** `shadow`: what goes with a part that is put away, in times its reach. */
+export interface Table { key: string; width: number; height: number; shadow: number; stops: Stop[]; words: Record<string, string> }
 
 const LEAST = 15;
 const NEAR = 98;
-const { key, width, height, stops, words } = JSON.parse(document.querySelector('#table')!.textContent) as Table;
+const { key, width, height, shadow, stops, words } = JSON.parse(document.querySelector('#table')!.textContent) as Table;
 const find = <T extends Element = HTMLElement>(selector: string): T => document.querySelector<T>(selector)!;
 const told = (word: string, places: Record<string, string | number>): string =>
   words[word].replace(/\{(\w+)\}/g, (_, name: string) => String(places[name]));
@@ -40,6 +41,13 @@ function drawRings(): void {
     ${circle} class="${isSure ? '' : 'maybe'}" fill="none" stroke-width="${3.5 * dot}" ${isSure ? '' : `stroke-dasharray="${7 * dot} ${4 * dot}"`}/>`);
   find<SVGElement>('#rings').innerHTML = `<mask id="lit">${box} fill="#fff"/>${all.map(({ circle }) => `${circle}/>`).join('')}</mask>
     ${box} fill-opacity=".66" mask="url(#lit)"/>${rings.join('')}`;
+}
+
+/** What is put away shows the table that was under it; what is still there stays in front. */
+function drawGone(): void {
+  const discs = (isGone: boolean, times: number, fill: string) => stops.filter(({ code }) => done.has(code) === isGone)
+    .flatMap(({ rings }) => rings.map(({ x, y, reach }) => `<circle cx="${x}" cy="${y}" r="${reach * times}" fill="${fill}"/>`));
+  find<SVGElement>('#gone').innerHTML = [...discs(true, shadow, '#fff'), ...discs(false, 1, '#000')].join('');
 }
 
 /** Shows the photo larger around a point, or whole again. */
@@ -93,7 +101,10 @@ function show(): void {
   find('#work').hidden = isOver;
   find('#over').hidden = !isOver;
   keep();
-  if (isOver) return;
+  if (isOver) {
+    find<HTMLImageElement>('#over img').src = find('#sheet image').getAttribute('href')!;
+    return;
+  }
   Object.assign(find('#code').style, { background: ground, color: ink, borderColor: edge });
   find('#code').textContent = code;
   find('#name').textContent = name;
@@ -106,6 +117,7 @@ function show(): void {
   find('#near').scrollLeft = 0;
   find('#doubt').hidden = rings.every(({ isSure }) => isSure);
   find<HTMLButtonElement>('#back').disabled = !at;
+  drawGone();
   look();
   listBoxes();
 }

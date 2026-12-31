@@ -100,7 +100,8 @@ async function openTable({ page, say, file }: Shown): Promise<void> {
   }, photoIn(photo), readTable({ width: size.width, groups: asked.groups }, size));
   await press(page, '.bar.tools .btn', say('table.tidy'));
   await page.until('.tidy-near .near');
-  await wait(600);
+  // The table without its parts is drawn meanwhile.
+  await wait(3000);
 }
 
 /** A sheet of a PDF, as it comes out of the printer. */

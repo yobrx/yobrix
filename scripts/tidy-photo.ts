@@ -11,7 +11,9 @@ import { stripTypeScriptTypes } from 'node:module';
 import { parseArgs } from 'node:util';
 import { type Key, type Say, languageOf, sayIn } from '../src/i18n/words.ts';
 import { en } from '../src/lang/en.ts';
-import { readTable } from '../src/model/table/table.ts';
+import type * as Cloth from '../src/model/table/cloth.ts';
+import { SHADOW } from '../src/model/table/cloth.ts';
+import { type Spot, readTable } from '../src/model/table/table.ts';
 import { inChrome } from './look/chrome.ts';
 import { type Asked, askedIn, photoIn } from './look/groups.ts';
 import { openShelf, safe } from './look/shelf.ts';
@@ -19,6 +21,8 @@ import { drawnStops } from './look/stops.ts';
 import type { Table } from './look/tidy-page.ts';
 
 const WIDEST = 3400;
+/** The table without its parts is seen from less near. */
+const BARE = 1700;
 
 interface Developed { photo: string; width: number; height: number; scale: number }
 
@@ -49,7 +53,28 @@ const movedTo = ({ groups, crop: [left, top] = [0, 0, 0, 0] }: Asked, scale: num
 const wordsIn = (say: Say): Record<string, string> =>
   Object.fromEntries((Object.keys(en) as Key[]).filter((key) => key.startsWith('tidy.')).map((key) => [key.slice('tidy.'.length), say(key)]));
 
-function pageOf(photo: string, table: Table, language: string): string {
+/** The photo without its parts. The page draws it as YoBriX does, with the same code. */
+const barePhoto = (photo: string, spots: Spot[]) => {
+  const code = stripTypeScriptTypes(readFileSync(new URL('../src/model/table/cloth.ts', import.meta.url), 'utf8'));
+  const circles = spots.map(({ x, y, reach }) => ({ x, y, reach }));
+  return inChrome((page) => page.run(async (src, written, around, wide): Promise<string> => {
+    const { clearTable } = await import(URL.createObjectURL(new Blob([written], { type: 'text/javascript' }))) as typeof Cloth;
+    const image = Object.assign(new Image(), { src });
+    await image.decode();
+    const scale = Math.min(1, wide / image.naturalWidth);
+    const canvas = Object.assign(document.createElement('canvas'), {
+      width: Math.round(image.naturalWidth * scale), height: Math.round(image.naturalHeight * scale),
+    });
+    const paper = canvas.getContext('2d')!;
+    paper.drawImage(image, 0, 0, canvas.width, canvas.height);
+    const dots = paper.getImageData(0, 0, canvas.width, canvas.height);
+    [...clearTable(dots, around.map(({ x, y, reach }) => ({ x: x * scale, y: y * scale, reach: reach * scale })))];
+    paper.putImageData(dots, 0, 0);
+    return canvas.toDataURL('image/jpeg', 0.8);
+  }, photo, code, circles, BARE));
+};
+
+function pageOf(photo: string, bare: string, table: Table, language: string): string {
   const { words, width, height } = table;
   const beside = (name: string) => readFileSync(new URL(`look/tidy-page.${name}`, import.meta.url), 'utf8');
   const told = (word: string) => safe(words[word]);
@@ -59,12 +84,13 @@ function pageOf(photo: string, table: Table, language: string): string {
 <header class="pad"><div id="code"></div><div aria-live="polite"><h1 id="name"></h1><p id="kind"></p><p id="count"></p><p id="then"></p></div></header>
 <div class="frame"><div id="view" tabindex="0" aria-label="${told('photo')}"><div id="sheet" style="--shape:${width / height}">
 <img id="photo" src="${photo}" width="${width}" height="${height}" alt="${told('photo')}">
-<svg id="rings" viewBox="0 0 ${width} ${height}" aria-hidden="true"></svg></div></div>
+<svg viewBox="0 0 ${width} ${height}" aria-hidden="true"><mask id="gone"></mask>
+<image href="${bare}" width="${width}" height="${height}" preserveAspectRatio="none" mask="url(#gone)"/><g id="rings"></g></svg></div></div>
 <button id="whole" type="button" hidden>${told('whole')}</button></div>
 <div class="side"><div class="pad"><div id="near"></div><p id="tip">${told('tip')}</p><p id="doubt" hidden>${told('doubt')}</p></div>
 <nav class="pad"><button id="back" type="button">${told('back')}</button><button id="next" type="button">${told('next')}</button></nav>
 <details class="pad"><summary>${told('all')}</summary><div id="boxes"></div><button id="again" type="button">${told('again')}</button></details></div></main>
-<section id="over" class="pad" hidden><strong>${told('done')}</strong><button id="restart" type="button">${told('again')}</button></section>
+<section id="over" class="pad" hidden><strong>${told('done')}</strong><img alt=""><button id="restart" type="button">${told('again')}</button></section>
 <script type="application/json" id="table">${JSON.stringify(table).replaceAll('<', String.raw`\u003c`)}</script>
 <script type="module">${stripTypeScriptTypes(beside('ts'))}</script></html>`;
 }
@@ -79,9 +105,11 @@ const asked = askedIn(groupsFile);
 const shelf = await openShelf(file, values.catalogue, say);
 const { photo, width, height, scale } = await developed(photoIn(photoFile), asked);
 const groups = movedTo(asked, scale);
-const stops = drawnStops(readTable({ groups }, { width, height }), shelf, say);
+const table = readTable({ groups }, { width, height });
+const stops = drawnStops(table, shelf, say);
 if (!stops.length) throw new Error(`No group in ${groupsFile}`);
 const key = `yobrix-tidy-${createHash('sha256').update(JSON.stringify(stops)).digest('hex').slice(0, 12)}`;
-writeFileSync(out, out.endsWith('.json') ? JSON.stringify({ width, groups, photo }) : pageOf(photo, { key, width, height, stops, words: wordsIn(say) }, language));
+writeFileSync(out, out.endsWith('.json') ? JSON.stringify({ width, groups, photo })
+  : pageOf(photo, await barePhoto(photo, table.spots), { key, width, height, shadow: SHADOW, stops, words: wordsIn(say) }, language));
 // What the page says, to check it: how many circles for each box.
 stops.forEach(({ code, trip, rings }) => { console.log(`${code}\t${trip}\t${rings.length}`); });

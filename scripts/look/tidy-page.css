@@ -22,7 +22,8 @@ header p, #tip, #doubt { margin: 3px 0 0; font-size: 14px; color: var(--soft) }
 #sheet { position: relative; width: min(100%, 50vh * var(--shape)); margin: auto; cursor: zoom-in }
 .large #sheet { width: 300%; cursor: zoom-out }
 #sheet img { display: block; width: 100%; height: auto }
-#rings { position: absolute; inset: 0; width: 100%; height: 100%; stroke: #e6007e }
+#sheet svg { position: absolute; inset: 0; width: 100%; height: 100% }
+#rings { stroke: #e6007e }
 #rings rect { stroke: none }
 #rings .maybe { stroke: var(--maybe) }
 #whole { position: absolute; right: 12px; bottom: 12px }
@@ -49,7 +50,8 @@ h2 { margin: 14px 0 6px; font-size: 15px; color: var(--soft) }
 .boxes .done { opacity: .45; text-decoration: line-through }
 .boxes [aria-current] { outline: 3px solid var(--go); outline-offset: 2px; opacity: 1 }
 #again { margin-top: 18px }
-#over { padding-block: 20vh; text-align: center }
+#over { padding-block: 8vh; text-align: center }
+#over img { display: block; width: min(100%, 900px); height: auto; margin: 0 auto 20px; border-radius: 14px }
 #over strong { display: block; margin-bottom: 20px; font-size: 40px; line-height: 1.1 }
 @media (min-width: 900px) {
   #work { display: grid; grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) 380px; height: 100vh }

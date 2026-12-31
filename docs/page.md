@@ -69,6 +69,7 @@ The names of the catalogue are in English, and not always those one expects: a r
 
 Parts lie all over a table: **Put a table away**, at the top and in the menu **Boxes**, says which ones to take for each box. The photo goes dark, the parts of one
 box stay lit and circled, and **Put away, next** goes to the next box: the cases first, then what is carried in a large box, then the others.
+What is put away disappears from the photo, and the table shows under it: it is drawn from the table around each part, on your computer.
 
 ![The parts of one box are lit, then those of the next one](images/tidy-a-table.gif)
 

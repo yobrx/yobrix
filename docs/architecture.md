@@ -27,6 +27,7 @@ shown: a piece is the page with some of them only, never a copy of it.
 | `src/model/containers` | the boxes, their units and their cells, the partitions that come out, the boxes packed in others |
 | `src/model/families` | sorting by family: `place.ts` leads, `common.ts` gives the cells, `loads.ts` cuts a family in boxes |
 | `src/model/parts` | the sets of a person, added up in parts |
+| `src/model/picking` | what a model needs, `needs.ts`, what can take the place of a part, `instead.ts`, and how near two colours are, `shades.ts` |
 | `src/model/plan` | the plan: `plan.ts` leads, `spread.ts` fills the cells, `lots.ts` keeps a part with its versions, `held.ts` what does not move any more |
 | `src/model/table` | the parts laid on a table, on a photo of it, and those that are put away |
 | `src/model/rules` | what goes where, as a person says it |

@@ -89,6 +89,22 @@ parts** shows every circle: press one to say that it is another part, to make it
 A part that no set of yours has goes with those like it, with a "?" beside it. If you move a family to another box, the table follows. The browser keeps the photo and
 how far you are, and nothing leaves your computer; it is not in the file of the project. Drawn again, the photo no longer says where it was taken.
 
+## A set to collect
+
+To build a set again, its parts are in ten boxes. **Collect a set**, at the top, in the menu **Boxes** and on each line of the panel **Sets**, says what to take, one box a
+screen: the cases first, each opened once, then what is carried in a large box, then the others.
+
+<img src="images/phone-collect.webp" width="260" alt="A box on a phone: its label in large, then the parts to take in it, one is ticked, and another is replaced">
+
+- **Press a part once you have it.** Its picture is in its colour: the photo when it is on this computer, else the drawing, painted.
+- **Not found?** The page proposes what can take its place among your loose parts, once the set has its own: the same shape in another version, small parts instead of a
+  large one, the same part in the nearest colours. Choose one, or go on: the end says what is still missing.
+- **Instructions** opens the official ones, on the site of the maker. Not every old set has them there.
+- **Another model**: export its parts from Rebrickable, as "Rebrickable CSV", and open the list. YoBriX does not have the instructions of these models.
+
+The places are those of the plan: a part that is not put away yet is still where you left it. A replacement may hold less well, and two parts may be offered the same one.
+The browser keeps what is ticked, set by set, and the printer gives all the boxes at once.
+
 ## Keys
 
 | Keys | What they do |
@@ -98,7 +114,7 @@ how far you are, and nothing leaves your computer; it is not in the file of the 
 | `Ctrl+O` | Open a project |
 | `Ctrl+P` | See the labels, then print them; `Esc` comes back |
 | `/` | Look for a part |
-| `→`, `←` | While a table is put away: the next box, or back; `Esc` comes back to the boxes |
+| `→`, `←` | While a table is put away or a set collected: the next box, or back; `Esc` comes back to the boxes |
 
 On a Mac, it is `⌘` in place of `Ctrl`.
 

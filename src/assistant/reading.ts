@@ -11,6 +11,7 @@ import type { Project } from '../model/project/project.ts';
 import { boxCalled } from '../told/colours.ts';
 import { fields, listOf, text, whole, yes } from './fields.ts';
 import { Impossible, boxOf, cellSaid, partsSaid, rounded, summaryOf } from './scene.ts';
+import { collectSet } from './picking.ts';
 import { reads } from './tool.ts';
 
 /** The most that is given at once: more is asked for by a narrower question. */
@@ -111,4 +112,5 @@ const readSets = reads<{ numbers: string[] }>({
 
 export const READING = {
   read_project: readProject, read_cells: readCells, find_parts: findPartsTool, find_sets: findSets, read_sets: readSets,
+  collect_set: collectSet,
 };

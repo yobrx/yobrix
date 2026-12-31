@@ -50,14 +50,17 @@ const viewMenu = ({ say, screen, language, setLanguage, theme, zones, project, c
 ];
 
 const boxesMenu = (
-  { say, project, screen, box, addBox, removeBox, makeAnew, nameAll, toName, isForKids, zones, table }: Desk,
+  { say, project, screen, box, addBox, removeBox, makeAnew, nameAll, toName, isForKids, zones, table, picking }: Desk,
 ): Line[][] => [
   [
     ...(isForKids ? [] : [{ id: 'addSet', label: say('do.addSet'), run: () => screen.open('sets') }]),
     { id: 'addBox', label: say('do.addBox'), run: addBox },
     { id: 'removeBox', label: say('do.removeBox'), run: removeBox, off: !box },
   ],
-  zones.files && !isForKids ? [{ id: 'table', label: say('table.tidy'), run: table.show, off: !project.containers.length }] : [],
+  zones.files && !isForKids ? [
+    { id: 'table', label: say('table.tidy'), run: table.show, off: !project.containers.length },
+    { id: 'pick', label: say('pick.title'), run: () => picking.show(), off: !project.containers.length },
+  ] : [],
   isForKids ? [] : [{ id: 'nameAll', label: say('do.nameAll'), run: nameAll, off: !toName }],
   isForKids ? [] : [{ id: 'anew', label: say('do.anew'), run: makeAnew, off: !project.held?.length }],
 ];

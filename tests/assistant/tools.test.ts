@@ -115,6 +115,17 @@ test('the sorting is by family or not, as one says', async () => {
   await assert.rejects(use('change_sorting', { commonFrom: 5 }), /byFamily/);
 });
 
+test('a set is collected box after box, whether one has it or not', async () => {
+  const { told: list, project } = await use('collect_set', { number: '20' });
+  interface Taken { number: string; quantity: number; tooFew?: number }
+  const { boxes, pieces } = list as { pieces: number; boxes: { parts: Taken[] }[] };
+  assert.equal(project, null);
+  assert.equal(boxes.flatMap(({ parts }) => parts).reduce((sum, { quantity }) => sum + quantity, 0), pieces);
+  const brick = boxes.flatMap(({ parts }) => parts).find(({ number }) => number === '3001');
+  assert.deepEqual([brick?.quantity, brick?.tooFew], [6, 3]);
+  await assert.rejects(use('collect_set', { number: '404' }), /does not know set 404/);
+});
+
 test('each tool is told, and only those that change can be tried', () => {
   for (const { name, about, changes, takes } of TOOLS_TOLD) {
     assert.match(about, /^[A-Z`].*\.$/s, name);

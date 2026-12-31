@@ -7,6 +7,21 @@ export interface Relation {
   parent: string;
 }
 
+/** `alike.json.gz`: the numbers of the parts that can stand for one another, group by group. */
+export const ALIKE_FILE = 'alike.json.gz';
+export type Alike = string[][];
+
+/** A left one and a right one are no such pair: Rebrickable says it otherwise. */
+export function alikeIn(relations: Relation[]): Alike {
+  const groups = new Map<string, Set<string>>();
+  for (const { type, child, parent } of relations) {
+    if (type !== 'A' && type !== 'M') continue;
+    const group = new Set([...groups.get(child) ?? [child], ...groups.get(parent) ?? [parent]]);
+    for (const number of group) groups.set(number, group);
+  }
+  return [...new Set(groups.values())].map((group) => [...group]);
+}
+
 const HOPS = 4;
 const TYPES = ['P', 'T', 'M'];
 const PRINT = /(pr|pat|pb|px|ps|bpr|stk)\d+[a-z0-9]*$/i;

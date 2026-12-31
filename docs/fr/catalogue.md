@@ -35,3 +35,5 @@ elles-mêmes ne sont pas dans le catalogue : [la page récupère celles de vos p
 catalogue : les pièces présentes dans le plus de sets passent en premier, et une page en lit donc peu. `openCatalogue` reçoit la façon de lire un fichier, et le déballe lui-même.
 
 `usual.json.gz` (8 Ko) contient [les pièces habituelles](plan.md#les-pièces-habituelles), comptées quand le catalogue est fabriqué. Avec un catalogue d'avant la version 0.15.0, elles sont comptées à partir des sets quand il les faut.
+
+`alike.json.gz` (14 Ko) dit quelles pièces peuvent en remplacer une autre, d'après Rebrickable. Sans lui, avec un catalogue d'avant la version 0.18.0, [collecter un set](page.md#un-set-à-collecter) propose moins de remplacements.

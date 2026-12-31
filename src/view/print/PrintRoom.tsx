@@ -1,6 +1,7 @@
 // What is going to be printed, as it will be on paper. It takes the place of the page until one goes back.
 import { useDesk } from '../../controller/desk.ts';
 import type { Print } from '../../controller/printing.ts';
+import { PhotosBar } from '../PhotosBar.tsx';
 import { Check, Field, Icon } from '../basics.tsx';
 import { BoxLabels } from './BoxLabels.tsx';
 import { ColourLabels } from './ColourLabels.tsx';
@@ -32,27 +33,8 @@ function LabelsBar() {
   );
 }
 
-/** Kilobytes, one with another. */
-const PHOTO = 10;
-const TERMS = 'https://rebrickable.com/terms/';
-
-/** Offers to get the photos that are not here: nothing is asked of Rebrickable before one says so. */
-function PhotosBar() {
-  const { say, printing: { ready, photosLeft, getPhotos } } = useDesk();
-  if (photosLeft !== null) return <span className="note" role="status">{say('photos.coming', { count: photosLeft })}</span>;
-  const count = ready?.photosMissing.length ?? 0;
-  if (!count) return null;
-  return (
-    <span className="note">
-      {say('photos.missing', { count })}{' '}
-      <button type="button" className="link" onClick={getPhotos}>{say('photos.get', { size: Math.ceil(count * PHOTO / 1000) })}</button>
-      <a className="link" href={TERMS} target="_blank" rel="noreferrer">{say('photos.terms')}</a>
-    </span>
-  );
-}
-
 export function PrintRoom() {
-  const { say, printing: { shown, show, ready, paper, print, withCells, setWithCells } } = useDesk();
+  const { say, printing: { shown, show, ready, paper, print, withCells, setWithCells, photosLeft, getPhotos } } = useDesk();
   if (!shown) return null;
   const Shown = SHOWN[shown];
   return (
@@ -62,7 +44,7 @@ export function PrintRoom() {
         <h1>{say(`print.${shown}`)}</h1>
         {shown === 'labels' && ready && <LabelsBar />}
         {shown === 'boxes' && <Check label={say('print.withCells')} checked={withCells} onChange={setWithCells} />}
-        {shown !== 'boxes' && shown !== 'colours' && <PhotosBar />}
+        {shown !== 'boxes' && shown !== 'colours' && <PhotosBar count={ready?.photosMissing.length ?? 0} left={photosLeft} onGet={getPhotos} />}
         <span className="grow" />
         <span className="muted small">{say('print.advice')}</span>
         <button type="button" className="btn main" disabled={!ready} onClick={print}><Icon name="print" />{say('print.go')}</button>

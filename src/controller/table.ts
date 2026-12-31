@@ -3,9 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { type KeptTable, bareTable, chooseTableFiles, developed, isPhoto, keepTable, keptTable, photoWritten } from '../browser/table-files.ts';
 import { notOwned } from '../model/parts/parts.ts';
 import type { Container } from '../model/containers/containers.ts';
-import { pieceOf } from '../model/plan/items.ts';
-import { likelyCell } from '../model/plan/kin.ts';
-import { placesOf } from '../model/plan/places.ts';
+import { homesOf } from '../model/plan/homes.ts';
 import type { Cell } from '../model/plan/types.ts';
 import { ProjectError } from '../model/project/reader.ts';
 import {
@@ -26,19 +24,7 @@ const OFFERED = 12;
 const keysIn = ({ seen, parts }: Entry<Spot>): string[] => parts.map((part) => awayKey(seen, part));
 const keysOf = (stop: Stop<Spot>): string[] => stop.entries.flatMap(keysIn);
 
-/** The cell of a part. One that the plan does not know goes with those like it, which is not sure. */
-function useHomes({ project, plan, catalogue }: Work) {
-  return useMemo(() => {
-    const places = placesOf(plan);
-    return {
-      isKnown: (number: string) => places.has(number),
-      homeOf: (number: string): Cell | null => {
-        const part = places.has(number) ? undefined : catalogue.part(number);
-        return places.get(number)?.[0] ?? (part ? likelyCell(plan.cells, project, part.category, pieceOf(notOwned(part))) : null);
-      },
-    };
-  }, [project, plan, catalogue]);
-}
+const useHomes = ({ project, plan, catalogue }: Work) => useMemo(() => homesOf({ project, plan, catalogue }), [project, plan, catalogue]);
 
 /** What one chose: a photo, what an assistant wrote, or both; without a photo, that of before. */
 async function openedFrom(files: File[], before: KeptTable | null): Promise<KeptTable | null> {

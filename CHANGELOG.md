@@ -2,6 +2,17 @@
 
 Each version, the last one first, in the words of those who use it. *[En français](CHANGELOG.fr.md)*
 
+## 0.18.0, 2026-12-31
+
+- **A set collected box after box**: to build a set again, **Collect a set** says what to take in each box, each case opened once. Press a part once you have it; the page remembers how far you are, set by set. It works on a phone, and prints.
+- **Each part in its own colour**: its photo when it is on this computer, else its drawing, painted in the right colour. Before, a picture could be of another one.
+- **A part is not found?** The page proposes what can take its place: another version, several small ones, or the same in a near colour, among the parts that the set leaves. The end says what is still missing.
+- **The instructions**: a button opens the official ones of the set.
+- **Other models too**: open the list of parts that Rebrickable exports.
+- **Claude knows it as well**: ask it what to take to build a set; the tool is `collect_set`.
+- **More replacements with a new catalogue**: `yobrix catalogue` now also keeps which parts can stand for one another. The one you have still works.
+- **For the pages that show a piece of YoBriX**: the file `yobrix.js` now weighs 157 KB packed, 2 more than before.
+
 ## 0.17.0, 2026-12-31
 
 - **A table put away box after box**: on a photo of the parts, only those of one box stay lit, and a button goes to the next box, case after case. Say which part is which by pressing it, or open the table that Claude prepared; what is wrong is corrected there. What is put away disappears from the photo. It works on a phone, and remembers how far you are.

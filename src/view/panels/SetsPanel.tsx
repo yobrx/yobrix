@@ -42,7 +42,7 @@ function AddSet() {
 }
 
 function SetRow({ set: { number, quantity, isBuilt, withSpares } }: { set: OwnedSet }) {
-  const { say, catalogue, change, isSimple } = useDesk();
+  const { say, catalogue, change, isSimple, zones, picking, project: { containers } } = useDesk();
   const known = catalogue.set(number);
   const set = (next: Partial<OwnedSet>) => change((now) => changedSet(now, number, next));
   const tick = (label: string, on: boolean, write: (on: boolean) => void) =>
@@ -57,6 +57,7 @@ function SetRow({ set: { number, quantity, isBuilt, withSpares } }: { set: Owned
       </td>
       <td>{tick(say('sets.built'), isBuilt, (on) => set({ isBuilt: on }))}</td>
       {!isSimple && <td>{tick(say('sets.spares'), withSpares, (on) => set({ withSpares: on }))}</td>}
+      {zones.files && <td><IconButton name="pick" label={`${say('pick.title')}, ${number}`} off={!known || !containers.length} onPress={() => picking.show(number)} /></td>}
       <td><IconButton name="remove" label={`${say('do.remove')} ${number}`} onPress={() => change((now) => withoutSet(now, number))} /></td>
     </tr>
   );
@@ -74,7 +75,7 @@ export function SetsPanel() {
       {sets.length ? (
         <table>
           <thead>
-            <Heads names={heads.map((one) => say(`sets.${one}`))} buttons={1} />
+            <Heads names={heads.map((one) => say(`sets.${one}`))} buttons={zones.files ? 2 : 1} />
           </thead>
           <tbody>{sets.map((set) => <SetRow key={set.number} set={set} />)}</tbody>
         </table>

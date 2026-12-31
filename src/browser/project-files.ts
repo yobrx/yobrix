@@ -1,4 +1,5 @@
 // The project as a file that one opens and saves, and what the browser keeps of it meanwhile.
+import { chosenFiles } from './chosen.ts';
 import { keep, kept } from './kept.ts';
 
 const AT_WORK = 'project';
@@ -31,20 +32,11 @@ const unlessLeft = async <T>(asked: Promise<T>): Promise<T | null> => {
   }
 };
 
-function pickByField(): Promise<File | null> {
-  const field = Object.assign(document.createElement('input'), { type: 'file', accept: '.json,application/json' });
-  return new Promise((done) => {
-    field.addEventListener('change', () => done(field.files?.[0] ?? null));
-    field.addEventListener('cancel', () => done(null));
-    field.click();
-  });
-}
-
 export async function openFile(): Promise<OpenFile | null> {
   const { showOpenFilePicker } = pickers();
   if (!showOpenFilePicker) {
-    const file = await pickByField();
-    return file && { name: file.name, text: await file.text() };
+    const [file] = await chosenFiles('.json,application/json');
+    return file ? { name: file.name, text: await file.text() } : null;
   }
   const handles = await unlessLeft(showOpenFilePicker({ types: KIND }));
   if (!handles) return null;

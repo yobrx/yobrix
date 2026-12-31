@@ -1,5 +1,6 @@
 // The catalogue as the rest of YoBriX asks it: the sets by number, what they hold, and the parts.
-import { PHOTOS_FILE, type Photos, photoOf } from './photos.ts';
+import { ALIKE_FILE, type Alike } from './bases.ts';
+import { PHOTOS_FILE, type Photos, photoIn, photoOf } from './photos.ts';
 import { USUAL_FILE, type Usual, usualIn } from '../parts/usual.ts';
 import {
   type CatalogueFile, type Colour, type Content, FORMAT, MAIN_FILE, PICTURES, type PartInfo, type Pictures, type SetInfo,
@@ -109,6 +110,19 @@ export class Catalogue {
       const link = photoOf(photos, part);
       return link ? [[part.number, link]] : [];
     }));
+  }
+
+  /** The same, in this very colour, in the order they are asked for; null where there is none. */
+  async photosIn(parts: { number: string; colour: number }[]): Promise<(string | null)[]> {
+    const photos = await this.#file<Photos>(PHOTOS_FILE);
+    return parts.map(({ number, colour }) => photoIn(photos, number, colour));
+  }
+
+  /** The other parts that can stand for each one. A catalogue made before there was a file of them knows none. */
+  async alike(): Promise<ReadonlyMap<string, string[]>> {
+    const groups = await this.#file<Alike>(ALIKE_FILE).catch((): Alike => []);
+    const others = (group: string[]) => group.map((one): [string, string[]] => [one, group.filter((other) => other !== one)]);
+    return new Map(groups.flatMap(others));
   }
 
   /** The parts that people usually have. A catalogue made before there was a file of them has all that is needed to count them. */

@@ -61,11 +61,18 @@ function Messages() {
 function linesOf(desk: Shown, menus: Menu[]) {
   if (desk.printing.shown) return printLines(desk);
   if (desk.child.isLocked) return [];
+  // That screen has its own.
+  if (desk.picking.isShown) return [];
   return desk.table.isShown ? tidyLines(desk) : menus.flatMap(({ groups }) => groups.flat());
 }
 
-/** `Tidy`: the screen to put a table away, which only the page on its own has. */
-function Page({ Tidy }: { Tidy?: () => ReactNode }) {
+/** The screens that only the page on its own has: to put a table away, and to collect the parts of a model. */
+export interface Screens { Tidy: () => ReactNode; Pick: () => ReactNode }
+
+const screenOf = ({ picking, table }: Shown, screens?: Screens) =>
+  (picking.isShown && screens?.Pick) || (table.isShown && screens?.Tidy) || null;
+
+function Page({ screens }: { screens?: Screens }) {
   const desk = useDesk();
   const field = useRef<HTMLInputElement>(null);
   const menus = menusOf(desk, () => field.current?.focus());
@@ -74,7 +81,8 @@ function Page({ Tidy }: { Tidy?: () => ReactNode }) {
   const isFinding = !!found && zones.tools !== null && !isForKids;
   if (desk.printing.shown) return <><PrintRoom /><Messages /></>;
   if (desk.child.isLocked) return <><Kids /><Messages /></>;
-  if (desk.table.isShown && Tidy) return <><Tidy /><Messages /></>;
+  const Screen = screenOf(desk, screens);
+  if (Screen) return <><Screen /><Messages /></>;
   const Middle = isForKids && project.containers.length ? ColourBoxes : Boxes;
   return (
     <div className={`yobrix${isFinding ? ' finding' : ''}${isSimple ? ' simple' : ''}`}>
@@ -89,13 +97,13 @@ function Page({ Tidy }: { Tidy?: () => ReactNode }) {
   );
 }
 
-export function Desk({ first, catalogue, around, onDrawn, Tidy }: {
+export function Desk({ first, catalogue, around, onDrawn, screens }: {
   first: Project; catalogue: Catalogue; around: Around;
   /** Gives the desk after each drawing, to whoever drives it from outside. */
   onDrawn?: (desk: Shown) => void;
-  Tidy?: () => ReactNode;
+  screens?: Screens;
 }) {
   const desk = useMadeDesk(first, catalogue, around);
   useEffect(() => onDrawn?.(desk));
-  return <DeskShared value={desk}><Page Tidy={Tidy} /></DeskShared>;
+  return <DeskShared value={desk}><Page screens={screens} /></DeskShared>;
 }

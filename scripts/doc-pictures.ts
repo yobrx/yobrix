@@ -172,6 +172,15 @@ const SCENES: Record<string, Scene> = {
     await openTable(shown);
     await putAwayBoxes(shown.page, 4);
   } },
+  'phone-collect': { screen: PHONE, act: async ({ page, say }) => {
+    await press(page, '.bar.tools .btn', say('pick.title'));
+    await press(page, '.pick-choose li .btn');
+    await page.until('.pick-load img');
+    await press(page, '.pick-load:not(.away) .pick-take');
+    await press(page, '.pick-load:not(.away) .pick-lose', '', 1);
+    await press(page, '.pick-load:not(.away) .pick-other');
+    await page.run(() => { document.querySelector('.pick main')!.scrollTop = 0; });
+  } },
   'with-an-assistant': { screen: FILMED, film: async (hand, { page, say, file }) => {
     const catalogue = await openCatalogue(async (name) => new Uint8Array(readFileSync(path.join(CATALOGUE, name))));
     const bench = new Workbench({ file, catalogue, say, mayWrite: true });

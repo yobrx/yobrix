@@ -27,6 +27,7 @@ montrent : un morceau est la page avec quelques-unes seulement, jamais une copie
 | `src/model/containers` | les boîtes, leurs exemplaires et leurs cases, les cloisons qui s'enlèvent, les boîtes rangées dans d'autres |
 | `src/model/families` | le tri par famille : `place.ts` mène, `common.ts` donne les cases, `loads.ts` découpe une famille en boîtes |
 | `src/model/parts` | les sets d'une personne, additionnés en pièces |
+| `src/model/picking` | ce qu'il faut pour un modèle, `needs.ts`, ce qui peut remplacer une pièce, `instead.ts`, et si deux couleurs se ressemblent, `shades.ts` |
 | `src/model/plan` | le plan : `plan.ts` mène, `spread.ts` remplit les cases, `lots.ts` garde une pièce avec ses versions, `held.ts` ce qui ne bouge plus |
 | `src/model/table` | les pièces posées sur une table, sur sa photo, et celles qui sont rangées |
 | `src/model/rules` | ce qui va où, comme une personne le dit |

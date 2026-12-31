@@ -28,6 +28,7 @@ Ce qui suit `--` vaut pour tout assistant qui lance ses propres serveurs. Sans `
 | `choose_mode` | Pour les enfants, les parents ou un collectionneur : ce que montre la page, et comment parle l'assistant |
 | `win_star`, `place_colour` | Dans [le jeu des enfants](kids.md) : donne une étoile ; change la boîte d'une couleur |
 | `find_parts`, `find_sets`, `read_sets` | Où va une pièce ; un set du catalogue ; ce qu'apporterait un set |
+| `collect_set` | Quoi prendre pour construire un set, boîte après boîte, et ce qui peut remplacer une pièce introuvable |
 | `add_sets`, `change_set` | Ajoute des sets ; change leur nombre, et s'ils restent montés |
 | `add_box`, `change_box`, `name_places` | Ajoute une sorte de boîte ; la change ; nomme boîtes et cases, avec une couleur et un symbole |
 | `pack_boxes` | Dit que des boîtes sont portées dans une plus grande, ou les en sort |

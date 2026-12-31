@@ -2,6 +2,17 @@
 
 Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent. *[In English](CHANGELOG.md)*
 
+## 0.18.0, 2026-12-31
+
+- **Un set collecté boîte après boîte** : pour reconstruire un set, **Collecter un set** dit quoi prendre dans chaque boîte, chaque valisette ouverte une seule fois. Touchez une pièce quand vous l'avez ; la page retient où vous en êtes, set par set. Cela marche sur un téléphone, et s'imprime.
+- **Chaque pièce dans sa couleur** : sa photo quand elle est sur cet ordinateur, sinon son dessin, peint de la bonne couleur. Avant, l'image pouvait en montrer une autre.
+- **Une pièce introuvable ?** La page propose ce qui peut la remplacer : une autre version, plusieurs petites, ou la même dans une couleur proche, parmi les pièces que le set laisse. La fin dit ce qui manque encore.
+- **Le plan de montage** : un bouton ouvre la notice officielle du set.
+- **D'autres modèles aussi** : ouvrez la liste de pièces qu'exporte Rebrickable.
+- **Claude le sait aussi** : demandez-lui quoi prendre pour construire un set ; l'outil est `collect_set`.
+- **Plus de remplacements avec un nouveau catalogue** : `yobrix catalogue` garde maintenant aussi quelles pièces peuvent en remplacer une autre. Celui que vous avez marche toujours.
+- **Pour les pages qui montrent un morceau de YoBriX** : le fichier `yobrix.js` pèse maintenant 157 Ko compressé, 2 de plus qu'avant.
+
 ## 0.17.0, 2026-12-31
 
 - **Une table rangée boîte après boîte** : sur une photo des pièces, seules celles d'une boîte restent claires, et un bouton passe à la suivante, valisette après valisette. Dites quelle pièce est laquelle en la touchant, ou ouvrez la table que Claude a préparée ; ce qui est faux s'y corrige. Ce qui est rangé disparaît de la photo. Cela marche sur un téléphone, et retient où vous en êtes.

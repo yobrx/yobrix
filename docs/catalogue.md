@@ -34,3 +34,5 @@ pictures of the parts are in `pictures-0.json.gz` and the 90 after it, 23 MB for
 that a page reads few of them. `openCatalogue` is given the way to read a file, and unpacks it itself.
 
 `usual.json.gz` (8 KB) holds [the usual parts](plan.md#the-usual-parts), counted when the catalogue is made. With a catalogue made before version 0.15.0, they are counted from the sets when they are needed.
+
+`alike.json.gz` (14 KB) says which parts can stand for one another, as Rebrickable does. Without it, in a catalogue made before version 0.18.0, [collecting a set](page.md#a-set-to-collect) proposes fewer replacements.

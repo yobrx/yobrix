@@ -1,0 +1,73 @@
+/* The parts of a model to collect: the label of the box, then one card a part. */
+.pick main { padding: 0 0 20px; }
+.pick .tidy-bar > a { color: inherit; text-decoration: none; }
+.pick-shelf { padding: 8px 14px 4px; background: var(--sheet); border-bottom: 1px solid var(--line); }
+.pick-shelf > p { display: flex; justify-content: space-between; gap: 12px; }
+.pick-shelf > progress { display: block; width: 100%; height: 7px; margin: 5px 0; accent-color: var(--done); }
+.pick-shelf > nav { display: flex; gap: 7px; padding: 6px 3px; overflow-x: auto; }
+.pick-shelf button { flex: none; padding: 0; border: 0; border-radius: 9px; background: none; }
+.pick-shelf .badge { min-width: 50px; min-height: 42px; }
+.pick-shelf .done { opacity: .4; }
+.pick-shelf [aria-current] { opacity: 1; outline: 3px solid var(--focus); outline-offset: 1px; }
+.pick-load.away { display: none; }
+.pick-label { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-block: 4px solid var(--mark-edge, var(--ink-3)); background: var(--mark, var(--sheet)); color: var(--mark-ink, var(--ink)); }
+.pick-label .badge { gap: 10px; min-width: 0; padding: 0; border: 0; background: none; font-size: clamp(40px, 13cqi, 64px); }
+.pick-label .badge svg { width: .75em; height: .75em; }
+.pick-label h1 { font-size: 19px; line-height: 1.2; }
+.pick-load > ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); align-items: start; gap: 9px; max-width: 1240px; margin: auto; padding: 12px 14px; list-style: none; }
+.pick-load li { display: flex; flex-wrap: wrap; overflow: hidden; border: 2px solid var(--line); border-radius: 12px; background: var(--sheet); }
+.pick-take { flex: 1; display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 10px; min-width: 0; padding: 7px; border: 0; background: none; text-align: left; }
+.pick .find-picture { display: grid; grid-template: 100% / 100%; width: 100%; height: 84px; margin: 0; padding: 3px; border-radius: 7px; background: #fff; }
+.pick .find-picture img { width: 100%; height: 100%; object-fit: contain; }
+.pick small { display: block; color: var(--ink-3); font-size: 12.5px; overflow-wrap: anywhere; }
+.pick small.fault { color: var(--fault); font-weight: 600; }
+.pick-many { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pick-many > b { font-size: 27px; line-height: 1; }
+.pick-tint { display: flex; align-items: center; gap: 7px; margin-top: 3px; font-weight: 600; }
+.pick-tint i { flex: none; width: 19px; height: 19px; border: 1px solid var(--ink-3); border-radius: 5px; }
+.pick-lose { width: 74px; padding: 6px; border: 0; border-left: 2px solid var(--line); background: none; color: var(--ink-3); font-size: 13px; }
+.pick-lose[aria-pressed=true] { color: var(--fault); font-weight: 700; }
+.pick-load li.done { border-color: var(--done); background: color-mix(in srgb, var(--done) 16%, var(--sheet)); }
+.pick-load li.done .pick-many > b::before { content: '✓ '; color: var(--done); }
+.pick-load li.lost { border-style: dashed; border-color: var(--fault); }
+.pick-load li.other { border-style: dashed; border-color: var(--done); }
+.pick-others { flex: 0 0 100%; padding: 9px; border-top: 2px dashed var(--line); }
+.pick-others > p { font-weight: 600; }
+.pick-other { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; align-items: center; gap: 9px; width: 100%; margin-top: 7px; padding: 6px; border: 2px solid var(--line); border-radius: 10px; background: none; text-align: left; }
+.pick-other .find-picture { height: 54px; }
+.pick-other[aria-pressed=true] { border-color: var(--done); background: color-mix(in srgb, var(--done) 16%, var(--sheet)); }
+.pick-go { display: flex; gap: 8px; padding: 8px 14px max(8px, env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--sheet); }
+.pick-go > .btn { flex: 1; min-height: 52px; font-size: 16px; white-space: normal; }
+.pick-go > .btn + .btn { flex: 2.5; }
+.pick main > .note { display: block; max-width: 1212px; margin: 4px auto; }
+.pick-end { max-width: 760px; margin: auto; padding: 20px 14px; }
+.pick-end h1 { font-size: 25px; }
+.pick-end h2 { margin: 18px 0 6px; font-size: 16px; }
+.pick-end ul { display: grid; gap: 6px; list-style: none; }
+.pick-end > .btn { margin-top: 20px; }
+.pick .pick-choose { width: 100%; max-width: 700px; margin: auto; padding: 18px 14px; }
+.pick-choose > input { width: 100%; min-height: 44px !important; margin: 8px 0 12px; font-size: 16px; }
+.pick-choose > ul { display: grid; gap: 7px; margin-bottom: 18px; list-style: none; }
+.pick-choose li > .btn { justify-content: flex-start; width: 100%; font-weight: 400; white-space: normal; text-align: left; }
+.pick-choose li span:nth-child(2) { flex: 1; }
+.pick-choose > .btn { margin-top: 8px; }
+@container yobrix (max-width: 760px) {
+  .pick .tidy-bar { gap: 5px; }
+  .pick .tidy-bar > b { font-size: 13px; line-height: 1.2; white-space: normal; }
+}
+
+@media print {
+  .pick { display: block; height: auto; color-scheme: light; background: #fff; color: #000; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .pick main { overflow: visible; }
+  .pick .tidy-bar > :not(b), .pick-shelf, .pick-go, .pick-lose, .pick-others, .pick-end, .pick main > .note { display: none !important; }
+  .pick-load.away { display: block; }
+  .pick-label { padding: 3px 8px; break-inside: avoid; break-after: avoid; border-width: 2px; }
+  .pick-label .badge { font-size: 26px; }
+  /* In a grid, a title would stay alone at the foot of a sheet. */
+  .pick-load > ul { display: block; padding: 5px 0; }
+  .pick-load li { display: inline-flex; width: calc(33.33% - 4px); margin: 0 4px 4px 0; border-width: 1px; vertical-align: top; break-inside: avoid; }
+  .pick-take { grid-template-columns: 50px minmax(0, 1fr); padding: 3px; }
+  .pick .find-picture { height: 46px; }
+  .pick-many > b { font-size: 18px; }
+  .pick small { font-size: 9px; }
+}

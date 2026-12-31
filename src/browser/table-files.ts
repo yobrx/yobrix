@@ -1,6 +1,7 @@
 // The photo of a table and the file that says what is on it: chosen by a person, and kept by the browser until the table is clear.
 import { clearTable } from '../model/table/cloth.ts';
 import type { PhotoSize, Table } from '../model/table/table.ts';
+import { chosenFiles } from './chosen.ts';
 import { keep, kept } from './kept.ts';
 
 const NAME = 'table';
@@ -13,14 +14,7 @@ const BARE = 1700;
 export interface TablePhoto extends PhotoSize { photo: Blob }
 export interface KeptTable { photo: Blob; table: Table }
 
-export function chooseTableFiles(): Promise<File[]> {
-  const field = Object.assign(document.createElement('input'), { type: 'file', multiple: true, accept: 'image/*,.json,application/json' });
-  return new Promise((done) => {
-    field.addEventListener('change', () => done([...field.files ?? []]));
-    field.addEventListener('cancel', () => done([]));
-    field.click();
-  });
-}
+export const chooseTableFiles = (): Promise<File[]> => chosenFiles('image/*,.json,application/json', true);
 
 export const isPhoto = ({ type }: File): boolean => type.startsWith('image/');
 

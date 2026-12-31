@@ -90,6 +90,22 @@ Claude peut faire la deuxième étape : donnez-lui la photo, avec le skill `labe
 Une pièce qu'aucun de vos sets ne contient va avec celles qui lui ressemblent, avec un « ? » à côté. Si vous déplacez une famille, la table suit. Le navigateur garde la photo
 et l'endroit où vous en êtes, et rien ne sort de votre ordinateur ; ce n'est pas dans le fichier du projet. Dessinée à nouveau, la photo ne dit plus où elle a été prise.
 
+## Un set à collecter
+
+Pour reconstruire un set, ses pièces sont dans dix boîtes. **Collecter un set**, en haut, dans le menu **Boîtes** et sur chaque ligne du panneau **Sets**, dit quoi prendre,
+une boîte par écran : d'abord les valisettes, ouvertes une seule fois, puis ce qui est gardé dans une grande boîte, puis les autres.
+
+<img src="images/phone-collect.webp" width="260" alt="Une boîte sur un téléphone : son étiquette en grand, puis les pièces à y prendre, l'une est cochée, une autre est remplacée">
+
+- **Touchez une pièce quand vous l'avez.** Son image est dans sa couleur : la photo quand elle est sur cet ordinateur, sinon le dessin, peint.
+- **Pas trouvée ?** La page propose ce qui peut la remplacer parmi vos pièces en vrac, une fois le set servi : la même forme dans une autre version, plusieurs petites pour
+  une grande, la même pièce dans les couleurs les plus proches. Choisissez-en une, ou continuez : la fin dit ce qui manque encore.
+- **Plan de montage** ouvre la notice officielle, sur le site du fabricant. Tous les vieux sets n'y sont pas.
+- **Un autre modèle** : exportez ses pièces depuis Rebrickable, au format « Rebrickable CSV », et ouvrez la liste. YoBriX n'a pas le plan de montage de ces modèles.
+
+Les places sont celles du plan : une pièce pas encore rangée est toujours là où vous l'avez laissée. Un remplacement peut tenir moins bien, et la même pièce peut être
+proposée pour deux autres. Le navigateur garde ce qui est coché, set par set, et l'imprimante sort toutes les boîtes d'un coup.
+
 ## Les touches
 
 | Touches | Ce qu'elles font |
@@ -99,7 +115,7 @@ et l'endroit où vous en êtes, et rien ne sort de votre ordinateur ; ce n'est p
 | `Ctrl+O` | Ouvrir un projet |
 | `Ctrl+P` | Voir les étiquettes, puis les imprimer ; `Échap` revient |
 | `/` | Chercher une pièce |
-| `→`, `←` | Pendant qu'on range une table : la boîte suivante, ou retour ; `Échap` revient aux boîtes |
+| `→`, `←` | Pendant qu'on range une table ou qu'on collecte un set : la boîte suivante, ou retour ; `Échap` revient aux boîtes |
 
 Sur un Mac, c'est `⌘` à la place de `Ctrl`.
 

@@ -1,5 +1,5 @@
 // Makes the catalogue from the files that Rebrickable gives to download, and the measures of the parts.
-import { type Relation, basesOf } from './bases.ts';
+import { ALIKE_FILE, type Alike, type Relation, alikeIn, basesOf } from './bases.ts';
 import { type Inside, type Inventories, type InventoryLine, contentsOf } from './contents.ts';
 import { rowsOf } from './csv.ts';
 import { PHOTOS_FILE, type Photos, photosIn } from './photos.ts';
@@ -110,7 +110,7 @@ function picturesOf(parts: CatalogueFile['parts'], shards: Shard[], drawingOf: D
 
 export interface MadeCatalogue {
   /** By name. A set without any list of parts is left out: there is nothing to sort in it. */
-  files: Map<string, CatalogueFile | Shard | Photos | Usual>;
+  files: Map<string, CatalogueFile | Shard | Photos | Usual | Alike>;
   /** The drawings to make pictures of, in their order. */
   drawings: string[];
 }
@@ -133,9 +133,10 @@ export function buildCatalogue(readSource: ReadSource, measure: Measure, drawing
   const main: CatalogueFile = { format: FORMAT, ...known, colours, sets };
   return {
     drawings,
-    files: new Map<string, CatalogueFile | Shard | Photos | Usual>([
+    files: new Map<string, CatalogueFile | Shard | Photos | Usual | Alike>([
       [MAIN_FILE, main],
       [USUAL_FILE, usualIn(main, shards)],
+      [ALIKE_FILE, alikeIn(relationsOf(readSource))],
       [PHOTOS_FILE, photosIn(readSource('inventory_parts'))],
       ...shards.map((shard, i) => [shardFile(i), shard] as const),
     ]),

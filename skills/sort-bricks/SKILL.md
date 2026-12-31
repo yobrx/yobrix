@@ -51,6 +51,8 @@ ask the person first, then `$YOBRIX catalogue`.
 - **New sets**: `add_sets`, then say which boxes receive something, by their names: `boxesThatReceivePieces`, also with `onlyTry`.
 - **More boxes**: `change_box` with `onlyTry` for each choice, and compare `after`.
 - **Boxes in a larger box**: `pack_boxes`. The labels of the larger one then say which boxes are inside.
+- **Building a set again**: `collect_set` says what to take, box after box. Give it one box at a time, or open the page: **Collect a set** shows it with pictures, to tick, on a phone too. The official
+  instructions are at `https://www.lego.com/en-us/service/building-instructions/<number>` (`fr-fr` for French). `at` is where the part is once it is put away: say so.
 - **Names**: `name_after_content` names all that has no name yet, in the language of the person. To say it better, `read_cells` of one box, then `name_places`. Two or three plain words that a child reads: "Small plates", not "Plates, misc. 1-2 studs".
   Keep the names that the person gave. A colour and a symbol help those who do not read yet.
 - **Parts that are really in their boxes** (`isPutAway`, or the person says so): moving them is work for someone. Ask first, and before `plan_anew` always.

@@ -23,6 +23,7 @@ On a une fleur dans la main : son nom suffit pour voir sa case. Les noms des pi�
 - **Par famille, si vous voulez** : les plaques avec les plaques, une case pour chaque pièce courante, et les cloisons à enlever : voir [le tri par famille](docs/fr/families.md).
 - **Des noms qui disent le contenu** : « Pentes », « Briques 1×2 ». Courts, et jamais à la place de ceux que vous avez écrits.
 - **Toute une table à la fois** : une photo des pièces, et il dit lesquelles prendre pour chaque boîte, dans l'ordre qui n'ouvre chaque valisette qu'une fois. Avec [un tapis à imprimer](docs/fr/labels.md#le-tapis-de-tri), si vous voulez, où les poser.
+- **Un set reconstruit** : il dit quoi prendre, boîte après boîte, chaque pièce dans sa couleur, quoi mettre à la place de celle qu'on ne trouve pas, et où est le plan de montage : voir [un set à collecter](docs/fr/page.md#un-set-à-collecter).
 - **Vos règles d'abord** : telle catégorie dans telle boîte, les figurines ensemble, les plus petites pièces dans les plus petites cases.
 - **Ce qui manque est dit** : combien de boîtes acheter, et quelles pièces n'ont pas de place.
 - **À vous** : un projet est un fichier que vous gardez. Rien ne sort de votre ordinateur ; il ne va chercher des fichiers que si vous le dites.

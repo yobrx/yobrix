@@ -1,5 +1,6 @@
 // The page on its own: finds the catalogue and the project that the browser keeps, and shows the desk.
 import '../view/yobrix.css';
+import '../view/pick.css';
 import { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { findCatalogue, takeCatalogue } from '../browser/catalogue-files.ts';
@@ -14,6 +15,7 @@ import type { Catalogue } from '../model/catalogue/catalogue.ts';
 import { MAIN_FILE } from '../model/catalogue/types.ts';
 import { type Project, newProject, readProject } from '../model/project/project.ts';
 import { Desk } from '../view/Desk.tsx';
+import { Pick } from '../view/Pick.tsx';
 import { Tidy } from '../view/Tidy.tsx';
 
 /** The file one was started with; else what was at work the last time. Without it, or if it cannot be read any more, a new project. */
@@ -52,6 +54,8 @@ function NeedCatalogue({ say, onTaken, onLeave }: { say: Say; onTaken: (catalogu
 const asked = new URLSearchParams(location.search).get('print');
 const opens = PRINTS.find((one) => one === asked);
 
+const SCREENS = { Tidy, Pick };
+
 function App() {
   const [language, setLanguage] = useState<Language>(() => languageOf(choice('language') ?? undefined, ...navigator.languages));
   const say = useMemo(() => sayIn(language), [language]);
@@ -83,7 +87,7 @@ function App() {
   return (
     <>
       {(asks || !catalogue) && <NeedCatalogue say={say} onTaken={take} onLeave={catalogue ? () => setAsks(false) : undefined} />}
-      {catalogue && <div hidden={asks}><Desk first={first} catalogue={catalogue} around={around} Tidy={Tidy} /></div>}
+      {catalogue && <div hidden={asks}><Desk first={first} catalogue={catalogue} around={around} screens={SCREENS} /></div>}
     </>
   );
 }

@@ -1,5 +1,5 @@
 // All that the page works with, for whatever is drawn in it.
-import { createContext, useContext, useMemo } from 'react';
+import { createContext, useContext, useMemo, useState } from 'react';
 import type { PhotoStore } from '../browser/photos.ts';
 import type { SharedFile } from '../browser/shared-file.ts';
 import type { Language, Say } from '../i18n/words.ts';
@@ -67,11 +67,18 @@ export function useMadeDesk(first: Project, catalogue: Catalogue, around: Around
     [query, collection, plan, project, catalogue, others]);
   const toName = useMemo(() => namesToGive(project, plan, say), [project, plan, say]);
   const table = useTable(work, around, others, tell);
+  const [picking, setPicking] = useState<{ asked: string | null } | null>(null);
   const isForKids = mode === 'kids' && zones.files;
   const child = useChild(work, around, isForKids);
   const container = project.containers.find(({ id }) => id === place?.container) ?? null;
   return {
     ...around, ...work, zones, printing, screen, hands, files, message, tell, onFault, found, child, table,
+    /** The screen to collect the parts of a model; `asked`: the set it opens with. */
+    picking: {
+      isShown: !!picking, asked: picking?.asked ?? null,
+      show: (asked: string | null = null) => setPicking({ asked }),
+      close: () => setPicking(null),
+    },
     /** The box one looks at. */
     box: container && place && place.unit <= container.count ? { container, unit: place.unit } : null,
     /** For parents, only what one uses every day is shown. */

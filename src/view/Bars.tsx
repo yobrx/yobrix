@@ -68,7 +68,7 @@ export const SearchBar = ({ field }: { field: RefObject<HTMLInputElement | null>
 
 export function ToolBar({ field }: { field: RefObject<HTMLInputElement | null> }) {
   const { say, project, collection, plan, canUndo, canRedo, undo, redo, addBox, makeAnew, files, zones, screen } = useDesk();
-  const { isSimple, isForKids, child, table } = useDesk();
+  const { isSimple, isForKids, child, table, picking } = useDesk();
   return (
     <div className="bar tools">
       {isForKids && (
@@ -79,7 +79,12 @@ export function ToolBar({ field }: { field: RefObject<HTMLInputElement | null> }
       {isSimple && !isForKids && <Search field={field} />}
       <button type="button" className="btn" hidden={!zones.panels.includes('sets')} onClick={() => screen.open('sets')}><Icon name="set" /><span>{say('do.addSet')}</span></button>
       <button type="button" className="btn" onClick={addBox}><Icon name="box" /><span>{say('do.addBox')}</span></button>
-      {zones.files && !isForKids && project.containers.length > 0 && <button type="button" className="btn" title={say('table.tidy')} aria-label={say('table.tidy')} onClick={table.show}><Icon name="photo" /><span>{say('table.tidy')}</span></button>}
+      {zones.files && !isForKids && project.containers.length > 0 && (
+        <>
+          <button type="button" className="btn" title={say('table.tidy')} aria-label={say('table.tidy')} onClick={table.show}><Icon name="photo" /><span>{say('table.tidy')}</span></button>
+          <button type="button" className="btn" title={say('pick.title')} aria-label={say('pick.title')} onClick={() => picking.show()}><Icon name="pick" /><span>{say('pick.title')}</span></button>
+        </>
+      )}
       {!isSimple && <Search field={field} />}
       {isForKids ? <span className="grow" /> : <span className="muted counts">{collectionTold(collection, plan, say, project.withUsual)}</span>}
       {project.held && !isForKids && <button type="button" className="btn" title={say('page.held')} onClick={makeAnew}><Icon name="anew" /><span>{say('do.anew')}</span></button>}

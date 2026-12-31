@@ -26,11 +26,20 @@ export function photosIn(inventoryParts: string): Photos {
   return Object.fromEntries([...photos].map(([part, links]) => [part, [...links].flat()]));
 }
 
-/** The photo to show of a part: in a neutral colour one has, else in the one that one has the most of, else in any. */
-export function photoOf(photos: Photos, { number, colours }: { number: string; colours: ReadonlyMap<number, number> }): string | null {
+/** By colour. */
+function linksOf(photos: Photos, number: string): Map<number, string> {
   const known = photos[number] ?? [];
   const links = new Map<number, string>();
   for (let at = 0; at < known.length; at += 2) links.set(Number(known[at]), String(known[at + 1]));
+  return links;
+}
+
+/** The photo of a part in this very colour. */
+export const photoIn = (photos: Photos, number: string, colour: number): string | null => linksOf(photos, number).get(colour) ?? null;
+
+/** The photo to show of a part: in a neutral colour one has, else in the one that one has the most of, else in any. */
+export function photoOf(photos: Photos, { number, colours }: { number: string; colours: ReadonlyMap<number, number> }): string | null {
+  const links = linksOf(photos, number);
   const owned = [...colours].sort(([a, many], [b, more]) => more - many || a - b).map(([colour]) => colour);
   const wanted = [...NEUTRAL.filter((colour) => colours.has(colour)), ...owned, ...NEUTRAL, ...links.keys()];
   return links.get(wanted.find((colour) => links.has(colour)) ?? NaN) ?? null;

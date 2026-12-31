@@ -28,6 +28,7 @@ What follows `--` is good for any assistant that starts its own servers. Without
 | `choose_mode` | For children, parents or a collector: what the page shows, and how the assistant speaks |
 | `win_star`, `place_colour` | In [the game of the children](kids.md): gives a star; changes the box of a colour |
 | `find_parts`, `find_sets`, `read_sets` | Where a part goes; a set of the catalogue; what a set would bring |
+| `collect_set` | What to take to build a set, box after box, and what can replace a part that is not found |
 | `add_sets`, `change_set` | Adds sets; changes how many there are, and whether they stay built |
 | `add_box`, `change_box`, `name_places` | Adds a kind of box; changes it; names boxes and cells, with a colour and a symbol |
 | `pack_boxes` | Says that boxes are carried in a larger one, or takes them out |

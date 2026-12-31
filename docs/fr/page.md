@@ -70,6 +70,7 @@ Les noms du catalogue sont en anglais, et pas toujours ceux qu'on attend : une m
 
 Des pièces sont étalées sur une table : **Ranger une table**, en haut et dans le menu **Boîtes**, dit lesquelles prendre pour chaque boîte. La photo s'assombrit, les pièces
 d'une même boîte restent claires et entourées, et **Rangé, suivant** passe à la boîte suivante : les valisettes d'abord, puis ce qui est dans une grande boîte, puis les autres.
+Ce qui est rangé disparaît de la photo, et la table apparaît à sa place : elle est redessinée d'après ce qui entoure chaque pièce, sur votre ordinateur.
 
 ![Les pièces d'une boîte sont claires, puis celles de la suivante](images/tidy-a-table.gif)
 

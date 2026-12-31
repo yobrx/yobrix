@@ -1,7 +1,7 @@
 # Dans une autre page
 
 Chaque morceau de YoBriX se montre dans n'importe quelle page, seul ou avec d'autres, par un seul fichier JavaScript et rien à ajouter : ni framework, ni
-feuille de style, ni serveur. `npm run build` le fabrique, `dist/yobrix.js`, 152 Ko compressé. `npm run demo` montre [examples/parts.html](../../examples/parts.html) à `http://localhost:4732`.
+feuille de style, ni serveur. `npm run build` le fabrique, `dist/yobrix.js`, 153 Ko compressé. `npm run demo` montre [examples/parts.html](../../examples/parts.html) à `http://localhost:4732`.
 
 | Classe | Balise | Ce qu'elle montre |
 | --- | --- | --- |

@@ -95,7 +95,7 @@ function Here() {
 }
 
 export function Tidy() {
-  const { say, table: { table, isEditing, here, chosen, open, restart, edit } } = useDesk();
+  const { say, table: { table, isEditing, here, chosen, bare, open, restart, edit } } = useDesk();
   const [look, setLook] = useState<Look | null>(null);
   if (!table) {
     return <div className="tidy"><TidyBar /><main><Empty>{say('table.none')}<br />
@@ -105,7 +105,7 @@ export function Tidy() {
   return (
     <div className="tidy">
       <TidyBar />
-      {isOver && table.spots.length > 0 && <main><Empty><strong>{say('tidy.done')}</strong><button type="button" className="btn" onClick={restart}>{say('tidy.again')}</button></Empty></main>}
+      {isOver && table.spots.length > 0 && <main><Empty><strong>{say('tidy.done')}</strong>{bare && <img src={bare} alt="" />}<button type="button" className="btn" onClick={restart}>{say('tidy.again')}</button></Empty></main>}
       {isOver && !table.spots.length && <main><Empty>{say('table.empty')}<br /><button type="button" className="btn main" onClick={() => edit(true)}>{say('table.correct')}</button></Empty></main>}
       {!isOver && (
         <main className="tidy-work">

@@ -1,6 +1,6 @@
 // A table to put away: its photo, what is on it, and the box one is at. It is no part of the project: the browser keeps it apart.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { type KeptTable, chooseTableFiles, developed, isPhoto, keepTable, keptTable, photoWritten } from '../browser/table-files.ts';
+import { type KeptTable, bareTable, chooseTableFiles, developed, isPhoto, keepTable, keptTable, photoWritten } from '../browser/table-files.ts';
 import { notOwned } from '../model/parts/parts.ts';
 import type { Container } from '../model/containers/containers.ts';
 import { pieceOf } from '../model/plan/items.ts';
@@ -10,7 +10,7 @@ import type { Cell } from '../model/plan/types.ts';
 import { ProjectError } from '../model/project/reader.ts';
 import { type Spot, type Table, awayKey, emptyTable, named, putAwayFrom, readTable, resized, spotAt, takenBack, withSpot, withoutSpot }
   from '../model/table/table.ts';
-import { type Stop, stopsOf } from '../told/stops.ts';
+import { type Stop, UNKNOWN, stopsOf } from '../told/stops.ts';
 import type { Around } from './desk.ts';
 import { type Finds, findsOf } from './finds.ts';
 import { foundOf } from './found.ts';
@@ -51,12 +51,27 @@ async function openedFrom(files: File[], before: KeptTable | null): Promise<Kept
 function useAddress(photo: Blob | undefined): string {
   const [address, setAddress] = useState('');
   useEffect(() => {
+    setAddress('');
     if (!photo) return undefined;
     const made = URL.createObjectURL(photo);
     setAddress(made);
     return () => URL.revokeObjectURL(made);
   }, [photo]);
   return address;
+}
+
+/** The photo without the parts: made once their circles are right, and again when one changes. */
+function useBare(held: KeptTable | null, isWanted: boolean, onFault: (error: unknown) => void): string {
+  const [bare, setBare] = useState<Blob>();
+  const circles = held?.table.spots.map(({ x, y, reach }) => [x, y, reach].join()).join(' ');
+  useEffect(() => {
+    if (!held || !isWanted) return undefined;
+    let isStill = true;
+    setBare(undefined);
+    bareTable(held.photo, held.table, () => isStill).then((made) => { if (isStill && made) setBare(made); }, onFault);
+    return () => { isStill = false; };
+  }, [held?.photo, circles, isWanted]);
+  return useAddress(bare);
 }
 
 /** Reads what was kept the first time one looks, then keeps each change. */
@@ -90,6 +105,8 @@ function useStops(
   const here = left.find(({ key }) => key === at) ?? left[0] ?? null;
   return {
     stops, here, isLeft,
+    /** Nothing of this circle is still on the table. */
+    isGone: (spot: Spot) => (spot.parts.length ? spot.parts : [UNKNOWN]).every((part) => away.has(awayKey(spot, part))),
     /** What is still on the table for this box. */
     entries: here?.entries.filter(({ seen, parts }) => parts.some((part) => !away.has(awayKey(seen, part)))) ?? [],
     next: () => {
@@ -167,7 +184,7 @@ export function useTable(work: Work, { say }: Pick<Around, 'say'>, others: Param
     findsOf(plan, foundOf({ project: { ...project, withUsual: true }, plan, collection }, catalogue, said, others)).parts
       .toSorted((one, other) => Number(!one.cells.length) - Number(!other.cells.length)).slice(0, OFFERED);
   return {
-    ...way, isShown, isEditing, table, address: useAddress(held?.photo),
+    ...way, isShown, isEditing, table, address: useAddress(held?.photo), bare: useBare(held, isShown && !isEditing, onFault),
     /** The circle that is looked at. */
     chosen: table?.spots.find(({ id }) => id === chosen) ?? null,
     show: () => setShown(true),

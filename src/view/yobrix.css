@@ -185,6 +185,7 @@ main { flex: 1; min-height: 0; overflow: auto; padding: 12px 14px 30px; }
 .tidy-part .find-picture { grid-row: 1 / 3; width: 76px; height: 76px; margin: 0; padding: 4px; border-radius: 6px; }
 .tidy-part .find-place { padding: 0; }
 .tidy .empty strong { display: block; margin-bottom: 16px; font-size: 32px; line-height: 1.1; color: var(--ink); }
+.tidy .empty img { display: block; width: 100%; margin-bottom: 16px; border-radius: 12px; }
 .tidy .empty { max-width: 560px; margin: 8dvh auto 0; font-size: 16px; }
 
 /* The panels. */

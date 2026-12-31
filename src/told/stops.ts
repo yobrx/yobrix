@@ -20,7 +20,7 @@ export interface Stop<T> {
   entries: Entry<T>[];
 }
 
-const UNKNOWN = '?';
+export const UNKNOWN = '?';
 const TRIPS = ['case', 'carried', 'alone', 'unknown'] as const;
 type Trip = (typeof TRIPS)[number];
 type Way<T> = Stop<T> & { by: Trip };

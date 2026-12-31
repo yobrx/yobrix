@@ -1,6 +1,7 @@
 // The photo of a table: whole or larger, with a circle around the parts of a box, or around all of them while one corrects it.
 import { type MouseEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useDesk } from '../controller/desk.ts';
+import { SHADOW } from '../model/table/cloth.ts';
 import type { Spot } from '../model/table/table.ts';
 import { IconButton } from './basics.tsx';
 
@@ -23,6 +24,24 @@ function useScale(width: number) {
   return { box, scale };
 }
 
+/** What is put away shows the table that was under it; what is still there stays in front. */
+function Gone() {
+  const { table: { table, bare, isGone } } = useDesk();
+  if (!table || !bare) return null;
+  const { width, height, spots } = table;
+  const [gone, left] = [spots.filter(isGone), spots.filter((spot) => !isGone(spot))];
+  if (!gone.length) return null;
+  return (
+    <>
+      <mask id="tidy-gone">
+        {gone.map(({ id, x, y, reach }) => <circle key={id} cx={x} cy={y} r={reach * SHADOW} fill="#fff" />)}
+        {left.map(({ id, x, y, reach }) => <circle key={id} cx={x} cy={y} r={reach} />)}
+      </mask>
+      <image href={bare} width={width} height={height} preserveAspectRatio="none" mask="url(#tidy-gone)" />
+    </>
+  );
+}
+
 function Rings({ spots, scale, isLit }: { spots: Spot[]; scale: number; isLit: boolean }) {
   const { table: { table, chosen } } = useDesk();
   if (!table) return null;
@@ -32,6 +51,7 @@ function Rings({ spots, scale, isLit }: { spots: Spot[]; scale: number; isLit: b
     <svg viewBox={`0 0 ${width} ${height}`} aria-hidden>
       {isLit && (
         <>
+          <Gone />
           <mask id="tidy-lit"><rect width={width} height={height} fill="#fff" />{all.map(({ spot, circle }) => <circle key={spot.id} {...circle} />)}</mask>
           <rect width={width} height={height} fillOpacity=".66" mask="url(#tidy-lit)" />
         </>

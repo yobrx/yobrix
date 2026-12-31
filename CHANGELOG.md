@@ -4,10 +4,10 @@ Each version, the last one first, in the words of those who use it. *[En frança
 
 ## Not published yet
 
-- **A table put away box after box**: on a photo of the parts, only those of one box stay lit, and a button goes to the next box, case after case. Say which part is which by pressing it, or open the table that Claude prepared; what is wrong is corrected there. It works on a phone, and remembers how far you are.
+- **A table put away box after box**: on a photo of the parts, only those of one box stay lit, and a button goes to the next box, case after case. Say which part is which by pressing it, or open the table that Claude prepared; what is wrong is corrected there. What is put away disappears from the photo. It works on a phone, and remembers how far you are.
 - **Where all this goes, on the photo itself**: the skill `label-photo` draws a line from each part to the label of its box, and can make a page to send to a phone.
 - **A few parts in one picture**: a script draws each one with its size and its box.
-- **For the pages that show a piece of YoBriX**: the file `yobrix.js` now weighs 152 KB packed, 5 more than before.
+- **For the pages that show a piece of YoBriX**: the file `yobrix.js` now weighs 153 KB packed, 6 more than before.
 
 ## 0.16.0, 2026-12-30
 

@@ -67,7 +67,7 @@ The first command downloads the lists of [Rebrickable](https://rebrickable.com/d
 
 ## With Claude Code
 
-Three skills come with YoBriX: `sort-bricks` finds a part, adds sets, names the boxes and prepares the labels; `label-photo` takes a photo of parts on a
+Four skills come with YoBriX: `sorting-mat` makes the mat to print; `sort-bricks` finds a part, adds sets, names the boxes and prepares the labels; `label-photo` takes a photo of parts on a
 table, draws on it where each one goes, and prepares the table that the page, or a phone, then puts away box after box; `embed-yobrix` puts a piece of it in a page.
 [Claude Code](https://code.claude.com/docs) and Node 24 are needed; without Node, Claude offers to install it.
 

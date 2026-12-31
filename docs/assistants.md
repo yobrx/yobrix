@@ -51,7 +51,7 @@ change back: keep a copy.
 
 ## The skills
 
-This repository is also a plugin of Claude Code, with three skills: `sort-bricks`, to sort, name and print, `label-photo`, to say on a photo where
+This repository is also a plugin of Claude Code, with four skills: `sorting-mat`, to print [a mat](labels.md#the-sorting-mat) where one lays the parts, `sort-bricks`, to sort, name and print, `label-photo`, to say on a photo where
 each part goes and prepare the table that [the page puts away](page.md#a-table-to-put-away), and `embed-yobrix`, to put a piece in a page. The
 [README](../README.md#with-claude-code) says how to use them. In Claude Code, then from a copy of it:
 

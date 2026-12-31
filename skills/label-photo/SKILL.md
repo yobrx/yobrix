@@ -14,7 +14,8 @@ in the mode `kids`, where the boxes go by colour, answer with words or a table, 
 
 1. Look at every photo before you name a part: several are often the same table from other sides, and what is hidden on one is seen on another.
 2. Leave out what is already in a box, a case or a bag.
-3. Look at each group closely, larger and lighter. A file of groups with no group in it does that:
+3. On the sorting mat, a small square is a stud, 8 mm: count them to tell the size of a part. Name a part by its zone, "the red one, in L4", and by both when it lies on two.
+4. Look at each group closely, larger and lighter. A file of groups with no group in it does that:
 
 ```bash
 echo '{ "width": 1500, "crop": [900, 640, 320, 440], "light": 1.7, "groups": [] }' > closer.json
@@ -72,7 +73,7 @@ its own, for a phone. Give the one they can open; ask when you do not know.
   twenty-fifth of the width.
 - Every part needs its own point, or to be in the circle of another: what is not circled stays on the table.
 - They can set a part aside there: a part you doubt is better circled with `"isSure": false` than left out.
-- When they sort often, tell them of the mat, once: `node ${CLAUDE_PLUGIN_ROOT}/scripts/sorting-mat.ts mat.pdf`, printed at 100 %. Its zones have names, to say where a part is.
+- When they sort often, tell them once of the mat to print: the skill `sorting-mat` makes it.
 - Several photos of one table make several pages, unless you join them first. Say it before you make more than one.
 - Open it, on a narrow screen too, and go through the boxes: each circle holds its part, and the numbers it prints are those you counted.
 - Give the file, or put the second one online as a private page when you can: their photo is in it. Never where others see it, unless they ask.

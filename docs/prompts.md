@@ -37,6 +37,7 @@ to buy if I take cases of 22 cells of 58 x 58 x 51 mm for the small parts, and p
 - "Give me the parts of the set 21319 that are in box 5."
 - "Which parts have no place, and why?"
 - With a photo of parts on a table: "Where does all this go? Draw it on the photo."
+- "Make me the mat to print, to lay my parts on."
 
 ## When new sets come
 

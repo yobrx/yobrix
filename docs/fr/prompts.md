@@ -37,6 +37,7 @@ de boîtes acheter si je prends des valisettes de 22 cases de 58 x 58 x 51 mm po
 - « Donne-moi les pièces du set 21319 qui sont dans la boîte 5. »
 - « Quelles pièces n'ont pas de place, et pourquoi ? »
 - Avec une photo de pièces sur une table : « Où va tout ça ? Dessine-le sur la photo. »
+- « Fais-moi le tapis à imprimer, pour y poser mes pièces. »
 
 ## Quand de nouveaux sets arrivent
 

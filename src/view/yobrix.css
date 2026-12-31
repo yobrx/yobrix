@@ -167,6 +167,13 @@ main { flex: 1; min-height: 0; overflow: auto; padding: 12px 14px 30px; }
 .near > canvas { display: block; width: 98px; height: 98px; }
 .near.maybe { border: 3px dashed #ff6d1f; }
 .near.maybe::after { content: '?'; position: absolute; top: 4px; right: 4px; padding: 0 8px; border-radius: 9px; background: #b93d00; color: #fff; font-weight: 700; }
+.tidy-one { display: grid; flex: none; gap: 5px; width: 104px; text-align: center; }
+.tidy-one > small { overflow-wrap: anywhere; font-weight: 600; }
+.tidy-one > .btn { min-height: 40px; padding: 0 4px; justify-content: center; font-size: 13px; }
+.tidy-one > .btn[aria-pressed=true] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+.tidy-one.aside > .near { opacity: .4; }
+.tidy-asides h2 { margin: 6px 0; font-size: 14px; color: var(--ink-2); }
+.tidy-side > nav > .more { border: 2px solid var(--main); color: var(--ink); }
 .tidy-told { display: flex; align-items: center; gap: 8px; }
 .tidy-told > span { flex: 1; min-width: 0; font-weight: 600; }
 .tidy-doubt { color: light-dark(#b93d00, #ff9a5c); }

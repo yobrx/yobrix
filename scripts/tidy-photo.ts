@@ -81,7 +81,7 @@ function pageOf(photo: string, bare: string, table: Table, language: string): st
   return `<!doctype html><html lang="${language}"><meta charset="utf-8"><title>${told('title')}</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>${beside('css')}</style>
 <main id="work"><progress aria-label="${told('title')}"></progress>
-<header class="pad"><div id="code"></div><div aria-live="polite"><h1 id="name"></h1><p id="kind"></p><p id="count"></p><p id="then"></p></div></header>
+<header class="pad"><div id="code"></div><div aria-live="polite"><h1 id="name"></h1><p id="kind"></p><p id="count"></p><p id="then"></p><p id="left"></p></div></header>
 <div class="frame"><div id="view" tabindex="0" aria-label="${told('photo')}"><div id="sheet" style="--shape:${width / height}">
 <img id="photo" src="${photo}" width="${width}" height="${height}" alt="${told('photo')}">
 <svg viewBox="0 0 ${width} ${height}" aria-hidden="true"><mask id="gone"></mask>
@@ -89,8 +89,9 @@ function pageOf(photo: string, bare: string, table: Table, language: string): st
 <button id="whole" type="button" hidden>${told('whole')}</button></div>
 <div class="side"><div class="pad"><div id="near"></div><p id="tip">${told('tip')}</p><p id="doubt" hidden>${told('doubt')}</p></div>
 <nav class="pad"><button id="back" type="button">${told('back')}</button><button id="next" type="button">${told('next')}</button></nav>
+<section class="asides pad"></section>
 <details class="pad"><summary>${told('all')}</summary><div id="boxes"></div><button id="again" type="button">${told('again')}</button></details></div></main>
-<section id="over" class="pad" hidden><strong>${told('done')}</strong><img alt=""><button id="restart" type="button">${told('again')}</button></section>
+<section id="over" class="pad" hidden><strong>${told('done')}</strong><img alt=""><button id="restart" type="button">${told('again')}</button><div class="asides"></div></section>
 <script type="application/json" id="table">${JSON.stringify(table).replaceAll('<', String.raw`\u003c`)}</script>
 <script type="module">${stripTypeScriptTypes(beside('ts'))}</script></html>`;
 }

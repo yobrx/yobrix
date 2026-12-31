@@ -17,6 +17,8 @@ export interface Table extends PhotoSize {
   spots: Spot[];
   /** What is put away: see `awayKey`. */
   away: string[];
+  /** What waits for its box, because one is not sure: it is still on the table. The same keys. */
+  aside?: string[];
 }
 
 /** The part of the width that is circled when nothing was said. */
@@ -47,7 +49,8 @@ export function withSpot(table: Table, x: number, y: number): Table {
 
 export function withoutSpot(table: Table, id: number): Table {
   const start = awayKey({ id }, '');
-  return { ...table, spots: table.spots.filter((spot) => spot.id !== id), away: table.away.filter((key) => !key.startsWith(start)) };
+  const others = (keys: string[]) => keys.filter((key) => !key.startsWith(start));
+  return { ...table, spots: table.spots.filter((spot) => spot.id !== id), away: others(table.away), aside: others(asideOf(table)) };
 }
 
 const withChange = (table: Table, id: number, change: (spot: Spot) => Partial<Spot>): Table =>
@@ -66,5 +69,12 @@ export function spotAt({ spots }: Table, x: number, y: number, least: number): S
   return near.toSorted((one, other) => one.far - other.far)[0]?.spot ?? null;
 }
 
-export const putAwayFrom = (table: Table, keys: string[]): Table => ({ ...table, away: [...new Set([...table.away, ...keys])] });
-export const takenBack = (table: Table, keys: string[]): Table => ({ ...table, away: table.away.filter((key) => !keys.includes(key)) });
+const asideOf = ({ aside = [] }: Table): string[] => aside;
+const without = (keys: string[], others: string[]): string[] => keys.filter((key) => !others.includes(key));
+
+export const putAwayFrom = (table: Table, keys: string[]): Table =>
+  ({ ...table, away: [...new Set([...table.away, ...keys])], aside: without(asideOf(table), keys) });
+export const takenBack = (table: Table, keys: string[]): Table =>
+  ({ ...table, away: without(table.away, keys), aside: without(asideOf(table), keys) });
+export const setAside = (table: Table, keys: string[]): Table =>
+  ({ ...table, away: without(table.away, keys), aside: [...new Set([...asideOf(table), ...keys])] });

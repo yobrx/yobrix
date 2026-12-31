@@ -22,7 +22,7 @@ A flower is in one's hand: its name is enough to see its cell.
 - **A part is in one place**: with its printed versions, unless no cell can hold them all.
 - **By family, if you like**: plates with plates, a cell for each common part, and the partitions to take out: see [sorting by family](docs/families.md).
 - **Names that say what is inside**: "Slopes", "Bricks 1×2". Short, and never in place of those you wrote.
-- **A whole table at once**: a photo of the parts, and it says which ones to take for each box, in the order that opens each case once.
+- **A whole table at once**: a photo of the parts, and it says which ones to take for each box, in the order that opens each case once. With [a mat to print](docs/labels.md#the-sorting-mat), if you like, to lay them on.
 - **Your rules first**: this category in that box, the figures together, the smallest parts in the smallest cells.
 - **What is missing is told**: how many boxes to buy, and which parts have no room.
 - **Yours**: a project is a file that you keep. Nothing leaves your computer; it only goes for files when you say so.

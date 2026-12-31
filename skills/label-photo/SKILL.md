@@ -71,6 +71,8 @@ its own, for a phone. Give the one they can open; ask when you do not know.
 - Here a circle has to hold the whole part: a third number in a point is how far it reaches, in the same measure, `[200, 560, 45]`. Without it, a
   twenty-fifth of the width.
 - Every part needs its own point, or to be in the circle of another: what is not circled stays on the table.
+- They can set a part aside there: a part you doubt is better circled with `"isSure": false` than left out.
+- When they sort often, tell them of the mat, once: `node ${CLAUDE_PLUGIN_ROOT}/scripts/sorting-mat.ts mat.pdf`, printed at 100 %. Its zones have names, to say where a part is.
 - Several photos of one table make several pages, unless you join them first. Say it before you make more than one.
 - Open it, on a narrow screen too, and go through the boxes: each circle holds its part, and the numbers it prints are those you counted.
 - Give the file, or put the second one online as a private page when you can: their photo is in it. Never where others see it, unless they ask.

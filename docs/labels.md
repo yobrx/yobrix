@@ -82,6 +82,22 @@ node scripts/tidy-photo.ts my-boxes.yobrix.json table.jpg tidy.html groups.json
 
 The photo is in both files: whoever you give one to sees your table. Where and when it was taken is not in them.
 
+## The sorting mat
+
+A squared mat, to lay the parts on before the photo: twelve sheets of A4 to print in colour and to tape together, 77 cm on each side. The first sheet says how, with a
+ruler to check the size. It needs Chrome:
+
+```bash
+node scripts/sorting-mat.ts mat.pdf
+```
+
+![A sheet of the mat: slanted lines, squares of a stud, zones with a name, and a black mark](images/sorting-mat.webp)
+
+- A small square is a stud, 8 mm: one reads the size of a part on the photo.
+- Each large zone has a name, from G1 to T12, written twice: "the red one, in L4". A small table takes the sheets 1, 2, 4 and 5.
+- The slanted lines show the clear parts, and the mauve the white ones.
+- The black mark of each sheet, of the ArUco dictionary 4X4_50, lets a program straighten a photo taken from the side. YoBriX does not do it yet.
+
 ## At the printer
 
 Ask for a scale of 100 %, and no margins: each sheet says its own size. Chrome and Edge print each sheet at its size, the large ones too; other browsers

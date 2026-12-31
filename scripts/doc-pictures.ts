@@ -104,6 +104,14 @@ async function openTable({ page, say, file }: Shown): Promise<void> {
   await wait(3000);
 }
 
+/** Presses as many times as it takes: all the parts of a box are seen before it is done. */
+const putAwayBoxes = (page: Page, count: number): Promise<void> => page.run(async (boxes) => {
+  while (document.querySelector<HTMLProgressElement>('.tidy-here > progress')!.value < boxes) {
+    document.querySelector<HTMLButtonElement>('.tidy-side > nav > :last-child')!.click();
+    await new Promise((done) => { setTimeout(done, 900); });
+  }
+}, count);
+
 /** A sheet of a PDF, as it comes out of the printer. */
 const printed = (asked: string, sheet = 1, project?: Scene['project']): Scene => ({ screen: DESK, asked: `?print=${asked}`, sheet, project, act: pictured });
 
@@ -162,7 +170,7 @@ const SCENES: Record<string, Scene> = {
   } },
   'phone-table': { screen: PHONE, act: async (shown) => {
     await openTable(shown);
-    for (let i = 0; i < 4; i++) await press(shown.page, '.tidy-side .main', shown.say('tidy.next'));
+    await putAwayBoxes(shown.page, 4);
   } },
   'with-an-assistant': { screen: FILMED, film: async (hand, { page, say, file }) => {
     const catalogue = await openCatalogue(async (name) => new Uint8Array(readFileSync(path.join(CATALOGUE, name))));

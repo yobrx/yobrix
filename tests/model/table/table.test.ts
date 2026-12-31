@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { ProjectError } from '../../../src/model/project/reader.ts';
-import { awayKey, emptyTable, named, putAwayFrom, readTable, resized, spotAt, takenBack, withSpot, withoutSpot } from '../../../src/model/table/table.ts';
+import { awayKey, emptyTable, named, putAwayFrom, readTable, resized, setAside, spotAt, takenBack, withSpot, withoutSpot } from '../../../src/model/table/table.ts';
 
 const PHOTO = { width: 1000, height: 800 };
 
@@ -53,4 +53,12 @@ test('what is put away is told once, and can be taken back', () => {
   const table = putAwayFrom(putAwayFrom(emptyTable(PHOTO), ['1 a', '2 b']), ['1 a']);
   assert.deepEqual(table.away, ['1 a', '2 b']);
   assert.deepEqual(takenBack(table, ['1 a']).away, ['2 b']);
+});
+
+test('what is set aside stays on the table until it is put away, or taken back', () => {
+  const waiting = setAside(putAwayFrom(emptyTable(PHOTO), ['1 a', '2 b']), ['2 b', '3 c']);
+  assert.deepEqual([waiting.away, waiting.aside], [['1 a'], ['2 b', '3 c']]);
+  const settled = putAwayFrom(waiting, ['2 b']);
+  assert.deepEqual([settled.away, settled.aside], [['1 a', '2 b'], ['3 c']]);
+  assert.deepEqual([takenBack(settled, ['3 c']).aside, withoutSpot(settled, 3).aside], [[], []]);
 });

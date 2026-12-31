@@ -78,6 +78,12 @@ Ce qui est rangé disparaît de la photo, et la table apparaît à sa place : el
 2. Touchez une pièce sur la photo, puis dites laquelle c'est, par son nom ou son numéro. Sa boîte est dite avant que vous choisissiez.
 3. **Ranger ces pièces** commence par la première boîte.
 
+**Rien n'est oublié** : tant que des pièces d'une boîte n'ont pas été vues à l'écran, le bouton dit combien et les montre d'abord. Sous chaque pièce, il y a son numéro du
+catalogue. Un doute ? **De côté** la laisse sur la table ; ce qui attend revient sous les boutons, et à la fin, avec la boîte où cela va.
+Le haut de la page dit combien de pièces il reste à ranger.
+
+Pour une photo plus facile à lire, pour vous et pour Claude, posez les pièces sur [le tapis de tri](labels.md#le-tapis-de-tri).
+
 Claude peut faire la deuxième étape : donnez-lui la photo, avec le skill `label-photo`, et ouvrez le fichier qu'il prépare. La page ne reconnaît pas les pièces toute seule.
 **Corriger les pièces** montre tous les cercles : touchez-en un pour dire que c'est une autre pièce, pour l'agrandir ou pour l'enlever.
 

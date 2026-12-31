@@ -84,6 +84,22 @@ node scripts/tidy-photo.ts mes-boites.yobrix.json table.jpg ranger.html groupes.
 
 La photo est dans les deux fichiers : à qui vous en donnez un, vous montrez votre table. Où et quand elle a été prise n'y est pas.
 
+## Le tapis de tri
+
+Un tapis quadrillé, où poser les pièces avant la photo : douze feuilles A4 à imprimer en couleur et à scotcher, 77 cm de côté. La première feuille dit comment faire, avec
+une règle pour vérifier la taille. Il faut Chrome :
+
+```bash
+node scripts/sorting-mat.ts tapis.pdf --lang fr
+```
+
+![Une feuille du tapis : des rainures en biais, des carreaux d'un tenon, des zones avec un nom, et un repère noir](images/sorting-mat.webp)
+
+- Un petit carreau est un tenon, 8 mm : la taille d'une pièce se lit sur la photo.
+- Chaque grande zone a un nom, de G1 à T12, écrit deux fois : « la rouge, en L4 ». Une petite table prend les feuilles 1, 2, 4 et 5.
+- Les rainures en biais font voir les pièces transparentes, et le mauve les blanches.
+- Le repère noir de chaque feuille, du dictionnaire ArUco 4X4_50, permet à un programme de redresser une photo prise de côté. YoBriX ne le fait pas encore.
+
 ## À l'imprimante
 
 Demandez une échelle de 100 %, et pas de marges : chaque feuille dit sa propre taille. Chrome et Edge impriment chaque feuille à sa taille, les grandes

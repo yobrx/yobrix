@@ -1,0 +1,25 @@
+/* The mat, in its true size. Mauve with slanted lines: a white part stands out, and a clear one bends them. */
+@page { size: 297mm 210mm; margin: 0 }
+* { box-sizing: border-box; margin: 0; padding: 0; print-color-adjust: exact }
+body { color: #13242c; font: 12pt/1.35 Arial, Helvetica, sans-serif }
+section { width: 297mm; height: 210mm; overflow: hidden; break-after: page }
+section:last-child { break-after: auto }
+svg { display: block; width: 297mm; height: 210mm }
+.pale { fill: #d3c6eb }
+.slanted, .stud, .edge { fill: none; stroke: #b19cd6; stroke-width: .56 }
+.stud { stroke: #8f79ba; stroke-width: .12 }
+.edge { stroke: #5f4a8a; stroke-width: .39 }
+text { text-anchor: middle; dominant-baseline: central; font-size: 3px; fill: #5b7580 }
+.zone { font-size: 5.3px; font-weight: 700; fill: #3f2d66 }
+.first { padding: 16mm 18mm }
+.first > div:not(.ruler) { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14mm; height: 105mm; margin-top: 9mm }
+h1 { font-size: 26pt }
+h2 { margin-bottom: 4mm; font-size: 14pt }
+ol { padding-left: 7mm }
+ol li { margin-bottom: 4mm; color: #5b7580 }
+ol b { color: #13242c; font-size: 14pt }
+ul { display: grid; grid-template-columns: repeat(var(--across), 26mm); margin-bottom: 4mm; list-style: none }
+ul li { height: 18mm; padding-top: 2.5mm; border: .3mm solid #5b7580; text-align: center; font-size: 8.5pt }
+ul b { display: block; font-size: 17pt; line-height: 1.1 }
+.ruler { position: relative; width: 100mm; height: 5mm; margin: 6mm 0 2mm; border-bottom: .35mm solid }
+.ruler i { position: absolute; bottom: 0; border-left: .35mm solid }

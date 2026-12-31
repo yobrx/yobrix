@@ -108,9 +108,16 @@ export function TidyPhoto({ look, onLook }: { look: Look | null; onLook: (look: 
 
 /** One part, seen from near. */
 export function Near({ spot, label, onPress }: { spot: Spot; label: string; onPress?: () => void }) {
-  const { table: { address } } = useDesk();
+  const { table: { address, unseen: { see, shown } } } = useDesk();
   const canvas = useRef<HTMLCanvasElement>(null);
-  const { x, y, reach } = spot;
+  const { id, x, y, reach } = spot;
+  useEffect(() => {
+    if (!canvas.current) return undefined;
+    const watch = new IntersectionObserver(([{ isIntersecting }]) => { if (isIntersecting) see(id); }, { threshold: 0.6 });
+    watch.observe(canvas.current);
+    return () => watch.disconnect();
+  }, [id]);
+  useEffect(() => { if (shown?.id === id) canvas.current?.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' }); }, [shown]);
   useEffect(() => {
     if (!address) return undefined;
     const photo = new Image();

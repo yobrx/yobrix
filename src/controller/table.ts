@@ -8,20 +8,23 @@ import { likelyCell } from '../model/plan/kin.ts';
 import { placesOf } from '../model/plan/places.ts';
 import type { Cell } from '../model/plan/types.ts';
 import { ProjectError } from '../model/project/reader.ts';
-import { type Spot, type Table, awayKey, emptyTable, named, putAwayFrom, readTable, resized, spotAt, takenBack, withSpot, withoutSpot }
-  from '../model/table/table.ts';
-import { type Stop, UNKNOWN, stopsOf } from '../told/stops.ts';
+import {
+  type Spot, type Table, awayKey, emptyTable, named, putAwayFrom, readTable, resized, setAside, spotAt, takenBack, withSpot, withoutSpot,
+} from '../model/table/table.ts';
+import { type Entry, type Stop, UNKNOWN, stopsOf } from '../told/stops.ts';
 import type { Around } from './desk.ts';
 import { type Finds, findsOf } from './finds.ts';
 import { foundOf } from './found.ts';
 import { whyOf } from './messages.ts';
+import { useUnseen } from './unseen.ts';
 import type { Work } from './work.ts';
 
 type Tell = (text: string, isFault?: boolean) => void;
 /** How many parts are offered for a circle. */
 const OFFERED = 12;
 
-const keysOf = (stop: Stop<Spot>): string[] => stop.entries.flatMap(({ seen, parts }) => parts.map((part) => awayKey(seen, part)));
+const keysIn = ({ seen, parts }: Entry<Spot>): string[] => parts.map((part) => awayKey(seen, part));
+const keysOf = (stop: Stop<Spot>): string[] => stop.entries.flatMap(keysIn);
 
 /** The cell of a part. One that the plan does not know goes with those like it, which is not sure. */
 function useHomes({ project, plan, catalogue }: Work) {
@@ -100,18 +103,32 @@ function useStops(
   /** What each press put away, the last one last. */
   const [past, setPast] = useState<{ at: string; keys: string[] }[]>([]);
   const away = new Set(table?.away);
-  const isLeft = (stop: Stop<Spot>) => keysOf(stop).some((key) => !away.has(key));
+  const aside = new Set(table?.aside);
+  const isWaiting = (entry: Entry<Spot>) => keysIn(entry).every((key) => away.has(key) || aside.has(key));
+  const isLeft = (stop: Stop<Spot>) => !stop.entries.every(isWaiting);
   const left = stops.filter(isLeft);
   const here = left.find(({ key }) => key === at) ?? left[0] ?? null;
+  const entries = here?.entries.filter((entry) => keysIn(entry).some((key) => !away.has(key))) ?? [];
+  const unseen = useUnseen(here?.key, entries.filter((entry) => !isWaiting(entry)).map(({ seen }) => seen.id));
   return {
     stops, here, isLeft,
     /** Nothing of this circle is still on the table. */
     isGone: (spot: Spot) => (spot.parts.length ? spot.parts : [UNKNOWN]).every((part) => away.has(awayKey(spot, part))),
     /** What is still on the table for this box. */
-    entries: here?.entries.filter(({ seen, parts }) => parts.some((part) => !away.has(awayKey(seen, part)))) ?? [],
+    entries, unseen, isWaiting,
+    /** What waits for its box, whichever it is. */
+    asides: stops.flatMap((stop) => stop.entries.filter((entry) => keysIn(entry).some((key) => aside.has(key)))
+      .map((entry) => ({ stop, entry }))),
+    /** How many parts are still on the table. */
+    count: stops.flatMap(keysOf).filter((key) => !away.has(key)).length,
+    putAside: (entry: Entry<Spot>) => {
+      if (table) setTable((isWaiting(entry) ? takenBack : setAside)(table, keysIn(entry)));
+    },
+    settle: (entry: Entry<Spot>) => { if (table) setTable(putAwayFrom(table, keysIn(entry))); },
+    /** Nothing is put away before each part was seen: the first press shows those that are left. */
     next: () => {
-      if (!table || !here) return;
-      const keys = keysOf(here).filter((key) => !away.has(key));
+      if (!table || !here || unseen.showNext()) return;
+      const keys = keysOf(here).filter((key) => !away.has(key) && !aside.has(key));
       const later = stops.slice(stops.indexOf(here) + 1).find(isLeft);
       setPast([...past, { at: here.key, keys }]);
       setAt(later?.key ?? null);
@@ -133,7 +150,7 @@ function useStops(
     restart: () => {
       setPast([]);
       setAt(null);
-      if (table) setTable({ ...table, away: [] });
+      if (table) setTable({ ...table, away: [], aside: [] });
     },
     forget: () => {
       setPast([]);

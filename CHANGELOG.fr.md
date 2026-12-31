@@ -5,9 +5,11 @@ Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent.
 ## Pas encore publié
 
 - **Une table rangée boîte après boîte** : sur une photo des pièces, seules celles d'une boîte restent claires, et un bouton passe à la suivante, valisette après valisette. Dites quelle pièce est laquelle en la touchant, ou ouvrez la table que Claude a préparée ; ce qui est faux s'y corrige. Ce qui est rangé disparaît de la photo. Cela marche sur un téléphone, et retient où vous en êtes.
+- **Rien n'est oublié sur la table** : le bouton qui passe à la boîte suivante montre d'abord les pièces que l'on n'a pas encore vues. Une pièce dont on doute se met de côté : elle revient à la fin, avec sa boîte. Le numéro de chaque pièce est dessous, et le haut dit combien il en reste.
+- **Un tapis de tri à imprimer** : douze feuilles A4 à scotcher, avec des carreaux d'un tenon et des zones qui ont un nom. Les pièces posées dessus se reconnaissent mieux sur une photo. Demandez-le à Claude : le skill `sorting-mat` le fabrique.
 - **Où va tout cela, sur la photo elle-même** : le skill `label-photo` trace un trait de chaque pièce à l'étiquette de sa boîte, et sait faire une page à envoyer sur un téléphone.
 - **Quelques pièces en une image** : un script dessine chacune avec sa taille et sa boîte.
-- **Pour les pages qui montrent un morceau de YoBriX** : le fichier `yobrix.js` pèse maintenant 153 Ko compressé, 6 de plus qu'avant.
+- **Pour les pages qui montrent un morceau de YoBriX** : le fichier `yobrix.js` pèse maintenant 155 Ko compressé, 8 de plus qu'avant.
 
 ## 0.16.0, 2026-12-30
 

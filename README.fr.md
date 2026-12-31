@@ -22,7 +22,7 @@ On a une fleur dans la main : son nom suffit pour voir sa case. Les noms des pi�
 - **Une pièce est à un seul endroit** : avec ses versions imprimées, sauf si aucune case ne peut tout contenir.
 - **Par famille, si vous voulez** : les plaques avec les plaques, une case pour chaque pièce courante, et les cloisons à enlever : voir [le tri par famille](docs/fr/families.md).
 - **Des noms qui disent le contenu** : « Pentes », « Briques 1×2 ». Courts, et jamais à la place de ceux que vous avez écrits.
-- **Toute une table à la fois** : une photo des pièces, et il dit lesquelles prendre pour chaque boîte, dans l'ordre qui n'ouvre chaque valisette qu'une fois.
+- **Toute une table à la fois** : une photo des pièces, et il dit lesquelles prendre pour chaque boîte, dans l'ordre qui n'ouvre chaque valisette qu'une fois. Avec [un tapis à imprimer](docs/fr/labels.md#le-tapis-de-tri), si vous voulez, où les poser.
 - **Vos règles d'abord** : telle catégorie dans telle boîte, les figurines ensemble, les plus petites pièces dans les plus petites cases.
 - **Ce qui manque est dit** : combien de boîtes acheter, et quelles pièces n'ont pas de place.
 - **À vous** : un projet est un fichier que vous gardez. Rien ne sort de votre ordinateur ; il ne va chercher des fichiers que si vous le dites.
@@ -67,7 +67,7 @@ La première commande télécharge les listes de [Rebrickable](https://rebrickab
 
 ## Avec Claude Code
 
-Trois skills viennent avec YoBriX : `sort-bricks` trouve une pièce, ajoute des sets, nomme les boîtes et prépare les étiquettes ; `label-photo` prend une
+Quatre skills viennent avec YoBriX : `sorting-mat` fabrique le tapis à imprimer ; `sort-bricks` trouve une pièce, ajoute des sets, nomme les boîtes et prépare les étiquettes ; `label-photo` prend une
 photo de pièces sur une table, y dessine où va chacune, et prépare la table que la page, ou un téléphone, range ensuite boîte après boîte ; `embed-yobrix` en met un morceau dans une page. Il faut [Claude Code](https://code.claude.com/docs) et Node 24 ; sans Node, Claude propose de l'installer.
 
 **Dans l'application Claude Desktop**, sans terminal : ouvrez l'onglet **Code** sur votre ordinateur, choisissez le dossier où est votre projet, ou là où il

@@ -121,13 +121,19 @@ export class Page {
     }, png);
   }
 
-  /** Prints for real, and makes a picture of one sheet of the PDF. It needs pdftoppm, of Poppler. */
+  /** Prints for real, in a PDF. `pages`: all of them when not said. */
+  async paper(pages = ''): Promise<Buffer> {
+    const { data } = await this.ask<{ data: string }>('Page.printToPDF', { preferCSSPageSize: true, printBackground: true, pageRanges: pages });
+    return Buffer.from(data, 'base64');
+  }
+
+  /** Makes a picture of one sheet of the PDF. It needs pdftoppm, of Poppler. */
   async sheet(file: string, number: number): Promise<void> {
-    const { data } = await this.ask<{ data: string }>('Page.printToPDF', { preferCSSPageSize: true, printBackground: true, pageRanges: String(number) });
+    const paper = await this.paper(String(number));
     const folder = mkdtempSync(path.join(tmpdir(), 'yobrix-sheet-'));
     try {
       const [pdf, png] = ['sheet.pdf', 'sheet'].map((name) => path.join(folder, name));
-      writeFileSync(pdf, Buffer.from(data, 'base64'));
+      writeFileSync(pdf, paper);
       execFileSync('pdftoppm', ['-png', '-singlefile', '-scale-to-x', '760', '-scale-to-y', '-1', pdf, png]);
       writeFileSync(file, Buffer.from(await this.#edged(readFileSync(`${png}.png`, 'base64')), 'base64'));
     } finally {

@@ -77,6 +77,12 @@ What is put away disappears from the photo, and the table shows under it: it is 
 2. Press a part on the photo, then say which one it is, by its name or its number. Its box is told before you choose.
 3. **Put them away** starts with the first box.
 
+**Nothing is left behind**: while some parts of a box were not on the screen yet, the button says how many and shows them first. Under each part is its number in the
+catalogue. Not sure of one? **Set aside** keeps it on the table; what waits comes back under the buttons, and at the end, with the box it goes to.
+The top says how many parts are still to put away.
+
+To make the photo easier to read, for you and for Claude, lay the parts on [the sorting mat](labels.md#the-sorting-mat).
+
 Claude can do the second step: give it the photo, with the skill `label-photo`, and open the file it prepares. The page does not know the parts by itself. **Correct the
 parts** shows every circle: press one to say that it is another part, to make it larger, or to take it out.
 

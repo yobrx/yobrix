@@ -1,7 +1,8 @@
 // A page to put away the parts of a photo, box after box: those of one box are circled, and a button goes to the next one.
-// It needs Chrome and the catalogue. The page is one file, that asks for nothing.
+// It needs Chrome and the catalogue. The page is one file, that asks for nothing. With a name that ends with .json, it is a table for the
+// page of YoBriX instead, with its photo: "Put a table away" opens it, and a part can be corrected there.
 //
-//   node scripts/tidy-photo.ts <project> <photo.jpg> <page.html> <groups.json> [--lang fr] [--catalogue folder]
+//   node scripts/tidy-photo.ts <project> <photo.jpg> <page.html | table.json> <groups.json> [--lang fr] [--catalogue folder]
 //
 // The groups are those of `label-photo.ts`. A point may say how far the parts reach around it, in the same measure: [200, 560, 45].
 import { createHash } from 'node:crypto';
@@ -10,10 +11,11 @@ import { stripTypeScriptTypes } from 'node:module';
 import { parseArgs } from 'node:util';
 import { type Key, type Say, languageOf, sayIn } from '../src/i18n/words.ts';
 import { en } from '../src/lang/en.ts';
+import { readTable } from '../src/model/table/table.ts';
 import { inChrome } from './look/chrome.ts';
 import { type Asked, askedIn, photoIn } from './look/groups.ts';
 import { openShelf, safe } from './look/shelf.ts';
-import { stopsOf } from './look/stops.ts';
+import { drawnStops } from './look/stops.ts';
 import type { Table } from './look/tidy-page.ts';
 
 const WIDEST = 3400;
@@ -39,9 +41,9 @@ const developed = (from: string, { width: wide, crop, light = 1 }: Asked) => inC
   return { photo: canvas.toDataURL('image/jpeg', 0.84), width: canvas.width, height: canvas.height, scale };
 }, from, { width: wide, crop, light }, WIDEST));
 
-/** The groups, in the measure of the photo that is shown. */
-const movedTo = ({ groups, crop: [left, top] = [0, 0, 0, 0] }: Asked, scale: number) => groups.map((group) => ({
-  ...group, at: group.at.map(([x, y, reach]): [number, number, number?] => [(x - left) * scale, (y - top) * scale, reach && reach * scale]),
+/** The groups, in the dots of the photo that is shown. */
+const movedTo = ({ groups, crop: [left, top] = [0, 0, 0, 0] }: Asked, scale: number) => groups.map(({ label: _, at, ...group }) => ({
+  ...group, at: at.map(([x, y, reach]) => [(x - left) * scale, (y - top) * scale, ...(reach ? [reach * scale] : [])].map(Math.round)),
 }));
 
 const wordsIn = (say: Say): Record<string, string> =>
@@ -70,15 +72,16 @@ function pageOf(photo: string, table: Table, language: string): string {
 const { values, positionals: [file, photoFile, out, groupsFile] } = parseArgs({
   allowPositionals: true, options: { lang: { type: 'string' }, catalogue: { type: 'string', default: 'data/catalogue' } },
 });
-if (!groupsFile) throw new Error('node scripts/tidy-photo.ts <project> <photo.jpg> <page.html> <groups.json> [--lang fr]');
+if (!groupsFile) throw new Error('node scripts/tidy-photo.ts <project> <photo.jpg> <page.html | table.json> <groups.json> [--lang fr]');
 const language = languageOf(values.lang, process.env.YOBRIX_LANG, process.env.LANG);
 const say = sayIn(language);
 const asked = askedIn(groupsFile);
 const shelf = await openShelf(file, values.catalogue, say);
 const { photo, width, height, scale } = await developed(photoIn(photoFile), asked);
-const stops = stopsOf(movedTo(asked, scale), shelf, width, say);
+const groups = movedTo(asked, scale);
+const stops = drawnStops(readTable({ groups }, { width, height }), shelf, say);
 if (!stops.length) throw new Error(`No group in ${groupsFile}`);
 const key = `yobrix-tidy-${createHash('sha256').update(JSON.stringify(stops)).digest('hex').slice(0, 12)}`;
-writeFileSync(out, pageOf(photo, { key, width, height, stops, words: wordsIn(say) }, language));
+writeFileSync(out, out.endsWith('.json') ? JSON.stringify({ width, groups, photo }) : pageOf(photo, { key, width, height, stops, words: wordsIn(say) }, language));
 // What the page says, to check it: how many circles for each box.
 stops.forEach(({ code, trip, rings }) => { console.log(`${code}\t${trip}\t${rings.length}`); });

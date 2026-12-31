@@ -58,6 +58,8 @@ Après `:`, une note à vous, comme sa couleur. Il lui faut Chrome ; il prend le
 node scripts/show-parts.ts mes-boites.yobrix.json ou.png 3001 2357:rouge --lang fr
 ```
 
+![Quatre pièces, chacune avec sa taille et une flèche vers l'étiquette de sa boîte](images/where-they-go.webp)
+
 ## Sur une photo de la table
 
 Posez des pièces sur une table, prenez une photo, et donnez-la à Claude : le skill `label-photo` trace un trait de chaque pièce à l'étiquette de sa boîte.
@@ -68,15 +70,19 @@ fichier, que ses premières lignes décrivent :
 node scripts/label-photo.ts mes-boites.yobrix.json table.jpg ou.webp groupes.json --lang fr
 ```
 
-**Pour ranger avec moins d'allers-retours**, demandez à Claude la page pour ranger la table. La photo s'assombrit, et seules les pièces d'une même boîte
+![Une photo de pièces, avec un trait de chacune à l'étiquette de sa boîte](images/on-a-photo.webp)
+
+**Pour ranger avec moins d'allers-retours**, demandez à Claude la table à ouvrir dans [la page](page.md#une-table-à-ranger), ou, pour un téléphone, une page à part. La photo s'assombrit, et seules les pièces d'une même boîte
 restent claires et entourées ; **Rangé, suivant** passe à la boîte suivante, valisette après valisette. Elle retient où vous en étiez, sur l'appareil
-utilisé, et marche sur un téléphone. C'est un seul fichier, qui ne demande rien à personne :
+utilisé. La première ligne fait la table pour la page, où une pièce peut être corrigée ; la seconde fait une page en un seul fichier, qui ne demande rien
+à personne et peut s'envoyer sur un téléphone :
 
 ```bash
+node scripts/tidy-photo.ts mes-boites.yobrix.json table.jpg table.json groupes.json --lang fr
 node scripts/tidy-photo.ts mes-boites.yobrix.json table.jpg ranger.html groupes.json --lang fr
 ```
 
-La photo est dans ce fichier : à qui vous le donnez, vous montrez votre table. Où et quand elle a été prise n'y est pas.
+La photo est dans les deux fichiers : à qui vous en donnez un, vous montrez votre table. Où et quand elle a été prise n'y est pas.
 
 ## À l'imprimante
 

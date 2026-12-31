@@ -49,12 +49,15 @@ const viewMenu = ({ say, screen, language, setLanguage, theme, zones, project, c
   setLanguage ? (['en', 'fr'] as const).map((one) => ({ id: one, label: LANGUAGES[one], run: () => setLanguage(one), on: language === one })) : [],
 ];
 
-const boxesMenu = ({ say, project, screen, box, addBox, removeBox, makeAnew, nameAll, toName, isForKids }: Desk): Line[][] => [
+const boxesMenu = (
+  { say, project, screen, box, addBox, removeBox, makeAnew, nameAll, toName, isForKids, zones, table }: Desk,
+): Line[][] => [
   [
     ...(isForKids ? [] : [{ id: 'addSet', label: say('do.addSet'), run: () => screen.open('sets') }]),
     { id: 'addBox', label: say('do.addBox'), run: addBox },
     { id: 'removeBox', label: say('do.removeBox'), run: removeBox, off: !box },
   ],
+  zones.files && !isForKids ? [{ id: 'table', label: say('table.tidy'), run: table.show, off: !project.containers.length }] : [],
   isForKids ? [] : [{ id: 'nameAll', label: say('do.nameAll'), run: nameAll, off: !toName }],
   isForKids ? [] : [{ id: 'anew', label: say('do.anew'), run: makeAnew, off: !project.held?.length }],
 ];
@@ -63,6 +66,13 @@ const boxesMenu = ({ say, project, screen, box, addBox, removeBox, makeAnew, nam
 export const printLines = ({ say, printing }: Desk): Line[] => [
   { id: 'go', label: say('print.go'), run: printing.print, keys: 'mod+p' },
   { id: 'back', label: say('print.back'), run: () => printing.show(null), keys: 'escape' },
+];
+
+/** And while one puts a table away. */
+export const tidyLines = ({ say, table }: Desk): Line[] => [
+  { id: 'next', label: say('tidy.next'), run: table.next, keys: 'arrowright', off: table.isEditing },
+  { id: 'back', label: say('tidy.back'), run: table.back, keys: 'arrowleft', off: table.isEditing },
+  { id: 'close', label: say('table.close'), run: table.close, keys: 'escape' },
 ];
 
 /** `search`: goes to the field where one asks for a part. */

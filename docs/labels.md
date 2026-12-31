@@ -58,6 +58,8 @@ of yours, as its colour. It needs Chrome, takes the photos you already have, and
 node scripts/show-parts.ts my-boxes.yobrix.json where.png 3001 2357:red
 ```
 
+![Four parts, each with its size and an arrow to the label of its box](images/where-they-go.webp)
+
 ## On a photo of the table
 
 Lay parts on a table, take a photo, and give it to Claude: the skill `label-photo` draws a line from each part to the label of its box. Claude says which
@@ -67,15 +69,18 @@ part is which, and may be wrong; the boxes come from your project. The same scri
 node scripts/label-photo.ts my-boxes.yobrix.json table.jpg where.webp groups.json
 ```
 
-**To put them away with fewer trips**, ask Claude for the page to tidy the table. The photo goes dark, and only the parts of one box stay lit and circled;
-**Put away, next** goes to the next box, case after case. It remembers where you were, on the device you use, and works on a phone. It is one file, that asks
-for nothing:
+![A photo of parts, with a line from each one to the label of its box](images/on-a-photo.webp)
+
+**To put them away with fewer trips**, ask Claude for the table to open in [the page](page.md#a-table-to-put-away), or, for a phone, for a page of its own. The photo goes dark, and only the parts of one box stay lit and circled;
+**Put away, next** goes to the next box, case after case. It remembers where you were, on the device you use. The first line makes the table for the page, where a
+part can be corrected; the second one makes a page in one file, that asks for nothing and can be sent to a phone:
 
 ```bash
+node scripts/tidy-photo.ts my-boxes.yobrix.json table.jpg table.json groups.json
 node scripts/tidy-photo.ts my-boxes.yobrix.json table.jpg tidy.html groups.json
 ```
 
-The photo is in this file: whoever you give it to sees your table. Where and when it was taken is not in it.
+The photo is in both files: whoever you give one to sees your table. Where and when it was taken is not in them.
 
 ## At the printer
 

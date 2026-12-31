@@ -66,6 +66,23 @@ Les images sont les photos que vous avez récupérées sur Rebrickable, quand `y
 Les noms du catalogue sont en anglais, et pas toujours ceux qu'on attend : une manette est un « Control Unit ». La recherche connaît aussi les mots courants,
 « manette », « roue » ou « plaque 2x4 », au singulier ou au pluriel, avec ou sans accents. Ils sont dans `src/lang/search`, une ligne chacun.
 
+## Une table à ranger
+
+Des pièces sont étalées sur une table : **Ranger une table**, en haut et dans le menu **Boîtes**, dit lesquelles prendre pour chaque boîte. La photo s'assombrit, les pièces
+d'une même boîte restent claires et entourées, et **Rangé, suivant** passe à la boîte suivante : les valisettes d'abord, puis ce qui est dans une grande boîte, puis les autres.
+
+![Les pièces d'une boîte sont claires, puis celles de la suivante](images/tidy-a-table.gif)
+
+1. Prenez la table en photo, de dessus, et ouvrez-la avec **Ouvrir une photo ou une table**.
+2. Touchez une pièce sur la photo, puis dites laquelle c'est, par son nom ou son numéro. Sa boîte est dite avant que vous choisissiez.
+3. **Ranger ces pièces** commence par la première boîte.
+
+Claude peut faire la deuxième étape : donnez-lui la photo, avec le skill `label-photo`, et ouvrez le fichier qu'il prépare. La page ne reconnaît pas les pièces toute seule.
+**Corriger les pièces** montre tous les cercles : touchez-en un pour dire que c'est une autre pièce, pour l'agrandir ou pour l'enlever.
+
+Une pièce qu'aucun de vos sets ne contient va avec celles qui lui ressemblent, avec un « ? » à côté. Si vous déplacez une famille, la table suit. Le navigateur garde la photo
+et l'endroit où vous en êtes, et rien ne sort de votre ordinateur ; ce n'est pas dans le fichier du projet. Dessinée à nouveau, la photo ne dit plus où elle a été prise.
+
 ## Les touches
 
 | Touches | Ce qu'elles font |
@@ -75,6 +92,7 @@ Les noms du catalogue sont en anglais, et pas toujours ceux qu'on attend : une m
 | `Ctrl+O` | Ouvrir un projet |
 | `Ctrl+P` | Voir les étiquettes, puis les imprimer ; `Échap` revient |
 | `/` | Chercher une pièce |
+| `→`, `←` | Pendant qu'on range une table : la boîte suivante, ou retour ; `Échap` revient aux boîtes |
 
 Sur un Mac, c'est `⌘` à la place de `Ctrl`.
 

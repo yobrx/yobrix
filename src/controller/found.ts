@@ -2,7 +2,7 @@
 import type { Container } from '../model/containers/containers.ts';
 import { nameOfCell, unitName } from '../model/containers/names.ts';
 import type { Catalogue } from '../model/catalogue/catalogue.ts';
-import type { PartTotal } from '../model/parts/parts.ts';
+import { type PartTotal, notOwned } from '../model/parts/parts.ts';
 import { type OtherWords, findParts, plain, wordsOf } from '../model/parts/find.ts';
 import { placeKey } from '../model/plan/held.ts';
 import { pieceOf } from '../model/plan/items.ts';
@@ -36,8 +36,7 @@ export function foundOf(
   const own = findParts(collection.parts, said, others);
   const found = { parts: own, cells: findCells(plan, own, project.containers, said) };
   if (own.length || found.cells.size || !project.withUsual || plain(said).length < LEAST) return found;
-  const parts = findParts(catalogue.parts(), said, others).slice(0, MOST)
-    .map((part): PartTotal => ({ ...part, quantity: 0, colours: new Map() }));
+  const parts = findParts(catalogue.parts(), said, others).slice(0, MOST).map(notOwned);
   const likely = new Map(parts.map((part) => {
     const cell = likelyCell(plan.cells, project, part.category, pieceOf(part));
     return [part.number, cell ? [cell] : []];

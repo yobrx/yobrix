@@ -55,21 +55,25 @@ Write the groups, then make the picture:
 
 **Look at the picture before you give it**: each line ends on its part, no label hides one, every part has its line.
 
-## 4. A page to put them away
+## 4. A table to put away
 
-With many parts on the table, or when they ask for it, make the page too, from the same groups: the parts of one box are circled, and a button goes to the next
+With many parts on the table, or when they ask for it, prepare the table too, from the same groups: the parts of one box are circled, and a button goes to the next
 one, so that each case is opened once.
 
 ```bash
+node ${CLAUDE_PLUGIN_ROOT}/scripts/tidy-photo.ts shelf.yobrix.json photo.jpg table.json groups.json --catalogue folder
 node ${CLAUDE_PLUGIN_ROOT}/scripts/tidy-photo.ts shelf.yobrix.json photo.jpg tidy.html groups.json --catalogue folder
 ```
+
+The first is for the page of YoBriX, on their computer: **Put a table away**, then **Open a photo or a table**. They can correct a part there. The second is a page of
+its own, for a phone. Give the one they can open; ask when you do not know.
 
 - Here a circle has to hold the whole part: a third number in a point is how far it reaches, in the same measure, `[200, 560, 45]`. Without it, a
   twenty-fifth of the width.
 - Every part needs its own point, or to be in the circle of another: what is not circled stays on the table.
 - Several photos of one table make several pages, unless you join them first. Say it before you make more than one.
 - Open it, on a narrow screen too, and go through the boxes: each circle holds its part, and the numbers it prints are those you counted.
-- Give the file, or put it online as a private page when you can: their photo is in it. Never where others see it, unless they ask.
+- Give the file, or put the second one online as a private page when you can: their photo is in it. Never where others see it, unless they ask.
 
 ## 5. Answer
 

@@ -1,7 +1,7 @@
 // The whole page: the bars, the boxes, and the panels under them.
-import { useEffect, useRef } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
 import { type Around, type Desk as Shown, DeskShared, useDesk, useMadeDesk } from '../controller/desk.ts';
-import { menusOf, printLines } from '../controller/menus.ts';
+import { type Menu, menusOf, printLines, tidyLines } from '../controller/menus.ts';
 import type { Panel } from '../controller/screen.ts';
 import { useShortcuts } from '../controller/shortcuts.ts';
 import type { Catalogue } from '../model/catalogue/catalogue.ts';
@@ -24,7 +24,7 @@ import { SetsPanel } from './panels/SetsPanel.tsx';
 import { SummaryPanel } from './panels/SummaryPanel.tsx';
 import { PrintRoom } from './print/PrintRoom.tsx';
 
-const SHOWN: Record<Panel, () => React.ReactNode> = {
+const SHOWN: Record<Panel, () => ReactNode> = {
   colours: ColoursPanel,
   summary: SummaryPanel, cell: CellPanel, box: BoxPanel, sets: SetsPanel, parts: PartsPanel, rules: RulesPanel, labels: LabelsPanel,
   assistant: AssistantPanel,
@@ -57,17 +57,24 @@ function Messages() {
   return <div className="messages" role="status">{message && <p className={message.isFault ? 'fault' : undefined}>{message.text}</p>}</div>;
 }
 
-function Page() {
+/** What the keys do: only what is in sight. A child who presses them opens nothing. */
+function linesOf(desk: Shown, menus: Menu[]) {
+  if (desk.printing.shown) return printLines(desk);
+  if (desk.child.isLocked) return [];
+  return desk.table.isShown ? tidyLines(desk) : menus.flatMap(({ groups }) => groups.flat());
+}
+
+/** `Tidy`: the screen to put a table away, which only the page on its own has. */
+function Page({ Tidy }: { Tidy?: () => ReactNode }) {
   const desk = useDesk();
   const field = useRef<HTMLInputElement>(null);
   const menus = menusOf(desk, () => field.current?.focus());
-  const { isLocked } = desk.child;
-  // A child who presses the keys opens nothing.
-  useShortcuts(desk.printing.shown ? printLines(desk) : isLocked ? [] : menus.flatMap(({ groups }) => groups.flat()), desk.root);
+  useShortcuts(linesOf(desk, menus), desk.root);
   const { zones, found, isUnsaid, isSimple, isForKids, project } = desk;
   const isFinding = !!found && zones.tools !== null && !isForKids;
   if (desk.printing.shown) return <><PrintRoom /><Messages /></>;
-  if (isLocked) return <><Kids /><Messages /></>;
+  if (desk.child.isLocked) return <><Kids /><Messages /></>;
+  if (desk.table.isShown && Tidy) return <><Tidy /><Messages /></>;
   const Middle = isForKids && project.containers.length ? ColourBoxes : Boxes;
   return (
     <div className={`yobrix${isFinding ? ' finding' : ''}${isSimple ? ' simple' : ''}`}>
@@ -82,12 +89,13 @@ function Page() {
   );
 }
 
-export function Desk({ first, catalogue, around, onDrawn }: {
+export function Desk({ first, catalogue, around, onDrawn, Tidy }: {
   first: Project; catalogue: Catalogue; around: Around;
   /** Gives the desk after each drawing, to whoever drives it from outside. */
   onDrawn?: (desk: Shown) => void;
+  Tidy?: () => ReactNode;
 }) {
   const desk = useMadeDesk(first, catalogue, around);
   useEffect(() => onDrawn?.(desk));
-  return <DeskShared value={desk}><Page /></DeskShared>;
+  return <DeskShared value={desk}><Page Tidy={Tidy} /></DeskShared>;
 }

@@ -16,6 +16,7 @@ import { useHands } from './hands.ts';
 import { useMessages, whyOf } from './messages.ts';
 import { type Print, usePrinting } from './printing.ts';
 import { type Theme, useScreen } from './screen.ts';
+import { useTable } from './table.ts';
 import { useWork } from './work.ts';
 import { type Zones, panelsFor } from './zones.ts';
 
@@ -65,11 +66,12 @@ export function useMadeDesk(first: Project, catalogue: Catalogue, around: Around
   const found = useMemo(() => (query.trim() ? foundOf({ project, plan, collection }, catalogue, query, others) : null),
     [query, collection, plan, project, catalogue, others]);
   const toName = useMemo(() => namesToGive(project, plan, say), [project, plan, say]);
+  const table = useTable(work, around, others, tell);
   const isForKids = mode === 'kids' && zones.files;
   const child = useChild(work, around, isForKids);
   const container = project.containers.find(({ id }) => id === place?.container) ?? null;
   return {
-    ...around, ...work, zones, printing, screen, hands, files, message, tell, onFault, found, child,
+    ...around, ...work, zones, printing, screen, hands, files, message, tell, onFault, found, child, table,
     /** The box one looks at. */
     box: container && place && place.unit <= container.count ? { container, unit: place.unit } : null,
     /** For parents, only what one uses every day is shown. */

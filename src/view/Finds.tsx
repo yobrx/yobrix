@@ -8,19 +8,29 @@ import { placeLabel, sortTold } from '../told/labels.ts';
 import { Badge } from './Badge.tsx';
 import { Empty } from './basics.tsx';
 
-function Place({ cell }: { cell: Cell }) {
-  const { say, zones, project: { containers }, screen: { look, setQuery } } = useDesk();
+/** The label of a place, with its sort under it and its name beside it. */
+export function PlaceTold({ cell }: { cell: Cell }) {
+  const { say, project: { containers } } = useDesk();
   const container = containers.find(({ id }) => id === cell.container);
   if (!container) return null;
   const { code, name, inside } = placeLabel(container, cell, containers);
   return (
-    <button type="button" className="find-place" onClick={() => {
+    <span className="find-place">
+      <span className="find-badge"><Badge mark={container.marks?.[cell.unit]} code={code} /><small>{sortTold(container, say)}</small></span>
+      <span>{name}{inside && <small>{say('find.inside', { box: inside })}</small>}</span>
+    </span>
+  );
+}
+
+function Place({ cell }: { cell: Cell }) {
+  const { zones, screen: { look, setQuery } } = useDesk();
+  return (
+    <button type="button" className="find-button" onClick={() => {
       look(placeOf(cell));
       // The search gives way to the cell, where the page shows it.
       if (zones.panels.includes('cell')) setQuery('');
     }}>
-      <span className="find-badge"><Badge mark={container.marks?.[cell.unit]} code={code} /><small>{sortTold(container, say)}</small></span>
-      <span>{name}{inside && <small>{say('find.inside', { box: inside })}</small>}</span>
+      <PlaceTold cell={cell} />
     </button>
   );
 }

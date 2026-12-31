@@ -65,6 +65,23 @@ The pictures are the photos you got from Rebrickable, when `yobrix page` serves 
 The names of the catalogue are in English, and not always those one expects: a remote is a "Control Unit". The search knows the usual words too, "controller", "tire",
 "wrench", and in French "manette", "roue" or "plaque 2x4", in the singular or not, without minding the accents. They are in `src/lang/search`, one line each.
 
+## A table to put away
+
+Parts lie all over a table: **Put a table away**, at the top and in the menu **Boxes**, says which ones to take for each box. The photo goes dark, the parts of one
+box stay lit and circled, and **Put away, next** goes to the next box: the cases first, then what is carried in a large box, then the others.
+
+![The parts of one box are lit, then those of the next one](images/tidy-a-table.gif)
+
+1. Take a photo of the table, from above, and open it with **Open a photo or a table**.
+2. Press a part on the photo, then say which one it is, by its name or its number. Its box is told before you choose.
+3. **Put them away** starts with the first box.
+
+Claude can do the second step: give it the photo, with the skill `label-photo`, and open the file it prepares. The page does not know the parts by itself. **Correct the
+parts** shows every circle: press one to say that it is another part, to make it larger, or to take it out.
+
+A part that no set of yours has goes with those like it, with a "?" beside it. If you move a family to another box, the table follows. The browser keeps the photo and
+how far you are, and nothing leaves your computer; it is not in the file of the project. Drawn again, the photo no longer says where it was taken.
+
 ## Keys
 
 | Keys | What they do |
@@ -74,6 +91,7 @@ The names of the catalogue are in English, and not always those one expects: a r
 | `Ctrl+O` | Open a project |
 | `Ctrl+P` | See the labels, then print them; `Esc` comes back |
 | `/` | Look for a part |
+| `→`, `←` | While a table is put away: the next box, or back; `Esc` comes back to the boxes |
 
 On a Mac, it is `⌘` in place of `Ctrl`.
 

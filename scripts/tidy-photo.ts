@@ -91,7 +91,7 @@ function pageOf(photo: string, bare: string, table: Table, language: string): st
 <nav class="pad"><button id="back" type="button">${told('back')}</button><button id="next" type="button">${told('next')}</button></nav>
 <section class="asides pad"></section>
 <details class="pad"><summary>${told('all')}</summary><div id="boxes"></div><button id="again" type="button">${told('again')}</button></details></div></main>
-<section id="over" class="pad" hidden><strong>${told('done')}</strong><img alt=""><button id="restart" type="button">${told('again')}</button><div class="asides"></div></section>
+<section id="over" class="pad" hidden><strong>${told('done')}</strong><p id="heap"></p><img alt=""><button id="restart" type="button">${told('again')}</button><div class="asides"></div></section>
 <script type="application/json" id="table">${JSON.stringify(table).replaceAll('<', String.raw`\u003c`)}</script>
 <script type="module">${stripTypeScriptTypes(beside('ts'))}</script></html>`;
 }

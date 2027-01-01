@@ -34,6 +34,8 @@ node ${CLAUDE_PLUGIN_ROOT}/scripts/show-parts.ts shelf.yobrix.json maybe.png 997
 ```
 
 - Count the studs, and look at the underside, the side of the studs, the clips and the holes. The colour does not count: only the shape gives the box.
+- From below, tell them apart by what is inside: a 1 x 1 tile has a groove all around, a 1 x 1 plate a round hollow at the bottom, a 1 x 1 slope a slanted wall; through a round plate with an
+  open stud, one sees the table.
 - Two parts put together are two parts, each with its box.
 - When two parts are possible and go in the same box, there is no doubt left. When the boxes differ, say both.
 
@@ -56,6 +58,16 @@ Write the groups, then make the picture:
 
 **Look at the picture before you give it**: each line ends on its part, no label hides one, every part has its line.
 
+**With more than a dozen parts, read them all a second time**, from the same groups. Each one comes large, on the photo as it is, beside the drawing of the part you said; those you called the same are
+next to each other, and the one that differs is seen at once:
+
+```bash
+node ${CLAUDE_PLUGIN_ROOT}/scripts/read-again.ts photo.jpg again.png groups.json --catalogue folder
+```
+
+- Look for what touches the part: a handle, a clip or a ball is easily taken for the part beside it. Never check on a picture where you have cut the part out: what you left out is not there.
+- Correct the groups, then draw again. Only what you would bet on stays without `isSure: false`.
+
 ## 4. A table to put away
 
 With many parts on the table, or when they ask for it, prepare the table too, from the same groups: the parts of one box are circled, and a button goes to the next
@@ -72,7 +84,9 @@ its own, for a phone. Give the one they can open; ask when you do not know.
 - Here a circle has to hold the whole part: a third number in a point is how far it reaches, in the same measure, `[200, 560, 45]`. Without it, a
   twenty-fifth of the width.
 - Every part needs its own point, or to be in the circle of another: what is not circled stays on the table.
-- They can set a part aside there: a part you doubt is better circled with `"isSure": false` than left out.
+- `"isSure": false` is for a doubt that they settle with the part in the hand, by turning it or by counting its studs; say which in your answer. They can also set it aside.
+- **When you do not know, or the doubt is large, circle it without `parts`**: these come first, and leave the table for a heap of their own, to be taken in a photo from near once all the
+  others are put away. A wrong box costs them more than a second photo.
 - When they sort often, tell them once of the mat to print: the skill `sorting-mat` makes it.
 - Several photos of one table make several pages, unless you join them first. Say it before you make more than one.
 - Open it, on a narrow screen too, and go through the boxes: each circle holds its part, and the numbers it prints are those you counted.

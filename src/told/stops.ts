@@ -59,3 +59,11 @@ export function stopsOf<T extends { parts: string[] }>(
   return [...ways.values()].sort((one, other) => TRIPS.indexOf(one.by) - TRIPS.indexOf(other.by)
     || inOrder(one.trip, other.trip) || inOrder(one.code, other.code)).map(({ by: _, ...stop }) => stop);
 }
+
+/** Those of a table: what has no box, or is not known, leaves it first, to be looked at again once all the others are put away. */
+export function tableStopsOf<T extends { parts: string[] }>(...given: Parameters<typeof stopsOf<T>>): Stop<T>[] {
+  const say = given[3];
+  const stops = stopsOf(...given);
+  const apart = stops.filter(({ cell }) => !cell).map((stop) => ({ ...stop, kind: say('tidy.unknownHow'), trip: say('tidy.apart') }));
+  return [...apart, ...stops.filter(({ cell }) => cell)];
+}

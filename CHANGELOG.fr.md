@@ -2,6 +2,12 @@
 
 Chaque version, la dernière en premier, avec les mots de ceux qui s'en servent. *[In English](CHANGELOG.md)*
 
+## 0.19.0, 2027-01-01
+
+- **Ce qui n'est pas reconnu quitte la table en premier** : sur une table à ranger, les pièces que personne n'a su nommer viennent avant toutes les boîtes. Elles vont dans un tas à part, et la fin dit de les prendre en photo de près.
+- **Moins de pièces mal nommées sur une photo** : Claude relit maintenant chaque pièce en grand, sur la photo telle qu'elle est, à côté du dessin de la pièce qu'il a nommée. Une poignée est moins facilement prise pour la pièce voisine. Le script est `read-again.ts`.
+- **Pour les pages qui montrent un morceau de YoBriX** : le fichier `yobrix.js` pèse maintenant 158 Ko compressé, 1 de plus qu'avant.
+
 ## 0.18.0, 2026-12-31
 
 - **Un set collecté boîte après boîte** : pour reconstruire un set, **Collecter un set** dit quoi prendre dans chaque boîte, chaque valisette ouverte une seule fois. Touchez une pièce quand vous l'avez ; la page retient où vous en êtes, set par set. Cela marche sur un téléphone, et s'imprime.

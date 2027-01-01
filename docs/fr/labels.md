@@ -82,7 +82,13 @@ node scripts/tidy-photo.ts mes-boites.yobrix.json table.jpg table.json groupes.j
 node scripts/tidy-photo.ts mes-boites.yobrix.json table.jpg ranger.html groupes.json --lang fr
 ```
 
-La photo est dans les deux fichiers : à qui vous en donnez un, vous montrez votre table. Où et quand elle a été prise n'y est pas.
+**Pour vérifier les noms avant de s'y fier**, ceci montre chaque pièce en grand, telle qu'elle est sur la photo, à côté du dessin de la pièce annoncée. Une poignée prise pour la pièce voisine s'y voit :
+
+```bash
+node scripts/read-again.ts table.jpg relire.png groupes.json
+```
+
+La photo est dans tous ces fichiers : à qui vous en donnez un, vous montrez votre table. Où et quand elle a été prise n'y est pas.
 
 ## Le tapis de tri
 

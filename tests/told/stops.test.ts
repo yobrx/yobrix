@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { sayIn } from '../../src/i18n/words.ts';
 import type { Container } from '../../src/model/containers/containers.ts';
 import type { Cell } from '../../src/model/plan/types.ts';
-import { stopsOf } from '../../src/told/stops.ts';
+import { stopsOf, tableStopsOf } from '../../src/told/stops.ts';
 
 const inside = { length: 100, width: 100, height: 50 };
 const box = (id: string, more: Partial<Container>): Container => ({ id, name: id, count: 1, cells: 1, litres: 2, inside, ...more });
@@ -36,4 +36,12 @@ test('a pile that goes in two boxes is told for each; two parts of one box are t
 test('a part without a place is not given one, and does not hold back the others of its pile', () => {
   assert.deepEqual(stops(['a2', 'nowhere']).map(({ code, cell, entries }) => [code, !!cell, entries[0].parts]),
     [['A2', true, ['a2']], ['?', false, ['nowhere']]]);
+});
+
+test('on a table, what is not known or has no box leaves first, and says so', () => {
+  const all = [['bag'], [], ['a2', 'nowhere']].map((parts) => ({ parts }));
+  const found = tableStopsOf(all, (part) => homes.get(part), containers, sayIn('en'));
+  assert.deepEqual(found.map(({ code, trip, entries }) => `${code} ${trip}: ${entries.length}`),
+    ['? To look at again: 2', 'A2 Case A: 1', '23 Other boxes and bags: 1']);
+  assert.match(found[0].kind, /photo/);
 });

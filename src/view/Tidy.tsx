@@ -51,15 +51,15 @@ function AllBoxes() {
   );
 }
 
-/** A part, the number that it has in the catalogue, and what one does with it. */
+/** A part, the number that it has in the catalogue, and what one does with it. What leaves the table with all its stop has no button. */
 function Part({ entry: { seen, parts }, label, button, isPressed, onLook, onPress }: {
-  entry: Entry<Spot>; label: string; button: string; isPressed?: boolean; onLook?: () => void; onPress: () => void;
+  entry: Entry<Spot>; label: string; button?: string; isPressed?: boolean; onLook?: () => void; onPress: () => void;
 }) {
   return (
     <div className={`tidy-one${isPressed ? ' aside' : ''}`}>
       <Near spot={seen} label={label} onPress={onLook} />
       <small>{seen.parts.length ? parts.join(' + ') : '?'}</small>
-      <button type="button" className="btn" aria-pressed={isPressed} aria-label={`${button}, ${label}`} onClick={onPress}>{button}</button>
+      {button && <button type="button" className="btn" aria-pressed={isPressed} aria-label={`${button}, ${label}`} onClick={onPress}>{button}</button>}
     </div>
   );
 }
@@ -94,7 +94,7 @@ function Guide({ onLook }: { onLook: (look: Look) => void }) {
     <>
       <div className="tidy-near">
         {entries.map((entry, i) => (
-          <Part key={entry.seen.id} entry={entry} label={say('tidy.part', { number: i + 1 })} button={say('tidy.aside')} isPressed={isWaiting(entry)}
+          <Part key={entry.seen.id} entry={entry} label={say('tidy.part', { number: i + 1 })} button={here.cell ? say('tidy.aside') : undefined} isPressed={isWaiting(entry)}
             onPress={() => putAside(entry)} onLook={() => {
               choose(entry.seen);
               onLook(entry.seen);
@@ -104,12 +104,12 @@ function Guide({ onLook }: { onLook: (look: Look) => void }) {
       {told
         ? <p className="tidy-told"><span>{told.parts.map(nameOf).join(' + ') || say('tidy.unknown')}</span><button type="button" className="btn" onClick={change}>{say('table.other')}</button></p>
         : <p className="muted">{say('tidy.tip')}</p>}
-      {entries.some(({ seen }) => !seen.isSure) && <p className="tidy-doubt">{say('tidy.doubt')}</p>}
+      {here.cell && entries.some(({ seen }) => !seen.isSure) && <p className="tidy-doubt">{say('tidy.doubt')}</p>}
       {later > 0 && <p className="muted">{say('tidy.then', { trip: here.trip, count: later })}</p>}
       <nav>
         <button type="button" className="btn" disabled={!canGoBack} onClick={back}>{say('tidy.back')}</button>
         <button type="button" className={`btn${unseen.count ? ' more' : ' main'}`} onClick={next}>
-          {unseen.count ? say('tidy.more', { count: unseen.count }) : <><Icon name="check" />{say('tidy.next')}</>}
+          {unseen.count ? say('tidy.more', { count: unseen.count }) : <><Icon name="check" />{say(here.cell ? 'tidy.next' : 'tidy.apartNext')}</>}
         </button>
       </nav>
       <Asides />
@@ -131,7 +131,7 @@ function Here() {
 }
 
 export function Tidy() {
-  const { say, table: { table, isEditing, here, chosen, bare, open, restart, edit, asides } } = useDesk();
+  const { say, table: { table, isEditing, here, chosen, bare, open, restart, edit, asides, heap } } = useDesk();
   const [look, setLook] = useState<Look | null>(null);
   if (!table) {
     return <div className="tidy"><TidyBar /><main><Empty>{say('table.none')}<br />
@@ -141,7 +141,7 @@ export function Tidy() {
   return (
     <div className="tidy">
       <TidyBar />
-      {isOver && table.spots.length > 0 && <main><Empty><strong>{say(asides.length ? 'tidy.almost' : 'tidy.done')}</strong>{bare && !asides.length && <img src={bare} alt="" />}<button type="button" className="btn" onClick={restart}>{say('tidy.again')}</button></Empty><Asides /></main>}
+      {isOver && table.spots.length > 0 && <main><Empty><strong>{say(asides.length ? 'tidy.almost' : 'tidy.done')}</strong>{heap > 0 && <p>{say('tidy.heap', { count: heap })}</p>}{bare && !asides.length && <img src={bare} alt="" />}<button type="button" className="btn" onClick={restart}>{say('tidy.again')}</button></Empty><Asides /></main>}
       {isOver && !table.spots.length && <main><Empty>{say('table.empty')}<br /><button type="button" className="btn main" onClick={() => edit(true)}>{say('table.correct')}</button></Empty></main>}
       {!isOver && (
         <main className="tidy-work">

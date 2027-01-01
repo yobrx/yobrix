@@ -2,6 +2,12 @@
 
 Each version, the last one first, in the words of those who use it. *[En français](CHANGELOG.fr.md)*
 
+## 0.19.0, 2027-01-01
+
+- **What is not known leaves the table first**: on a table to put away, the parts that nobody could name come before all the boxes. They go in a heap of their own, and the end says to take them in a photo from near.
+- **Fewer wrong names on a photo**: Claude now reads each part a second time, large, on the photo as it is, beside the drawing of the part it named. A handle is no longer taken for the part next to it as easily. The script is `read-again.ts`.
+- **For the pages that show a piece of YoBriX**: the file `yobrix.js` now weighs 158 KB packed, 1 more than before.
+
 ## 0.18.0, 2026-12-31
 
 - **A set collected box after box**: to build a set again, **Collect a set** says what to take in each box, each case opened once. Press a part once you have it; the page remembers how far you are, set by set. It works on a phone, and prints.

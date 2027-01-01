@@ -9,7 +9,7 @@ import { ProjectError } from '../model/project/reader.ts';
 import {
   type Spot, type Table, awayKey, emptyTable, named, putAwayFrom, readTable, resized, setAside, spotAt, takenBack, withSpot, withoutSpot,
 } from '../model/table/table.ts';
-import { type Entry, type Stop, UNKNOWN, stopsOf } from '../told/stops.ts';
+import { type Entry, type Stop, UNKNOWN, tableStopsOf } from '../told/stops.ts';
 import type { Around } from './desk.ts';
 import { type Finds, findsOf } from './finds.ts';
 import { foundOf } from './found.ts';
@@ -84,7 +84,7 @@ function useKeptTable(isShown: boolean, onFault: (error: unknown) => void) {
 function useStops(
   homeOf: (part: string) => Cell | null, containers: Container[], say: Around['say'], table: Table | null, setTable: (next: Table) => void,
 ) {
-  const stops = useMemo(() => (table ? stopsOf(table.spots, homeOf, containers, say) : []), [table?.spots, homeOf, containers, say]);
+  const stops = useMemo(() => (table ? tableStopsOf(table.spots, homeOf, containers, say) : []), [table?.spots, homeOf, containers, say]);
   const [at, setAt] = useState<string | null>(null);
   /** What each press put away, the last one last. */
   const [past, setPast] = useState<{ at: string; keys: string[] }[]>([]);
@@ -105,6 +105,8 @@ function useStops(
     /** What waits for its box, whichever it is. */
     asides: stops.flatMap((stop) => stop.entries.filter((entry) => keysIn(entry).some((key) => aside.has(key)))
       .map((entry) => ({ stop, entry }))),
+    /** What left the table to be looked at again. */
+    heap: stops.find(({ cell }) => !cell)?.entries.length ?? 0,
     /** How many parts are still on the table. */
     count: stops.flatMap(keysOf).filter((key) => !away.has(key)).length,
     putAside: (entry: Entry<Spot>) => {

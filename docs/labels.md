@@ -80,7 +80,13 @@ node scripts/tidy-photo.ts my-boxes.yobrix.json table.jpg table.json groups.json
 node scripts/tidy-photo.ts my-boxes.yobrix.json table.jpg tidy.html groups.json
 ```
 
-The photo is in both files: whoever you give one to sees your table. Where and when it was taken is not in them.
+**To check the names before you trust them**, this one shows each part large, as it is on the photo, beside the drawing of the part it was said to be. A handle that was taken for the part next to it is seen there:
+
+```bash
+node scripts/read-again.ts table.jpg again.png groups.json
+```
+
+The photo is in all these files: whoever you give one to sees your table. Where and when it was taken is not in them.
 
 ## The sorting mat
 

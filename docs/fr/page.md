@@ -82,6 +82,9 @@ Ce qui est rangé disparaît de la photo, et la table apparaît à sa place : el
 catalogue. Un doute ? **De côté** la laisse sur la table ; ce qui attend revient sous les boutons, et à la fin, avec la boîte où cela va.
 Le haut de la page dit combien de pièces il reste à ranger.
 
+**Ce qui n'est pas reconnu quitte la table en premier** : les pièces que personne n'a nommées, et celles qui n'ont pas de boîte, sont montrées avant toutes les autres. Mettez-les dans un tas à part, puis
+appuyez sur **Mises de côté, suivant**. La fin dit combien il y en a : bien écartées, en photo de près, à l'endroit puis à l'envers, elles se reconnaissent mieux.
+
 Pour une photo plus facile à lire, pour vous et pour Claude, posez les pièces sur [le tapis de tri](labels.md#le-tapis-de-tri).
 
 Claude peut faire la deuxième étape : donnez-lui la photo, avec le skill `label-photo`, et ouvrez le fichier qu'il prépare. La page ne reconnaît pas les pièces toute seule.

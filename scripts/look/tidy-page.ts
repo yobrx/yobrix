@@ -79,7 +79,7 @@ const unseen = (): Ring[] => stops[at].rings.filter(({ id }) => !seen.has(id) &&
 
 function tellNext(): void {
   const { length: count } = unseen();
-  const text = count ? told('more', { count }) : words.next;
+  const text = count ? told('more', { count }) : words[stops[at].isApart ? 'apartNext' : 'next'];
   const asked = find('#next');
   if (asked.textContent !== text && !count) ready = Date.now() + PAUSE;
   asked.textContent = text;
@@ -101,14 +101,16 @@ function nearOf(ring: Ring, i: number): HTMLButtonElement {
   return made;
 }
 
-/** A part, its number, and a button to set it aside, or to say that it is in its box. */
-function partOf(ring: Ring, i: number, text: string, press: () => void): HTMLElement {
+/** A part, its number, and a button to set it aside, or to say that it is in its box. What is set aside with all its stop has none. */
+function partOf(ring: Ring, i: number, text?: string, press?: () => void): HTMLElement {
   const made = Object.assign(document.createElement('div'), { className: `part${aside.has(ring.id) ? ' aside' : ''}` });
   const near = nearOf(ring, i);
   near.dataset.id = ring.id;
+  made.append(near, Object.assign(document.createElement('small'), { textContent: ring.parts.join(' + ') || '?' }));
+  if (!text || !press) return made;
   const act = button(`${text}, ${near.getAttribute('aria-label')}`, press);
   act.textContent = text;
-  made.append(near, Object.assign(document.createElement('small'), { textContent: ring.parts.join(' + ') || '?' }), act);
+  made.append(act);
   return made;
 }
 
@@ -163,7 +165,7 @@ const nextFrom = (): number | undefined => stops.map((_, i) => (at + i) % stops.
 
 /** `isNew`: one comes to this box, and sees the whole table again. */
 function show(isNew = true): void {
-  const { code, name, kind, trip, rings, ground, ink, edge } = stops[at];
+  const { code, name, kind, trip, rings, ground, ink, edge, isApart } = stops[at];
   const isOver = done.size === stops.length;
   find('#work').hidden = isOver;
   find('#over').hidden = !isOver;
@@ -171,6 +173,8 @@ function show(isNew = true): void {
   listAsides();
   if (isOver) {
     find('#over strong').textContent = aside.size ? words.almost : words.done;
+    const heap = stops.filter(({ isApart }) => isApart).flatMap(({ rings: all }) => all).length;
+    find('#heap').textContent = heap ? told('heap', { count: heap }) : '';
     find('#over img').hidden = aside.size > 0;
     find<HTMLImageElement>('#over img').src = find('#sheet image').getAttribute('href')!;
     return;
@@ -187,12 +191,12 @@ function show(isNew = true): void {
   Object.assign(find<HTMLProgressElement>('progress'), { max: stops.length, value: done.size });
   watch.disconnect();
   const { scrollLeft } = find('#near');
-  find('#near').replaceChildren(...rings.map((ring, i) => partOf(ring, i, words.aside, () => { putAside(ring); })));
+  find('#near').replaceChildren(...rings.map((ring, i) => (isApart ? partOf(ring, i) : partOf(ring, i, words.aside, () => { putAside(ring); }))));
   find('#near').scrollLeft = isNew ? 0 : scrollLeft;
   find('#near').querySelectorAll('[data-id]').forEach((one) => { watch.observe(one); });
   if (isNew) ready = Date.now() + PAUSE;
   tellNext();
-  find('#doubt').hidden = rings.every(({ isSure }) => isSure);
+  find('#doubt').hidden = isApart || rings.every(({ isSure }) => isSure);
   find<HTMLButtonElement>('#back').disabled = !at;
   drawGone();
   if (isNew) look();

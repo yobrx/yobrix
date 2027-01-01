@@ -34,9 +34,9 @@ header p, #tip, #doubt { margin: 3px 0 0; font-size: 14px; color: var(--soft) }
 .part .maybe { border: 3px dashed var(--maybe) }
 .part { flex: none; display: grid; gap: 5px; width: 104px; text-align: center }
 .part small { font-weight: 600; overflow-wrap: anywhere }
-.part button:last-child { padding: 0 4px; font-size: 14px }
+.part small + button { padding: 0 4px; font-size: 14px }
 .part.aside button:first-child { opacity: .4 }
-.part.aside button:last-child { background: var(--ink); border-color: var(--ink); color: var(--ground) }
+.part.aside small + button { background: var(--ink); border-color: var(--ink); color: var(--ground) }
 #over .row { justify-content: center; flex-wrap: wrap }
 #tip, #doubt { margin: 0 0 10px }
 #doubt { color: var(--doubt) }

@@ -81,6 +81,9 @@ What is put away disappears from the photo, and the table shows under it: it is 
 catalogue. Not sure of one? **Set aside** keeps it on the table; what waits comes back under the buttons, and at the end, with the box it goes to.
 The top says how many parts are still to put away.
 
+**What is not known leaves the table first**: the parts that nobody named, and those that have no box, are shown before all the others. Put them in a heap of their own, and press **Set aside, next**. The end
+says how many they are: laid apart from each other, in a photo from near, on both sides, they are easier to know.
+
 To make the photo easier to read, for you and for Claude, lay the parts on [the sorting mat](labels.md#the-sorting-mat).
 
 Claude can do the second step: give it the photo, with the skill `label-photo`, and open the file it prepares. The page does not know the parts by itself. **Correct the
